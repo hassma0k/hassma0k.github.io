@@ -1,4 +1,5 @@
-/* Metrado proposal viewer (/p/#1.<payload>).
+/* Metrado quote viewer (/p/#1.<payload>): the client's page. It is the business's document, so its name and
+   colour come first and Metrado stays in the footer.
    Payload v1: "1." + base64url(deflateRaw(UTF-8 JSON)). Decoded in the browser with the bundled MIT inflate
    (fflate, see assets/js/fflate-inflate.js). Nothing is sent anywhere. Every value is untrusted: it is only ever
    written with textContent or encodeURIComponent, never as HTML. No cookies, no storage.
@@ -8,7 +9,11 @@
    extras (`x`) the client ticks, none pre-ticked. The live "Total with extras" and the deposit that follows the
    choice add integer minor units (`m`, digit strings) and format the sum with the document's own money pattern
    (`mf`), so the page's number reads exactly like the document's. Without those fields the page shows the
-   document's own strings, as before. */
+   document's own strings, as before.
+
+   Metrado 1.7 (all optional; every older link reads exactly as before, scripts/fixtures/old-links.json):
+   `biz.c` = the business's colour, "#RRGGBB" and nothing else; `terms` = whole lines (replaces `termsSummary`);
+   `tm: 1` = some lines were left out, the page says where the rest is. */
 (function (root) {
   'use strict';
 
@@ -105,6 +110,35 @@
     return { minor: total, total: formatMinor(total, data.mf), withExtras: ticked.length > 0, names: names, deposit: deposit };
   }
 
+  // ---------- the business's colour ----------
+  var DEFAULT_COLOR = '#0B4F6C';
+  var HEX_RE = /^#[0-9A-Fa-f]{6}$/;
+
+  function rgbOf(hex) { return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]; }
+  function hexOf(rgb) { return '#' + rgb.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join('').toUpperCase(); }
+  function luminance(hex) {
+    var c = rgbOf(hex).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrast(a, b) {
+    var x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  // How the page may use a business colour. `strong`: white text reads on it (4.5:1), so it can fill the header
+  // and the buttons. Otherwise it is only the rule at the top and the page keeps its dark text. `onDark` is the same
+  // hue lightened until it reads (4.5:1) on the dark theme's paper. Anything but "#RRGGBB" is the default colour.
+  function brandTheme(c) {
+    var hex = typeof c === 'string' && HEX_RE.test(c) ? c.toUpperCase() : DEFAULT_COLOR;
+    var rgb = rgbOf(hex);
+    var onDark = hex;
+    for (var t = 1; t <= 20 && contrast(onDark, '#181C1F') < 4.5; t++) onDark = hexOf(rgb.map(function (v) { return v + ((255 - v) * t) / 20; }));
+    // a near-black has no hue to keep: a grey button would read as switched off, so it becomes the page's own white
+    var o = rgbOf(onDark);
+    if (Math.max(o[0], o[1], o[2]) - Math.min(o[0], o[1], o[2]) < 24) onDark = '#F4F2ED';
+    return { color: hex, strong: contrast(hex, '#FFFFFF') >= 4.5, onDark: onDark };
+  }
+
   function normalize(o, fallbackLang) {
     if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
     var biz = o.biz && typeof o.biz === 'object' ? o.biz : {};
@@ -135,13 +169,20 @@
         extras.push({ label: str(x.label), qty: str(x.qty), amount: str(x.amount, 60), m: minorOf(x.m) });
       }
     }
+    var terms = [];
+    if (Array.isArray(o.terms)) {
+      for (var n = 0; n < o.terms.length && terms.length < 40; n++) {
+        var line = str(o.terms[n], 600).replace(/^\s+|\s+$/g, '');
+        if (line) terms.push(line);
+      }
+    }
     var idx = function (v) { return typeof v === 'number' && v >= 0 && v < options.length && Math.floor(v) === v ? v : -1; };
     var dp = typeof o.dp === 'number' && o.dp >= 0 && o.dp <= 10000 && Math.floor(o.dp) === o.dp ? o.dp : null;
     var dep = o.deposit;
     if (dep && typeof dep === 'object') dep = str(dep.label, 60) ? str(dep.label, 60) + ': ' + str(dep.amount, 60) : str(dep.amount, 60);
     return {
       v: 1, lang: lang, dir: dir,
-      biz: { name: str(biz.name, 120), phone: str(biz.phone, 40), whatsapp: str(biz.whatsapp, 40), email: str(biz.email, 120), tierLine: str(biz.tierLine, 200).replace(/^\s+|\s+$/g, '') },
+      biz: { name: str(biz.name, 120), phone: str(biz.phone, 40), whatsapp: str(biz.whatsapp, 40), email: str(biz.email, 120), tierLine: str(biz.tierLine, 200).replace(/^\s+|\s+$/g, ''), c: typeof biz.c === 'string' && HEX_RE.test(biz.c) ? biz.c.toUpperCase() : '' },
       doc: { number: str(doc.number, 60), date: str(doc.date, 60), validUntil: str(doc.validUntil, 60), verifyId: str(doc.verifyId, 64) },
       client: { name: str(client.name, 120) },
       title: str(o.title, 160),
@@ -150,6 +191,8 @@
       depositAmount: str(o.depositAmount, 60),
       pay: safePayUrl(o.pay),
       termsSummary: str(o.termsSummary, 1200),
+      terms: terms,
+      tm: o.tm === 1 ? 1 : 0,
       sel: Math.max(0, idx(o.sel)),
       rec: options.length > 1 ? idx(o.rec) : -1,
       extras: extras,
@@ -178,6 +221,23 @@
     }
   }
 
+  // The terms to print: whole lines (1.7), or the one text of an older link. `more` = the rest is in the PDF: the
+  // sender said so (`tm`), or an older text was cut (it does not end with a full stop).
+  function termsOf(data) {
+    if (data.terms.length || data.tm) return { lines: data.terms, more: data.tm === 1 };
+    if (!data.termsSummary) return null;
+    return { lines: [data.termsSummary], more: !/\.\s*$/.test(data.termsSummary) };
+  }
+
+  // One or two letters for the business: two initials, or one in Arabic (two joined letters would read as a word).
+  function initialsOf(name) {
+    var words = String(name || '').replace(/^\s+|\s+$/g, '').split(/\s+/);
+    var first = function (w) { var m = /^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\uD800-\uDFFF])/.exec(w); return m ? m[0] : ''; };
+    var a = first(words[0]);
+    if (/[\u0600-\u06FF]/.test(a)) return a;
+    return (a + first(words[1] || '')).toUpperCase() || 'M';
+  }
+
   function phoneDigits(p) {
     var d = String(p || '').replace(/[^0-9]/g, '');
     if (d.indexOf('00') === 0) d = d.slice(2);
@@ -193,7 +253,7 @@
     return String(tpl).replace(/\{(\w+)\}/g, function (_, k) { return vars.hasOwnProperty(k) ? vars[k] : ''; });
   }
 
-  // msgs = { en: { t, dep, name, ext }, es: {...}, ar: {...} }. The message is written in the proposal's language.
+  // msgs = { en: { t, dep, name, ext }, es: {...}, ar: {...} }. The message is written in the quote's language.
   // `ticked` = indexes of the extras the client ticked: the message names them and gives the total with them.
   function acceptMessage(data, optionIndex, clientName, msgs, ticked) {
     var m = msgs[data.lang] || msgs.en;
@@ -239,7 +299,7 @@
     return out;
   }
 
-  root.MetradoViewer = { brandLines: brandLines, payAction: payAction, payHost: payHost, safePayUrl: safePayUrl, decodePayload: decodePayload, normalize: normalize, acceptMessage: acceptMessage, acceptLinks: acceptLinks, phoneDigits: phoneDigits, formatMinor: formatMinor, liveTotals: liveTotals };
+  root.MetradoViewer = { brandTheme: brandTheme, contrast: contrast, termsOf: termsOf, initialsOf: initialsOf, brandLines: brandLines, payAction: payAction, payHost: payHost, safePayUrl: safePayUrl, decodePayload: decodePayload, normalize: normalize, acceptMessage: acceptMessage, acceptLinks: acceptLinks, phoneDigits: phoneDigits, formatMinor: formatMinor, liveTotals: liveTotals };
 
   // ---------- DOM (browser only) ----------
   if (typeof document === 'undefined') return;
@@ -270,7 +330,7 @@
       var r = decodePayload(location.hash, pageLang);
       if (r.reason === 'empty') return; // keep the static empty state
       while (rootEl.firstChild) rootEl.removeChild(rootEl.firstChild);
-      document.title = (r.ok && r.data.title ? r.data.title + ' · ' : '') + I.title + ' · Metrado';
+      document.title = r.ok ? (r.data.title || I.title) + ' · ' + r.data.biz.name : I.title + ' · Metrado';
       if (!r.ok) {
         rootEl.appendChild(el('div', { 'class': 'wrap-doc msg-box' }, [
           tx('h1', '', I.errorTitle),
@@ -282,48 +342,65 @@
       render(r.data);
     }
 
+    function hideAll(selector) {
+      var list = document.querySelectorAll(selector);
+      for (var i = 0; i < list.length; i++) list[i].hidden = true;
+    }
+
+    // Colours go in as custom properties; the stylesheet decides where they are used in each theme.
+    function paintBrand(doc, c) {
+      var th = brandTheme(c);
+      doc.className += th.strong ? ' brand-strong' : ' brand-pale';
+      doc.style.setProperty('--biz', th.color);
+      doc.style.setProperty('--biz-dark', th.onDark);
+      if (!th.strong) return;
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', th.color);
+    }
+
+    // The safety sentence. It stands directly under Accept and directly above Pay, at body size, and is never collapsed.
+    function safety() { return el('p', { 'class': 'safety', dir: 'auto', text: I.safety }); }
+    function sec(cls, title, kids) { return el('section', { 'class': 'doc-sec' + (cls ? ' ' + cls : '') }, [title ? tx('h2', '', title) : null].concat(kids || [])); }
+
     function render(d) {
-      if (d.mw === 0 && typeof document.querySelectorAll === 'function') {
-        var promo = document.querySelectorAll('[data-made-promo]');
-        for (var pi = 0; pi < promo.length; pi++) promo[pi].hidden = true;
-      }
+      hideAll('[data-tool-bar]'); // the page belongs to the business: no Metrado bar above it
+      if (d.mw === 0) hideAll('[data-made-promo]');
       // The option the quote shows (Better by default), and the extras ticked: none until the client ticks one.
       var sel = d.sel;
       var ticked = [];
-      var isSample = d.doc.verifyId === 'SAMPLE';
-      var note = el('div', { 'class': 'demo-note' }, [el('div', { 'class': 'wrap-doc' }, [
-        tx('p', '', (isSample ? I.sampleBanner + ' ' : '') + I.unverified),
-        el('a', { href: I.verifyUrl + (d.doc.verifyId ? '#' + encodeURIComponent(d.doc.verifyId) : ''), text: I.howToCheck })
-      ])]);
+      var many = d.options.length > 1;
 
       var doc = el('div', { 'class': 'doc', lang: d.lang, dir: d.dir });
-      var initials = d.biz.name.replace(/^\s+|\s+$/g, '').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase() || 'M';
-      var meta = el('dl', { 'class': 'doc-meta' });
-      function metaRow(label, value, cls) {
-        if (!value) return;
-        meta.appendChild(el('div', null, [tx('dt', '', label), tx('dd', cls || '', value)]));
-      }
-      metaRow(I.number, d.doc.number, 'num');
-      metaRow(I.date, d.doc.date, 'num');
-      metaRow(I.validUntil, d.doc.validUntil, 'num');
-      metaRow(I.preparedFor, d.client.name);
-      metaRow(I.checkCode, d.doc.verifyId, 'num');
-      var head = el('header', { 'class': 'doc-head' }, [
-        el('div', { 'class': 'doc-brand' }, [
-          tx('span', 'doc-logo', initials),
-          el('div', null, [tx('p', 'doc-co', d.biz.name)].concat(brandLines(d.biz).map(function (l) { return tx('p', l.cls, l.text); })))
-        ]),
-        tx('h1', 'doc-title', d.title || I.title),
-        meta
-      ]);
-      doc.appendChild(head);
+      paintBrand(doc, d.biz.c);
+      if (d.doc.verifyId === 'SAMPLE') doc.appendChild(el('p', { 'class': 'sample-note', dir: 'auto', text: I.sampleBanner }));
 
-      // options
-      var detail = el('section', { 'class': 'doc-sec', 'aria-live': 'polite' });
-      var optsSec = null;
-      if (d.options.length > 1) {
-        optsSec = el('section', { 'class': 'doc-sec' });
-        optsSec.appendChild(tx('h2', '', I.options));
+      // 1. the business
+      doc.appendChild(el('header', { 'class': 'doc-head' }, [
+        el('span', { 'class': 'doc-logo', 'aria-hidden': 'true', text: initialsOf(d.biz.name) }),
+        el('div', { 'class': 'doc-biz' }, [tx('p', 'doc-co', d.biz.name)].concat(brandLines(d.biz).map(function (l) {
+          return el('p', { 'class': l.cls }, [el('bdi', { dir: 'auto', text: l.text })]);
+        })))
+      ]));
+
+      // 2. the job, who it is for, and the total of what is chosen now
+      var meta = el('dl', { 'class': 'doc-meta' });
+      function metaRow(label, value) {
+        if (value) meta.appendChild(el('div', null, [tx('dt', '', label), el('dd', null, [el('bdi', { text: value })])]));
+      }
+      metaRow(I.preparedFor, d.client.name);
+      metaRow(I.number, d.doc.number);
+      metaRow(I.date, d.doc.date);
+      metaRow(I.validUntil, d.doc.validUntil);
+      var bigTotal = tx('p', 'doc-total num', '');
+      var bigWhat = tx('p', 'doc-total-what', '');
+      doc.appendChild(el('section', { 'class': 'doc-sec doc-job' }, [
+        tx('h1', 'doc-title', (d.title || I.title).replace(/ · /g, '\u00A0· ')), // a line never starts with the dot
+        meta,
+        el('div', { 'class': 'doc-sum', 'aria-live': 'polite' }, [tx('p', 'doc-total-k', I.total), bigTotal, bigWhat])
+      ]));
+
+      // 3. options
+      if (many) {
         var fs = el('fieldset', { 'class': 'options' });
         fs.appendChild(tx('legend', 'visually-hidden', I.options));
         d.options.forEach(function (op, i) {
@@ -332,18 +409,23 @@
           if (i === sel) inp.checked = true;
           inp.addEventListener('change', function () { sel = i; paint(); });
           // "Recommended" is a word as well as the highlight (colour is never the only signal).
-          var rec = i === d.rec ? tx('span', 'opt-rec', I.recommended) : null;
-          fs.appendChild(el('div', { 'class': 'option' + (i === d.rec ? ' option-rec' : '') }, [inp, el('label', { 'for': id }, [rec, tx('span', 'opt-name', op.name || (I.option + ' ' + (i + 1))), tx('span', 'opt-total num', op.total)])]));
+          fs.appendChild(el('div', { 'class': 'option' }, [inp, el('label', { 'for': id }, [
+            el('span', { 'class': 'opt-what' }, [
+              tx('span', 'opt-name', op.name || (I.option + ' ' + (i + 1))),
+              i === d.rec ? tx('span', 'opt-rec', I.recommended) : null
+            ]),
+            tx('span', 'opt-total num', op.total)
+          ])]));
         });
-        optsSec.appendChild(fs);
-        doc.appendChild(optsSec);
+        doc.appendChild(sec('', I.options, [fs]));
       }
+
+      // 4. sizes and lines
+      var detail = el('section', { 'class': 'doc-sec' });
       doc.appendChild(detail);
 
       // optional extras: tick boxes, never pre-ticked; each says what it adds
       if (d.extras.length) {
-        var exSec = el('section', { 'class': 'doc-sec' });
-        exSec.appendChild(tx('h2', '', I.extrasTitle));
         var efs = el('fieldset', { 'class': 'extras' });
         efs.appendChild(tx('legend', 'visually-hidden', I.extrasTitle));
         d.extras.forEach(function (x, i) {
@@ -360,90 +442,124 @@
             tx('span', 'extra-amt num', x.amount)
           ])]));
         });
-        exSec.appendChild(efs);
-        exSec.appendChild(tx('p', 'help', I.extrasHint));
-        doc.appendChild(exSec);
+        doc.appendChild(sec('', I.extrasTitle, [tx('p', 'hint', I.extrasHint), efs]));
       }
 
-      var terms = d.termsSummary ? el('section', { 'class': 'doc-sec' }, [tx('h2', '', I.terms), tx('p', 'doc-small-text', d.termsSummary)]) : null;
-      if (terms) doc.appendChild(terms);
+      // 5. accept
+      var chosen = el('p', { 'class': 'doc-intro' });
+      var nameInp = el('input', { type: 'text', id: 'client-name', autocomplete: 'name', maxlength: '80' });
+      nameInp.value = d.client.name;
+      var bWa = el('a', { 'class': 'btn btn-brand btn-block', rel: 'noopener', text: I.viaWhatsapp });
+      var bSms = el('a', { 'class': 'btn btn-brand btn-block', text: I.viaSms });
+      var bMail = el('a', { 'class': 'btn btn-brand btn-block', text: I.viaEmail });
+      var none = tx('p', 'hint', I.noContact);
+      var help = tx('p', 'hint', I.acceptHelp);
+      doc.appendChild(sec('accept', I.acceptTitle, [
+        chosen,
+        el('div', { 'class': 'field' }, [el('label', { 'for': 'client-name', text: I.yourName }), nameInp]),
+        help,
+        el('div', { 'class': 'accept-btns' }, [bWa, bSms, bMail]),
+        none,
+        safety()
+      ]));
 
-      // pay: only for a real https link; opens the business's own payment page
+      // 6. only now the money: a real https link that opens the business's own payment page
       var payLabels = { dep: I.payDeposit, depPlain: I.payDepositPlain, now: I.payNow };
       var pa = payAction(d, payLabels, sel, ticked);
       var payBtn = null;
       if (pa && safePayUrl(pa.href)) {
-        payBtn = el('a', { 'class': 'btn btn-brand btn-block pay-btn', href: pa.href, rel: 'noopener noreferrer', target: '_blank', text: pa.label });
-        doc.appendChild(el('section', { 'class': 'doc-sec pay-box' }, [
+        payBtn = el('a', { 'class': 'btn btn-line btn-block pay-btn', href: pa.href, rel: 'noopener noreferrer', target: '_blank', text: pa.label });
+        doc.appendChild(sec('pay-box', pa.kind === 'deposit' ? I.deposit : I.payTitle, [
+          safety(),
           payBtn,
           // the destination's address, so a client always sees where the button goes
-          tx('p', 'help', I.payNote + ' · ' + payHost(pa.href))
+          el('p', { 'class': 'hint', dir: 'auto', text: I.payNote }),
+          el('p', { 'class': 'pay-host' }, [el('bdi', { dir: 'ltr', text: payHost(pa.href) })])
         ]));
       }
 
-      // accept
-      var acc = el('section', { 'class': 'doc-sec accept' });
-      acc.appendChild(tx('h2', '', I.acceptTitle));
-      var chosen = tx('p', 'doc-intro', '');
-      acc.appendChild(chosen);
-      var nameField = el('div', { 'class': 'field' });
-      var nameInp = el('input', { type: 'text', id: 'client-name', autocomplete: 'name', maxlength: '80' });
-      nameInp.value = d.client.name;
-      nameField.appendChild(el('label', { 'for': 'client-name', text: I.yourName }));
-      nameField.appendChild(nameInp);
-      acc.appendChild(nameField);
-      var btns = el('div', { 'class': 'accept-btns' });
-      var bWa = el('a', { 'class': 'btn btn-brand btn-block', rel: 'noopener', text: I.viaWhatsapp });
-      var bSms = el('a', { 'class': 'btn btn-brand btn-block', text: I.viaSms });
-      var bMail = el('a', { 'class': 'btn btn-brand btn-block', text: I.viaEmail });
-      [bWa, bSms, bMail].forEach(function (b) { btns.appendChild(b); });
-      acc.appendChild(btns);
-      var none = tx('p', 'help', I.noContact);
-      acc.appendChild(none);
-      acc.appendChild(tx('p', 'help', I.acceptHelp));
-      doc.appendChild(acc);
+      // 7. terms
+      var terms = termsOf(d);
+      if (terms) {
+        var kids = [];
+        if (terms.lines.length > 1) kids.push(el('ul', { 'class': 'doc-terms' }, terms.lines.map(function (t) { return tx('li', '', t); })));
+        else if (terms.lines.length) kids.push(tx('p', 'doc-terms', terms.lines[0]));
+        if (terms.more) kids.push(tx('p', 'doc-terms-more', I.termsInPdf));
+        doc.appendChild(sec('', I.terms, kids));
+      }
+
+      // 8. a quiet foot: which document this is and how to check it
+      doc.appendChild(el('div', { 'class': 'doc-foot' }, [
+        d.doc.verifyId ? el('p', null, [tx('span', '', I.checkCode + ' '), el('bdi', { 'class': 'num', text: d.doc.verifyId })]) : null,
+        el('p', null, [el('a', { href: I.verifyUrl + (d.doc.verifyId ? '#' + encodeURIComponent(d.doc.verifyId) : ''), text: I.howToCheck })])
+      ]));
 
       function paint() {
         var op = d.options[sel];
+        var live = liveTotals(d, sel, ticked);
+        var total = live && ticked.length ? live.total : op.total;
+        var names = ticked.map(function (j) { return d.extras[j].label; });
+        bigTotal.textContent = total;
+        bigTotal.className = 'doc-total num' + (total.replace(/[\u200E\u200F\u061C]/g, '').length > 13 ? ' doc-total-long' : '');
+        // under the total: what it is for, when there is a choice
+        bigWhat.textContent = many || names.length ? [many ? op.name || (I.option + ' ' + (sel + 1)) : ''].concat(live ? names : []).filter(Boolean).join(' + ') : '';
+        bigWhat.hidden = !bigWhat.textContent;
+
         while (detail.firstChild) detail.removeChild(detail.firstChild);
         detail.appendChild(tx('h2', '', op.name || I.option));
         var tbody = el('tbody');
+        var priced = false;
         op.lines.forEach(function (l) {
+          if (l.amount) priced = true;
           tbody.appendChild(el('tr', null, [
-            el('td', null, [tx('span', '', l.label), l.qty ? tx('small', 'line-qty num', l.qty) : null]),
+            el('td', null, [tx('span', 'line-label', l.label), l.qty ? tx('small', 'line-qty num', l.qty) : null]),
             tx('td', 'amt num', l.amount)
           ]));
         });
         var tfoot = el('tfoot');
-        function foot(label, value, cls) { if (value) tfoot.appendChild(el('tr', { 'class': cls || null }, [tx('th', '', label), tx('td', 'amt num', value)])); }
-        var live = liveTotals(d, sel, ticked);
+        function foot(label, value, cls) { if (value) tfoot.appendChild(el('tr', { 'class': cls || null }, [el('th', { scope: 'row', text: label }), tx('td', 'amt num', value)])); }
+        if (op.subtotal && op.subtotal !== op.total) foot(I.subtotal, op.subtotal);
         if (op.tax) foot(op.tax.label || I.tax, op.tax.amount);
-        if (op.subtotal && op.subtotal !== op.total) tfoot.insertBefore(el('tr', null, [tx('th', '', I.subtotal), tx('td', 'amt num', op.subtotal)]), tfoot.firstChild);
         foot(I.total, op.total, ticked.length ? null : 'tot');
         // the extras ticked, then the total with them
         ticked.forEach(function (j) { foot(d.extras[j].label, d.extras[j].amount); });
         if (ticked.length && live) foot(I.totalWithExtras, live.total, 'tot');
-        foot(I.deposit, d.deposit && live && live.deposit ? d.deposit + ' · ' + live.deposit : d.deposit);
-        var table = el('table', { 'class': 'doc-table lines' }, [
-          el('thead', null, [el('tr', null, [tx('th', '', I.item), tx('th', 'amt', I.amount)])]), tbody, tfoot
-        ]);
-        table.querySelector('thead th').setAttribute('scope', 'col');
-        detail.appendChild(el('div', { 'class': 'table-wrap' }, [table]));
-        var names = ticked.map(function (j) { return d.extras[j].label; });
-        chosen.textContent = I.acceptedOption + ': ' + (op.name || I.option) + (names.length ? ' + ' + names.join(', ') : '') + ' · ' + (live && ticked.length ? live.total : op.total);
+        var depMoney = live && live.deposit ? live.deposit : !many && !ticked.length ? d.depositAmount : '';
+        foot(I.deposit, d.deposit && depMoney && d.deposit !== depMoney ? d.deposit + ' · ' + depMoney : d.deposit);
+        var head = priced ? el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: I.item }), el('th', { scope: 'col', 'class': 'amt', text: I.amount })])]) : null;
+        detail.appendChild(el('table', { 'class': 'doc-table' }, [head, tbody, tfoot]));
+
+        while (chosen.firstChild) chosen.removeChild(chosen.firstChild);
+        chosen.appendChild(tx('span', '', I.acceptedOption + ': '));
+        // without sums (a damaged link) the extras are listed after the option's own total, never as part of it
+        var summed = live && names.length ? ' + ' + names.join(', ') : '';
+        var after = !live && names.length ? ' + ' + ticked.map(function (j) { return d.extras[j].label + ' ' + d.extras[j].amount; }).join(', ') : '';
+        // one option: the job says more than "Scope of work"
+        chosen.appendChild(tx('bdi', '', ((many ? op.name : d.title || op.name) || I.option) + summed));
+        chosen.appendChild(tx('span', '', ' '));
+        chosen.appendChild(tx('strong', 'doc-intro-total num', total));
+        if (after) chosen.appendChild(tx('bdi', '', after));
         if (payBtn) payBtn.textContent = payAction(d, payLabels, sel, ticked).label;
         links();
       }
 
       function links() {
         var L = acceptLinks(d, sel, nameInp.value.replace(/^\s+|\s+$/g, ''), I.msgs, I.emailSubject, ticked);
-        function set(b, href) { if (href) { b.setAttribute('href', href); b.style.display = ''; } else { b.removeAttribute('href'); b.style.display = 'none'; } }
+        var first = true;
+        // the first way that works is the button; the others are there, but quieter
+        function set(b, href) {
+          b.hidden = !href;
+          if (!href) { b.removeAttribute('href'); return; }
+          b.setAttribute('href', href);
+          b.className = 'btn btn-block ' + (first ? 'btn-brand' : 'btn-line');
+          first = false;
+        }
         set(bWa, L.wa); set(bSms, L.sms); set(bMail, L.mail);
-        none.style.display = L.wa || L.sms || L.mail ? 'none' : '';
+        none.hidden = !first;
+        help.hidden = first;
       }
       nameInp.addEventListener('input', links);
 
-      rootEl.appendChild(note);
       rootEl.appendChild(doc);
       paint();
     }
