@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Learn to play Wadi Kings: the guide with pictures</title>
+  <meta name="description" content="How to play Wadi Kings, step by step and with pictures: your first turn, moving and attacking, gold and food, every building, the four peoples and how to win your first match." />
+  
+  <meta name="theme-color" content="#fdf6e4" />
+  <meta name="apple-itunes-app" content="app-id=6831518435" />
+  <link rel="canonical" href="https://hassma0k.github.io/wadi/learn/" />
+  <link rel="alternate" hreflang="en" href="https://hassma0k.github.io/wadi/learn/" />
+  <link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/wadi/ar/learn/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Wadi Kings" />
+  <meta property="og:title" content="Learn to play Wadi Kings" />
+  <meta property="og:description" content="The whole game in short steps and pictures, from your first move to your first win." />
+  <meta property="og:url" content="https://hassma0k.github.io/wadi/learn/" />
+  <meta property="og:image" content="https://hassma0k.github.io/wadi/og-en.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../img/favicon.png" />
+  <link rel="apple-touch-icon" href="../img/icon.png" />
+  <link rel="preload" href="../fonts/baloo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../landing.css" />
+  <script>
+    document.documentElement.className = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? 'is-ios' : 'no-ios';
+  </script>
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/icon.png" alt="" width="34" height="34" /> Wadi Kings</a>
+    <nav aria-label="Main">
+      <a href="../ar/learn/" lang="ar" hreflang="ar">العربية</a>
+      <a class="get" href="https://apps.apple.com/app/id6831518435">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow">
+  <div class="learn-hero">
+    <h1>Learn to play</h1>
+    <p class="lead">Read the first three chapters and you can start your first match. Come back for the rest when you need it.</p>
+    <nav aria-label="Chapters" id="contents">
+      <ol class="toc">
+        <li><a href="#goal">The goal</a></li>
+        <li><a href="#first-turn">Your first turn</a></li>
+        <li><a href="#move">Move and capture</a></li>
+        <li><a href="#fight">Who beats whom</a></li>
+        <li><a href="#attack">The attack preview</a></li>
+        <li><a href="#gold-food">Gold and food</a></li>
+        <li><a href="#buildings">Buildings</a></li>
+        <li><a href="#peoples">The four peoples</a></li>
+        <li><a href="#win">Win your first match</a></li>
+        <li><a href="#tips">Good tricks</a></li>
+        <li><a href="#majlis">Host a Majlis Night</a></li>
+        <li><a href="#friend">Play a friend</a></li>
+        
+      </ol>
+    </nav>
+  </div>
+
+  <div class="guide">
+
+  <section class="ch" id="goal">
+    <h2>The goal</h2>
+    <p class="lead">You are blue. Take the red capital and you win.</p>
+    <img class="pic" src="../img/learn-goal.svg" width="500" height="300" alt="Your blue capital in one corner, the red capital in the opposite corner, and an arrow from your rider to the red capital" />
+    <p>To take it, beat the soldier standing in it, then walk one of your own soldiers in.</p>
+    <p>If nobody has done that after <span data-r="MAX_TURNS">30</span> turns, the kingdom with more points wins. Land, towns and soldiers all give points.</p>
+  </section>
+
+  <section class="ch" id="first-turn">
+    <h2>Your first turn</h2>
+    <p>You start with a capital, one Spearman, about <span data-r="START_GOLD">10</span> gold and a little food. Do these four things:</p>
+    <ol class="steps">
+      <li><b>1</b><div><h3>Build a farm</h3><p>Tap an empty green tile inside your blue border and choose Farm. Next to water is best.</p></div></li>
+      <li><b>2</b><div><h3>Move your Spearman</h3><p>Tap him, then tap a lit tile. Walk towards the nearest village.</p></div></li>
+      <li><b>3</b><div><h3>Train a soldier</h3><p>Tap your capital and choose one. The new soldier can move next turn.</p></div></li>
+      <li><b>4</b><div><h3>Tap End turn</h3><p>Red plays, then it is your turn again, with new gold and food.</p></div></li>
+    </ol>
+    <p class="say"><b>Changed your mind?</b> Undo takes back moves, buildings and training. It cannot take back an attack.</p>
+  </section>
+
+  <section class="ch" id="move">
+    <h2>Move and capture</h2>
+    <p>Tap a soldier. The lit tiles show everywhere he can go.</p>
+    <div class="pair">
+      <figure><img src="../img/learn-move-1.svg" width="400" height="300" loading="lazy" alt="A rider with lit tiles around him; one of them is a village" /><figcaption>1. The village is on a lit tile. Tap it.</figcaption></figure>
+      <figure><img src="../img/learn-move-2.svg" width="400" height="300" loading="lazy" alt="The rider stands in the village. It is now a town with a blue flag, and the land around it is blue" /><figcaption>2. Now it is your town, and the land around it is yours.</figcaption></figure>
+    </div>
+    <p>A town gives you <span data-r="SETTLEMENT_YIELD.town.gold">1</span> gold and <span data-r="SETTLEMENT_YIELD.town.food">1</span> food every turn, room for <span data-r="armyPerTown">2</span> more soldiers, and a new place to train them. You can take enemy towns the same way.</p>
+    <ul class="plainlist">
+      <li><b>Forest, hills and desert</b> are slow. Most soldiers need a whole turn to enter one.</li>
+      <li><b>Water</b> blocks everyone. Walk around it.</li>
+      <li><b>Forest and hills</b> also protect: a soldier standing there has <span data-r="TERRAIN_DEF.forest">+1</span> defence.</li>
+      <li>A soldier can move and then attack, but not attack and then move.</li>
+    </ul>
+    <div class="bcard"><img src="../img/learn-well.svg" width="200" height="100" loading="lazy" alt="An old well in the desert with a rider next to it" /><div><h3>Old wells</h3><p>The first soldier to reach one finds a gift: <span data-r="WELL.gold">5</span> gold, <span data-r="WELL.food">5</span> food or a promotion.</p></div></div>
+  </section>
+
+  <section class="ch" id="fight">
+    <h2>Who beats whom</h2>
+    <p>Attack the soldier you beat and you hit much harder: one and a half times as strong.</p>
+    <div class="beats">
+      <figure><img src="../img/unit-spear.svg" width="72" height="72" alt="" />Spearman</figure>
+      <span class="arr">beats</span>
+      <figure><img src="../img/unit-rider.svg" width="72" height="72" alt="" />Rider</figure>
+      <span class="arr">beats</span>
+      <figure><img src="../img/unit-archer.svg" width="72" height="72" alt="" />Archer</figure>
+    </div>
+    <p>And it goes round: the Archer beats the Spearman. Riders also beat Catapults.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><td></td><th scope="col">Price</th><th scope="col">Eats</th><th scope="col">Health</th><th scope="col">Attack</th><th scope="col">Steps</th><th scope="col">Reach</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><div><img src="../img/unit-spear.svg" alt="" width="38" height="38" />Spearman</div></th><td data-r="UNITS.spear.cost">4</td><td data-r="UNITS.spear.upkeep">2</td><td data-r="UNITS.spear.hp">10</td><td data-r="UNITS.spear.atk">6</td><td data-r="UNITS.spear.move">1</td><td data-r="UNITS.spear.range">1</td></tr>
+          <tr><th scope="row"><div><img src="../img/unit-archer.svg" alt="" width="38" height="38" />Archer</div></th><td data-r="UNITS.archer.cost">5</td><td data-r="UNITS.archer.upkeep">2</td><td data-r="UNITS.archer.hp">9</td><td data-r="UNITS.archer.atk">5</td><td data-r="UNITS.archer.move">1</td><td data-r="UNITS.archer.range">2</td></tr>
+          <tr><th scope="row"><div><img src="../img/unit-rider.svg" alt="" width="38" height="38" />Rider</div></th><td data-r="UNITS.rider.cost">6</td><td data-r="UNITS.rider.upkeep">3</td><td data-r="UNITS.rider.hp">10</td><td data-r="UNITS.rider.atk">7</td><td data-r="UNITS.rider.move">2</td><td data-r="UNITS.rider.range">1</td></tr>
+          <tr><th scope="row"><div><img src="../img/unit-catapult.svg" alt="" width="38" height="38" />Catapult</div></th><td data-r="UNITS.catapult.cost">8</td><td data-r="UNITS.catapult.upkeep">2</td><td data-r="UNITS.catapult.hp">8</td><td data-r="UNITS.catapult.atk">8</td><td data-r="UNITS.catapult.move">1</td><td data-r="UNITS.catapult.range">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>How far they reach</h3>
+    <p>Spearmen and Riders hit the tile next to them. Archers and Catapults shoot from further away.</p>
+    <div class="pair">
+      <figure><img src="../img/learn-range-archer.svg" width="500" height="500" loading="lazy" alt="An archer can hit all 24 tiles up to two steps away" /><figcaption>The Archer hits near and far.</figcaption></figure>
+      <figure><img src="../img/learn-range-catapult.svg" width="500" height="500" loading="lazy" alt="A catapult hits only the outer ring, exactly two steps away" /><figcaption>The Catapult hits only the outer ring. Walls do not stop it, but guard it well.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ch" id="attack">
+    <h2>The attack preview</h2>
+    <p>Enemies you can hit have a red ring. Tap one, and the game tells you exactly what will happen before you agree. There is no luck in it.</p>
+    <img class="pic" src="../img/learn-attack.svg" width="400" height="200" loading="lazy" alt="A blue rider next to a red archer, who has a red ring around him" />
+    <div class="fight">
+      <div class="vs"><div><img src="../img/unit-rider.svg" alt="" width="68" height="68" loading="lazy" />Your Rider</div><img src="../img/ic-swords.svg" alt="attacks" width="40" height="40" loading="lazy" /><div><img src="../img/unit-archer-red.svg" alt="" width="68" height="68" loading="lazy" />Red Archer</div></div>
+      <dl><div><dt>You deal</dt><dd class="good"><span data-r="ex.riderArcher.dmg">9</span>, and he is gone</dd></div><div><dt>He hits back</dt><dd class="good"><span data-r="ex.riderArcher.counter">0</span></dd></div></dl>
+    </div>
+    <p>Now the wrong way round, an Archer attacking the Rider next to him:</p>
+    <div class="fight">
+      <div class="vs"><div><img src="../img/unit-archer.svg" alt="" width="68" height="68" loading="lazy" />Your Archer</div><img src="../img/ic-swords.svg" alt="attacks" width="40" height="40" loading="lazy" /><div><img src="../img/unit-rider-red.svg" alt="" width="68" height="68" loading="lazy" />Red Rider</div></div>
+      <dl><div><dt>You deal</dt><dd class="badt">only <span data-r="ex.archerRider.dmg">4</span></dd></div><div><dt>He hits back</dt><dd class="badt"><span data-r="ex.archerRider.counter">4</span></dd></div></dl>
+    </div>
+    <ul class="plainlist">
+      <li>You always strike first. The other soldier hits back only if he is still alive and can reach you, and only with half his strength.</li>
+      <li>A wounded soldier hits more softly.</li>
+      <li>Shoot from two tiles away and a Spearman or Rider cannot answer.</li>
+      <li>A soldier who beats <span data-r="VETERAN.kills">3</span> enemies becomes a veteran and is stronger for the rest of the match.</li>
+    </ul>
+  </section>
+
+  <section class="ch" id="gold-food">
+    <h2>Gold and food</h2>
+    <div class="bcards">
+      <div class="bcard"><img src="../img/ic-gold.svg" width="100" height="100" loading="lazy" alt="" /><div><h3>Gold</h3><p>Buys buildings and soldiers. Your capital gives <span data-r="SETTLEMENT_YIELD.capital.gold">2</span> every turn. Mines and markets give more.</p></div></div>
+      <div class="bcard"><img src="../img/ic-food.svg" width="100" height="100" loading="lazy" alt="" /><div><h3>Food</h3><p>Every soldier eats every turn. Your capital gives <span data-r="SETTLEMENT_YIELD.capital.food">2</span>. Farms give more.</p></div></div>
+    </div>
+    <p class="say"><b>An example.</b> 4 Spearmen eat <span data-r="upkeep4">8</span> food a turn. Your capital makes only <span data-r="SETTLEMENT_YIELD.capital.food">2</span>. Without farms and towns, your store runs dry and soldiers leave you.</p>
+    <p>Look at the small number beside your food at the top of the screen. If it is red with a minus, build a farm before you train anyone.</p>
+    <p>Your capital can store <span data-r="SETTLEMENT_YIELD.capital.store">10</span> food, and each town adds <span data-r="SETTLEMENT_YIELD.town.store">5</span>. Anything above that is lost, so when the store is full, train another soldier.</p>
+    <h3>How many soldiers?</h3>
+    <p>With only your capital you can have <span data-r="armyStart">6</span>. Each town adds <span data-r="armyPerTown">2</span>. For <span data-r="EXPAND.cost">6</span> gold you can also expand a town or your capital once, for <span data-r="EXPAND.army">2</span> more. The most you can have is <span data-r="ARMY_MAX">14</span>.</p>
+  </section>
+
+  <section class="ch" id="buildings">
+    <h2>Buildings</h2>
+    <p>Build on empty tiles inside your border. There are four that everyone can build.</p>
+    <div class="bcards">
+      <div class="bcard"><img src="../img/bld-farm.svg" width="100" height="100" loading="lazy" alt="" /><div><h3>Farm</h3><p><span class="cost"><span data-r="BUILDINGS.farm.cost">3</span> gold.</span> <span data-r="FARM_FOOD">+1</span> food a turn. Goes on green plains or an oasis.</p></div></div>
+      <div class="bcard"><img src="../img/bld-mine.svg" width="100" height="100" loading="lazy" alt="" /><div><h3>Mine</h3><p><span class="cost"><span data-r="BUILDINGS.mine.cost">5</span> gold.</span> <span data-r="MINE_GOLD">+2</span> gold a turn. Goes on hills.</p></div></div>
+      <div class="bcard"><img src="../img/bld-market.svg" width="100" height="100" loading="lazy" alt="" /><div><h3>Market</h3><p><span class="cost"><span data-r="BUILDINGS.market.cost">6</span> gold.</span> <span data-r="MARKET_BASE">+2</span> gold a turn, and 1 more for each farm beside it, up to <span data-r="MARKET_MAX">4</span>.</p></div></div>
+      <div class="bcard"><img src="../img/bld-tower.svg" width="100" height="100" loading="lazy" alt="" /><div><h3>Tower</h3><p><span class="cost"><span data-r="BUILDINGS.tower.cost">5</span> gold.</span> Hits every enemy beside it for <span data-r="TOWER_DMG">3</span> when your turn starts.</p></div></div>
+    </div>
+    <h3>Put them in the right place</h3>
+    <div class="pair">
+      <figure><img src="../img/learn-farm-wet.svg" width="200" height="100" loading="lazy" alt="A farm beside water" /><figcaption>A farm beside water gives <span data-r="farmWet">2</span> food instead of <span data-r="FARM_FOOD">1</span>.</figcaption></figure>
+      <figure><img src="../img/learn-market.svg" width="300" height="100" loading="lazy" alt="A market between two farms" /><figcaption>A market between two farms gives <span data-r="marketTwo">4</span> gold.</figcaption></figure>
+    </div>
+    <ul class="plainlist">
+      <li>Each building of the same kind costs <span data-r="BUILD_STEP">2</span> gold more than the last. Your second farm costs <span data-r="farm2">5</span>.</li>
+      <li>You can upgrade a building once to Level II. A farm costs <span data-r="farmUp">5</span> gold to upgrade and gives <span data-r="FARM_FOOD">1</span> more food.</li>
+      <li>Walls cost <span data-r="WALL_COST">5</span> gold and give the soldier inside a town or your capital <span data-r="WALL_DEF">+2</span> defence.</li>
+    </ul>
+    <div class="bcard"><img src="../img/learn-occupy.svg" width="200" height="100" loading="lazy" alt="Your spearman standing on a red farm" /><div><h3>Spoil the enemy's buildings</h3><p>Stand on an enemy building and it earns nothing. Raze it to destroy it and take half its price in gold.</p></div></div>
+  </section>
+
+  <section class="ch" id="peoples">
+    <h2>The four peoples</h2>
+    <p>Each people has a gift, one power to use once in a match, its own soldier and its own building. To train your own soldier, expand your capital or a town first. You can have <span data-r="UNIQUE_MAX">2</span> of them at a time.</p>
+
+    <article class="peo">
+      <header><img src="../img/race-riders.svg" width="66" height="66" alt="" loading="lazy" /><div><h3>Desert Riders</h3><span>Fast. Free to play.</span></div></header>
+      <ul>
+        <li><img src="../img/unit-rider.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Gift:</b> Riders cost <span data-r="RACES.riders.riderDiscount">1</span> gold less, and desert does not slow you down.</span></li>
+        <li><img src="../img/ab-riders.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Raid:</b> every soldier moves <span data-r="ABILITY.raidMove">1</span> extra tile this turn.</span></li>
+        <li><img src="../img/unit-raider.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Dune Raider:</b> if he strikes before moving, he can still ride away.</span></li>
+        <li><img src="../img/bld-outpost.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Desert Outpost:</b> soldiers beside it move <span data-r="PEOPLE_B.outpostMove">1</span> extra tile.</span></li>
+      </ul>
+    </article>
+
+    <article class="peo">
+      <header><img src="../img/race-farmers.svg" width="66" height="66" alt="" loading="lazy" /><div><h3>River Farmers</h3><span>Well fed. Free to play, and good for a first match.</span></div></header>
+      <ul>
+        <li><img src="../img/bld-farm.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Gift:</b> farms cost <span data-r="RACES.farmers.farmDiscount">1</span> gold less.</span></li>
+        <li><img src="../img/ab-farmers.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Harvest:</b> <span data-r="ABILITY.harvestFood">5</span> food for each farm at once, as much as your store can hold, and every soldier heals <span data-r="ABILITY.harvestHeal">4</span>.</span></li>
+        <li><img src="../img/unit-hguard.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Harvest Guard:</b> costs only <span data-r="UNITS.hguard.cost">2</span> gold, plus <span data-r="UNITS.hguard.foodCost">6</span> food.</span></li>
+        <li><img src="../img/bld-waterwheel.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Water Wheel:</b> <span data-r="PEOPLE_B.wheelPerFarm">1</span> food for each farm beside it, up to <span data-r="PEOPLE_B.wheelMax">4</span>.</span></li>
+      </ul>
+    </article>
+
+    <article class="peo">
+      <header><img src="../img/race-clans.svg" width="66" height="66" alt="" loading="lazy" /><div><h3>Mountain Clans</h3><span>Solid. In the Kingdom Pass, or one free match to try.</span></div></header>
+      <ul>
+        <li><img src="../img/bld-mine.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Gift:</b> each mine gives <span data-r="RACES.clans.mineBonus">1</span> gold more, hills do not slow you down, and walls cost only <span data-r="RACES.clans.wallCost">3</span>.</span></li>
+        <li><img src="../img/ab-clans.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Stand firm:</b> every soldier has <span data-r="ABILITY.standFirmDef">+4</span> defence until your next turn.</span></li>
+        <li><img src="../img/unit-mtarcher.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Mountain Archer:</b> hits harder when he shoots from hills or forest.</span></li>
+        <li><img src="../img/bld-keep.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Mountain Keep:</b> soldiers on it or beside it have <span data-r="PEOPLE_B.keepDef">+2</span> defence.</span></li>
+      </ul>
+    </article>
+
+    <article class="peo">
+      <header><img src="../img/race-traders.svg" width="66" height="66" alt="" loading="lazy" /><div><h3>Sea Traders</h3><span>Wealthy. In the Kingdom Pass, or one free match to try.</span></div></header>
+      <ul>
+        <li><img src="../img/bld-market.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Gift:</b> each market gives <span data-r="RACES.traders.marketBonus">1</span> gold more.</span></li>
+        <li><img src="../img/ab-traders.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Caravan:</b> <span data-r="ABILITY.caravanGold">2</span> gold at once for each town and for your capital.</span></li>
+        <li><img src="../img/unit-blade.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Hired Blade:</b> costs <span data-r="UNITS.blade.cost">9</span> gold, but never eats your food.</span></li>
+        <li><img src="../img/bld-bazaar.svg" width="52" height="52" alt="" loading="lazy" /><span><b>Grand Bazaar:</b> <span data-r="PEOPLE_B.bazaarPerTown">1</span> gold a turn for each town and your capital, up to <span data-r="PEOPLE_B.bazaarMax">5</span>.</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="ch" id="win">
+    <h2>Win your first match</h2>
+    <p>Choose River Farmers and an Easy opponent, then follow this plan.</p>
+    <ol class="steps">
+      <li><b>1</b><div><h3>Farms first</h3><p>Build two farms early, beside water if you can.</p></div></li>
+      <li><b>2</b><div><h3>Take the villages near you</h3><p>There are three on your side. Get to them before red does.</p></div></li>
+      <li><b>3</b><div><h3>Then gold</h3><p>Put a mine on a hill, or a market between your farms.</p></div></li>
+      <li><b>4</b><div><h3>Build a mixed army</h3><p>Two Spearmen, two Archers and a Rider have an answer to every soldier. Add a Catapult if red has walls.</p></div></li>
+      <li><b>5</b><div><h3>Go together</h3><p>Walk to the red capital as a group, Spearmen in front and Archers behind. A soldier who goes alone is easy to beat.</p></div></li>
+      <li><b>6</b><div><h3>Clear it and walk in</h3><p>Beat the soldier inside with your Archers and Catapult, then step into the capital. You win.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="ch" id="tips">
+    <h2>Good tricks</h2>
+    <ul class="plainlist">
+      <li><b>Leave one soldier in your capital.</b> If it is empty, a fast Rider can walk in and you lose.</li>
+      <li><b>Let the wounded rest.</b> A soldier who does nothing for a turn on your own land heals <span data-r="HEAL_IDLE">3</span>, or <span data-r="HEAL_WALLED">5</span> behind walls.</li>
+      <li><b>Attack together.</b> Two hits on one enemy are better than one hit on two. A beaten soldier cannot hit back.</li>
+      <li><b>Archers first, then the others.</b> Weaken him from far away, then finish him up close.</li>
+      <li><b>Fight from hills and forest.</b> Let the enemy come to you across open ground.</li>
+      <li><b>Keep your power for the big moment.</b> You can use it only once.</li>
+    </ul>
+  </section>
+
+  <section class="ch" id="majlis">
+    <h2>Host a Majlis Night</h2>
+    <p class="lead">One phone, <span data-r="majlis.min">2</span> to <span data-r="majlis.max">8</span> players, no internet needed in the app.</p>
+    <ol class="steps">
+      <li><b>1</b><div><h3>Open Majlis Night</h3><p>It is on the home screen. Add everyone's name.</p></div></li>
+      <li><b>2</b><div><h3>Choose the target</h3><p>First to 2, 3 or 5 wins takes the night. With many players, choose 2.</p></div></li>
+      <li><b>3</b><div><h3>The first two play</h3><p>Each picks a people. Pass the phone after every turn.</p></div></li>
+      <li><b>4</b><div><h3>The winner stays</h3><p>The loser goes to the back of the line and the next player sits down.</p></div></li>
+      <li><b>5</b><div><h3>Share the table</h3><p>Send the final table to the group. The game also shows a QR code, so your guests can get the app.</p></div></li>
+    </ol>
+    
+    <p class="say"><b>For the host:</b> if you own the Kingdom Pass, everyone who plays on your phone can choose all four peoples.</p>
+  </section>
+
+  <section class="ch" id="friend">
+    <h2>Play a friend</h2>
+    <p>For a friend who is somewhere else. It is free, and nobody needs an account.</p>
+    <ol class="steps">
+      <li><b>1</b><div><h3>Tap Play a friend</h3><p>Then tap Create a game.</p></div></li>
+      <li><b>2</b><div><h3>Send the code</h3><p>A short code, or a link you can send on WhatsApp. Your friend can use the app or any browser.</p></div></li>
+      <li><b>3</b><div><h3>Play when you like</h3><p>Take your turn now or tonight. The match waits for both of you.</p></div></li>
+    </ol>
+  </section>
+
+  
+
+  </div>
+  <p><a class="totop" href="#contents">Back to the chapters</a></p>
+</main>
+
+<section class="final" id="download">
+  <div class="wrap">
+    <h2>Ready? Play your first match</h2>
+    <div class="cta">
+      <a class="store-badge" href="https://apps.apple.com/app/id6831518435" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
+      <a class="btn btn-browser" href="../play/?lang=en">Play in your browser</a>
+    </div>
+    <p class="cta-note">Free. No ads. No account.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wadi Kings · ملوك الوادي</span>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../ar/learn/" lang="ar" hreflang="ar">العربية</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="getbar" id="getbar">
+  <span>Wadi Kings<small>Free, no ads</small></span>
+  <a class="btn only-ios" href="https://apps.apple.com/app/id6831518435">Download</a>
+  <a class="btn only-other" href="../play/?lang=en">Play now</a>
+</div>
+<script>
+  // Show the download bar once the reader is past the contents list, until the buttons at the end.
+  if ('IntersectionObserver' in window) {
+    var seen = new Set(), bar = document.getElementById('getbar');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      bar.classList.toggle('on', !seen.size);
+    });
+    document.querySelectorAll('.cta, .learn-hero').forEach(function (c) { io.observe(c); });
+  }
+</script>
+</body>
+</html>

@@ -3,341 +3,214 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Wadi Kings: kingdom strategy for iPhone, iPad and the web</title>
-  <meta name="description" content="Build farms and mines, feed your army, and take the rival capital in 10-15 minute turn-based battles. Four peoples, each with its own troop, Wadi Kings Pro with a valley 4 times bigger, a daily map and friend matches by code. Free on the App Store, no ads, no timers, no pay-to-win. English and Arabic." />
+  <title>Wadi Kings: a kingdom strategy game in 15 minutes</title>
+  <meta name="description" content="A turn-based strategy game for iPhone and iPad. Build a small kingdom, feed your army and take the rival capital in about 15 minutes. Majlis Night for 2 to 8 players on one phone. Free, no ads, Arabic and English." />
   
-  <meta name="theme-color" content="#f3e6cc" />
+  <meta name="theme-color" content="#fbd375" />
+  <meta name="apple-itunes-app" content="app-id=6831518435" />
   <link rel="canonical" href="https://hassma0k.github.io/wadi/" />
   <link rel="alternate" hreflang="en" href="https://hassma0k.github.io/wadi/" />
   <link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/wadi/ar/" />
   <link rel="alternate" hreflang="x-default" href="https://hassma0k.github.io/wadi/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Wadi Kings" />
-  <meta property="og:title" content="Wadi Kings: pocket kingdom strategy" />
-  <meta property="og:description" content="Build, feed, conquer. 15-minute turn-based battles for iPhone, iPad and the web. New: Wadi Kings Pro. Free, no ads, no timers." />
+  <meta property="og:title" content="Wadi Kings: 15 minutes. One kingdom." />
+  <meta property="og:description" content="Build a small kingdom, feed your army and take the rival capital. Free on iPhone and iPad, and in your browser. No ads." />
   <meta property="og:url" content="https://hassma0k.github.io/wadi/" />
   <meta property="og:image" content="https://hassma0k.github.io/wadi/og-en.png" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ar_SA" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Wadi Kings: pocket kingdom strategy" />
-  <meta name="twitter:description" content="Build, feed, conquer. 15-minute turn-based battles. New: Wadi Kings Pro. Free, no ads, no timers." />
-  <meta name="twitter:image" content="https://hassma0k.github.io/wadi/og-en.png" />
   <link rel="icon" type="image/png" href="img/favicon.png" />
   <link rel="apple-touch-icon" href="img/icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" />
+  <link rel="preload" href="fonts/baloo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="landing.css" />
+  <script>
+    // iPhone, iPad and Mac go to the App Store first; every other device gets the browser button first.
+    document.documentElement.className = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? 'is-ios' : 'no-ios';
+  </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"VideoGame","name":"Wadi Kings","url":"https://hassma0k.github.io/wadi/","description":"Turn-based kingdom strategy: build farms and mines, feed your army, and take the rival capital in 10-15 minute battles. Four peoples with their own troops, and Wadi Kings Pro. Free, no ads, no timers.","sameAs":["https://apps.apple.com/app/id6831518435"],"genre":["Strategy","Turn-based strategy"],"inLanguage":["en","ar"],"gamePlatform":["Web browser","iOS"],"applicationCategory":"Game","playMode":["SinglePlayer","MultiPlayer"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Wadi Kings","url":"https://hassma0k.github.io/wadi/","description":"A turn-based kingdom strategy game: build, feed your army and take the rival capital in about 15 minutes. Free, no ads.","sameAs":["https://apps.apple.com/app/id6831518435"],"genre":["Strategy","Turn-based strategy"],"inLanguage":["en","ar"],"gamePlatform":["iOS","Web browser"],"applicationCategory":"Game","playMode":["SinglePlayer","MultiPlayer"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36" /> Wadi Kings</a>
-    <div class="top-actions">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="btn btn-play" href="https://apps.apple.com/app/id6831518435">Get the app</a>
-    </div>
+    <a class="brand" href="#main"><img src="img/icon.png" alt="" width="34" height="34" /> Wadi Kings</a>
+    <nav aria-label="Main">
+      <a href="learn/">Learn to play</a>
+      <a href="ar/" lang="ar" hreflang="ar">العربية</a>
+      <a class="get" href="https://apps.apple.com/app/id6831518435">Get the app</a>
+    </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="wrap">
       <div class="hero-copy">
-        <img class="hero-icon" src="img/icon.png" alt="Wadi Kings icon: a sand-coloured fortress with a blue flag" width="112" height="112" />
-        <span class="kicker">New in 1.1: Wadi Kings Pro · iPhone, iPad and web</span>
-        <h1>Build. Feed. <span>Conquer.</span>One kingdom, fifteen minutes.</h1>
-        <p class="lead">Raise farms and mines, feed your army, and take the rival capital in 10-15 minute turn-based battles against a computer kingdom or a friend. Four peoples, each with its own troop, and every fight shows the exact damage before you commit.</p>
-        <div class="cta">
+        <h1>15 minutes. <span>One kingdom.</span></h1>
+        <p class="lead">A turn-based strategy game. Build a small kingdom, feed your army and take your rival's capital.</p>
+      </div>
+      <picture class="heroshot">
+        <source srcset="img/shot-hero-en.webp" type="image/webp" />
+        <img src="img/shot-hero-en.png" width="780" height="1688" fetchpriority="high" alt="A battle in Wadi Kings: blue and red soldiers meet between farms, forests and villages, and the tiles a rider can reach are lit" />
+      </picture>
+      <div class="hero-act">
+        <div class="cta" id="cta">
           <a class="store-badge" href="https://apps.apple.com/app/id6831518435" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
-          <a class="btn btn-outline" href="play/">Play Classic in your browser</a>
+          <a class="btn btn-browser" href="play/?lang=en">Play in your browser</a>
         </div>
-        <p class="cta-note">Free on the App Store, no account. No iPhone? Play Classic in any browser.</p>
-        <ul class="chips">
-          <li>New: Wadi Kings Pro</li>
-          <li>10-15 minute matches</li>
-          <li>No ads, no timers, no pay-to-win</li>
-          <li>English and Arabic</li>
-        </ul>
-      </div>
-      <div class="phone">
-        <picture>
-          <source srcset="img/shot-hero-en.webp" type="image/webp" />
-          <img src="img/shot-hero-en.png" width="390" height="844" alt="Wadi Kings Pro mid-match: a large river-delta valley full of troops, towns and buildings, with gold, food and turn 14 of 40 at the top" fetchpriority="high" />
-        </picture>
+        <p class="cta-note">Free. No ads. No account.<span class="only-other">Not on Google Play yet, so on Android play it right here in your browser.</span></p>
       </div>
     </div>
   </section>
 
-  <section class="benefits" aria-label="Why you will like it">
+  
+
+  <section id="why" aria-label="What makes it good">
     <div class="wrap">
-
-      <article class="benefit">
-        <div class="benefit-copy">
-          <span class="num">1</span>
-          <h2>Every turn is a real decision</h2>
-          <p><strong>Gold builds and trains. Food feeds your army every turn</strong>, and starving soldiers desert. Spend on farms, mines, markets, towers and walls, or on spearmen, archers, riders and catapults. Grow too fast and your army goes hungry. Grow too slow and the enemy is at your gates.</p>
-          <p>Capture villages, expand your towns for a bigger army and <strong>upgrade buildings to Level II</strong> for double yield. Raid enemy farms and mines to take their income, and race for the <strong>Old Wells</strong>: treasure for the first to arrive.</p>
+      <article class="reason">
+        <div>
+          <h2>See the result before you strike</h2>
+          <p>Tap an enemy and the game shows the exact damage: what you deal and what you take back. No dice and no surprises. When you lose, you know why, and you know what to try next.</p>
         </div>
-        <div class="phone sm">
-          <picture>
-            <source srcset="img/shot-classic-en.webp" type="image/webp" />
-            <img src="img/shot-classic-en.png" width="390" height="844" loading="lazy" alt="A Classic match: farms, mines and towns on a small valley map, a rider selected with its reachable tiles lit, and gold and food at the top" />
-          </picture>
-        </div>
+        <div class="phone win low"><picture><source srcset="img/shot-attack-en.webp" type="image/webp" /><img src="img/shot-attack-en.png" width="780" height="1688" loading="lazy" alt="The attack preview: a rider against an archer. You deal 9 and destroy it, and take back nothing" /></picture></div>
       </article>
-
-      <article class="benefit">
-        <div class="benefit-copy">
-          <span class="num">2</span>
-          <h2>Wadi Kings Pro: a valley 4× bigger</h2>
-          <p><strong>Switch to Pro on the home screen</strong> for a 16×20 valley, 16 troops in four families and 16 buildings. Barracks, archery ranges, stables, siege workshops and the war academy unlock new troops, from crossbowmen and camel riders to knights and the ballista.</p>
-          <p>Four map themes (Oasis, River Delta, Great Erg, Highlands) and 40-turn matches against the computer, from Easy to a truly Hard opponent. On iPad you see the whole valley at once. <strong>Your first Pro match is free.</strong></p>
+      <article class="reason">
+        <div>
+          <h2>Two things to count: gold and food</h2>
+          <p>Gold builds and trains. Food feeds your soldiers every turn, and hungry soldiers leave. Grow too fast and they starve. Grow too slowly and the enemy is at your gate.</p>
         </div>
-        <div class="phone sm">
-          <picture>
-            <source srcset="img/shot-pro-en.webp" type="image/webp" />
-            <img src="img/shot-pro-en.png" width="390" height="844" loading="lazy" alt="The capital in Wadi Kings Pro: the Mountain Archer, the Mountain Clans' own troop, on top, then a grid of 16 troops with their costs" />
-          </picture>
-        </div>
+        <div class="phone win low"><picture><source srcset="img/shot-classic-en.webp" type="image/webp" /><img src="img/shot-classic-en.png" width="780" height="1688" loading="lazy" alt="Choosing a building: a farm, a market, a tower or the River Farmers' own Water Wheel, each with its price" /></picture></div>
       </article>
-
-      <article class="benefit">
-        <div class="benefit-copy">
-          <span class="num">3</span>
-          <h2>Combat with nothing hidden</h2>
-          <p><strong>Every attack shows the exact damage before you confirm.</strong> No dice behind a curtain, no "it should have worked". Tap the wrong thing? Undo. Forgot who beats whom? The army guide is one tap away.</p>
-          <div class="counters" role="img" aria-label="Spearmen beat riders, riders beat archers, archers beat spearmen, and catapults ignore walls">
-            <figure><img src="img/unit-spear.svg" alt="" width="48" height="48" />Spearman</figure>
-            <span class="arr">beats</span>
-            <figure><img src="img/unit-rider.svg" alt="" width="48" height="48" />Rider</figure>
-            <span class="arr">beats</span>
-            <figure><img src="img/unit-archer.svg" alt="" width="48" height="48" />Archer</figure>
-            <span class="arr">beats</span>
-            <figure><img src="img/unit-spear.svg" alt="" width="48" height="48" />Spearman</figure>
-            <p class="note">Catapults ignore walls. Forest, hills and walls defend.</p>
-          </div>
+      <article class="reason">
+        <div>
+          <h2>A new map every day</h2>
+          <p>Everyone gets the same daily map, so you can compare with your friends. Each week brings a Weekly Siege with three goals. And when you want a longer story, the campaign has <span data-r="levels">32</span> levels in <span data-r="chapters">4</span> chapters.</p>
         </div>
-        <div class="phone sm">
-          <picture>
-            <source srcset="img/shot-attack-en.webp" type="image/webp" />
-            <img src="img/shot-attack-en.png" width="390" height="844" loading="lazy" alt="The attack pop-up: Rider versus Archer, you deal 8 and destroy it, you take back nothing, your unit has the advantage" />
-          </picture>
-        </div>
+        <div class="phone win low"><picture><source srcset="img/shot-home-en.webp" type="image/webp" /><img src="img/shot-home-en.png" width="780" height="1688" loading="lazy" alt="The home screen: the next campaign level, today's daily map and the Weekly Siege" /></picture></div>
+        
       </article>
-
-      <article class="benefit">
-        <div class="benefit-copy">
-          <span class="num">4</span>
-          <h2>Play a friend on any device</h2>
-          <p><strong>Send a 6-letter code or a link.</strong> Your friend plays on any phone, tablet or browser, with nothing to install. Take your turns whenever you like, like correspondence chess: the game waits for you.</p>
-          <p>Friend matches use the Classic map. Prefer a solo fight? Skirmish against the computer on Easy, Normal or Hard.</p>
+      <article class="reason">
+        <div>
+          <h2>Challenge a friend with a code</h2>
+          <p>Send a short code or a link. Your friend plays in the app or in any browser, on any phone. Each of you moves when it suits you, and the match waits. Free, with no account.</p>
         </div>
-        <div class="phone sm cut">
-          <picture>
-            <source srcset="img/shot-friend-en.webp" type="image/webp" />
-            <img src="img/shot-friend-en.png" width="390" height="844" loading="lazy" alt="The Play a friend lobby showing a big six-letter game code, a Send invite button, and a note that the game waits for your friend" />
-          </picture>
-        </div>
+        <div class="phone win top"><picture><source srcset="img/shot-friend-en.webp" type="image/webp" /><img src="img/shot-friend-en.png" width="780" height="1688" loading="lazy" alt="A game code with a Send invite button" /></picture></div>
       </article>
-
-      <article class="benefit">
-        <div class="benefit-copy">
-          <span class="num">5</span>
-          <h2>One map a day, and a 24-level campaign</h2>
-          <p><strong>The same map and peoples for every player, every day.</strong> Win it in fewer turns, then share your result card and compare with friends. And when you want the long game, the campaign <em>The Crown of Palms</em> takes you through 3 chapters and 24 levels, with up to 3 stars to earn on each.</p>
-        </div>
-        <div class="phone sm cut">
-          <picture>
-            <source srcset="img/shot-campaign-en.webp" type="image/webp" />
-            <img src="img/shot-campaign-en.png" width="390" height="844" loading="lazy" alt="The Crown of Palms campaign: chapter 1, The Riders of the Sands, with levels and the stars earned on each" />
-          </picture>
-        </div>
-      </article>
-
     </div>
   </section>
 
-  <section class="how center" id="how">
-    <div class="wrap">
-      <h2>How a match goes</h2>
-      <p class="lead">Three moves to learn, a hundred ways to play them.</p>
-      <ul class="cards three" style="margin-top:26px;text-align:start">
-        <li class="card step">
-          <span class="n">1</span>
-          <div>
-            <h3>Claim the land</h3>
-            <p>Build farms by the water and mines in the hills. Walk onto villages to make them yours.</p>
-            <div class="icons"><img src="img/bld-farm.svg" alt="Farm" width="40" height="40" /><img src="img/bld-mine.svg" alt="Mine" width="40" height="40" /><img src="img/bld-market.svg" alt="Market" width="40" height="40" /><img src="img/bld-tower.svg" alt="Tower" width="40" height="40" /></div>
-          </div>
-        </li>
-        <li class="card step">
-          <span class="n">2</span>
-          <div>
-            <h3>Raise an army you can feed</h3>
-            <p>Train spearmen, archers, riders and catapults. Every unit eats each turn, so balance food and steel.</p>
-            <div class="icons"><img src="img/unit-spear.svg" alt="Spearman" width="40" height="40" /><img src="img/unit-archer.svg" alt="Archer" width="40" height="40" /><img src="img/unit-rider.svg" alt="Rider" width="40" height="40" /><img src="img/unit-catapult.svg" alt="Catapult" width="40" height="40" /></div>
-          </div>
-        </li>
-        <li class="card step gold">
-          <span class="n">3</span>
-          <div>
-            <h3>Take the capital</h3>
-            <p>Use counters, terrain and timing. March into the enemy capital and the kingdom is yours.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="peoples center" id="peoples">
-    <div class="wrap">
-      <h2>Four peoples, four ways to win</h2>
-      <p class="lead">Each people plays differently, carries one ability to use once per match, and now trains <strong>its own troop</strong> in an expanded town (up to 2 at a time).</p>
-      <ul class="cards four" style="margin-top:26px">
-        <li class="card people">
-          <img src="img/race-riders.svg" alt="" width="84" height="84" />
-          <h3>Desert Riders</h3>
-          <span class="ab">Raid</span>
-          <p>Riders cost 1 less, the desert is easy going, +2 starting gold. Raid: every unit moves 1 extra tile.</p>
-          <span class="troop">Own troop: <b>Dune Raider</b>strikes, then rides away</span>
-        </li>
-        <li class="card people">
-          <img src="img/race-farmers.svg" alt="" width="84" height="84" />
-          <h3>River Farmers</h3>
-          <span class="ab">Harvest</span>
-          <p>Farms cost 1 less, +1 starting gold. Harvest: +5 food per farm and every unit heals 4.</p>
-          <span class="troop">Own troop: <b>Harvest Guard</b>tough infantry paid in food</span>
-        </li>
-        <li class="card people">
-          <img src="img/race-clans.svg" alt="" width="84" height="84" />
-          <h3>Mountain Clans</h3>
-          <span class="ab">Stand firm</span>
-          <p>Mines give +1 gold, hills are easy going, walls are cheap. Stand firm: +4 defence for every unit.</p>
-          <span class="troop">Own troop: <b>Mountain Archer</b>shoots 2 tiles, +1 attack from hills and forest</span>
-        </li>
-        <li class="card people">
-          <img src="img/race-traders.svg" alt="" width="84" height="84" />
-          <h3>Sea Traders</h3>
-          <span class="ab">Caravan</span>
-          <p>Markets give +1 gold, +1 starting gold. Caravan: +2 gold for every town and capital.</p>
-          <span class="troop">Own troop: <b>Hired Blade</b>infantry that eats no food</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="friends" id="friends">
-    <div class="wrap">
+  <section class="dark" id="majlis">
+    <div class="wrap grid2">
       <div>
-        <h2>Play a friend in three taps</h2>
-        <p class="lead">No accounts, no friend lists. Just a code.</p>
-        <ul class="cards">
-          <li class="card step"><span class="n">1</span><div><h3>Create a game</h3><p>Tap <strong>Play a friend</strong>, pick your people, tap <strong>Create a game</strong>.</p></div></li>
-          <li class="card step"><span class="n">2</span><div><h3>Send the code</h3><p>Share the 6-letter code or the link. <span class="code-demo" aria-hidden="true">KZXM4F</span>Your friend opens it on any phone, tablet or browser.</p></div></li>
-          <li class="card step gold"><span class="n">3</span><div><h3>Play when you like</h3><p>Take your turn now or tonight. Close the app; the match waits.</p></div></li>
-        </ul>
+        <h2>Majlis Night: <span>one phone, 8 players</span></h2>
+        <p class="lead">Put the phone in the middle and play it like a tournament with family or friends.</p>
+        <ol class="steps">
+          <li><b>1</b><div><h3>Write the names</h3><p><span data-r="majlis.min">2</span> to <span data-r="majlis.max">8</span> players. The names stay on the phone.</p></div></li>
+          <li><b>2</b><div><h3>Two play, the winner stays</h3><p>Pass the phone after each turn. The loser goes to the back of the line and the next challenger sits down.</p></div></li>
+          <li><b>3</b><div><h3>First to 3 wins takes the night</h3><p>Or choose 2 or 5. The table keeps the score for you.</p></div></li>
+        </ol>
+        
+        <p>Works without internet. <a href="learn/#majlis">How to host one</a></p>
       </div>
-      <div class="phone cut">
-        <picture>
-          <source srcset="img/victory-en.webp" type="image/webp" />
-          <img src="img/victory-en.png" width="390" height="844" loading="lazy" alt="The victory screen: a crown, Victory, you took their capital, score 221 in 11 turns, and a shareable result card" />
-        </picture>
-      </div>
+      <div class="phone win table"><picture><source srcset="img/shot-majlis-en.webp" type="image/webp" /><img src="img/shot-majlis-en.png" width="780" height="1688" loading="lazy" alt="Tonight's table in Majlis Night: four players and their wins" /></picture></div>
+        
     </div>
   </section>
 
-  <section class="fair" id="fair">
+  <section class="sea" id="peoples">
     <div class="wrap">
-      <h2>Our fair-play promise</h2>
-      <p class="lead">Before building Wadi Kings we looked hard at what strategy players hate most: forced ads, energy timers, and paying to win. So the game has none of them.</p>
-      <div class="fair-grid">
-        <div class="fair-box">
-          <h3>What you will never see</h3>
-          <ul>
-            <li><span class="mark x">✕</span><span><strong>No ads.</strong> Not between turns, not after a win, not ever.</span></li>
-            <li><span class="mark x">✕</span><span><strong>No energy, no timers.</strong> Play ten matches in a row if you like.</span></li>
-            <li><span class="mark x">✕</span><span><strong>No pay-to-win.</strong> Nothing you can buy makes a unit stronger or a turn faster.</span></li>
-            <li><span class="mark ok">✓</span><span><strong>Free to play</strong> in the app and in your browser, with no account: Desert Riders and River Farmers, campaign chapter 1, the daily map, Easy and Normal skirmishes, friend matches online and on one phone, one Pro match, and one free match with each locked people and with Hard.</span></li>
+      <h2>Four peoples. <span>Pick yours.</span></h2>
+      <p class="lead">Each has its own soldier, its own building and one power to use once in a match.</p>
+      <ul class="flags">
+        <li class="flag riders"><span class="cloth"><img src="img/race-riders.svg" alt="" width="80" height="80" /></span><h3>Desert Riders</h3><p>Fast. Strike, then ride away.</p></li>
+        <li class="flag farmers"><span class="cloth"><img src="img/race-farmers.svg" alt="" width="80" height="80" /></span><h3>River Farmers</h3><p>Well fed. The biggest harvest.</p></li>
+        <li class="flag clans"><span class="cloth"><img src="img/race-clans.svg" alt="" width="80" height="80" /></span><h3>Mountain Clans</h3><p>Solid. Rich mines, cheap walls.</p></li>
+        <li class="flag traders"><span class="cloth"><img src="img/race-traders.svg" alt="" width="80" height="80" /></span><h3>Sea Traders</h3><p>Wealthy. Markets pay more.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <h2>Free to play. Pay once if you want more.</h2>
+      <p class="lead">No ads, no subscriptions, no timers. Nothing you can buy makes your soldiers stronger.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3><span class="how">No account needed</span>
+          <ul class="ticks">
+            
+            <li>Desert Riders and River Farmers</li>
+            <li><span data-r="freeLevels">8</span> campaign levels</li>
+            <li>The daily map and the Weekly Siege</li>
+            <li>Majlis Night and matches with friends</li>
+            <li>The computer on Easy and Normal</li>
+            <li>One free match each to try Mountain Clans, Sea Traders, the Hard opponent and Pro</li>
           </ul>
         </div>
-        <div class="fair-box">
-          <h3>What you can buy, once, on iPhone and iPad</h3>
-          <table class="prices">
-            <tr><td>Kingdom Pass<small>All four peoples, the full campaign (chapters 2 and 3 and every future chapter) and the Hard computer.</small></td><td>$3.99</td></tr>
-            <tr><td>Wadi Kings Pro<small>The Pro version: a valley 4× bigger, 16 troops, 16 buildings, four map themes. Includes everything in the Kingdom Pass.</small></td><td>$9.99</td></tr>
-            <tr><td>A single people<small>Mountain Clans or Sea Traders on their own.</small></td><td>$1.99</td></tr>
-            <tr><td>Patron of the Wadi<small>Everything in the Kingdom Pass and Wadi Kings Pro, plus a gold Patron crest. Thank you for backing the game.</small></td><td>$14.99</td></tr>
-          </table>
-          <p class="fine">One-time purchases, no subscriptions. Prices in US dollars; your App Store shows local prices.</p>
+        <div class="plan">
+          <h3>Kingdom Pass</h3><span class="how">One payment, yours to keep</span>
+          <ul class="ticks">
+            <li>Mountain Clans and Sea Traders</li>
+            <li><span data-r="passLevels">24</span> more campaign levels, and any chapter we add later</li>
+            
+            <li>The Hard opponent</li>
+            <li>Works for everyone who plays on your phone, so one Pass serves the whole majlis</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Wadi Kings Pro</h3><span class="how">One payment, includes the Pass</span>
+          <ul class="ticks">
+            <li>A map <span data-r="proTimes">4</span> times bigger</li>
+            <li><span data-r="proUnits">16</span> kinds of soldier and <span data-r="proBuildings">16</span> buildings</li>
+            <li>Longer matches against the computer</li>
+            <li>On iPad you see the whole valley at once</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">You buy inside the iPhone and iPad app, and it shows the price in your own currency first. You can also buy one people on its own, or banners that change only how your flags look.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="learnbox">
+        <img src="img/learn-goal.svg" width="500" height="300" loading="lazy" alt="Your blue capital in one corner, the red capital in the other, and an arrow between them" />
+        <div>
+          <h2>New to strategy games?</h2>
+          <p>Our guide shows everything with pictures, from your first move to your first win.</p>
+          <a class="btn" href="learn/">Learn to play</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="modes center" id="modes">
+  <section class="faq" id="faq" style="padding-top:0">
     <div class="wrap">
-      <h2>Plenty to play</h2>
-      <ul class="cards three" style="text-align:start">
-        <li class="card mode"><span class="emoji">⚔️</span><div><h3>Skirmish</h3><p>A fresh small map, your people, and a computer kingdom on Easy, Normal or Hard.</p></div></li>
-        <li class="card mode"><span class="emoji">🏰</span><div><h3>Wadi Kings Pro</h3><p>A valley 4× bigger, 16 troops and 16 buildings, against the computer.</p></div></li>
-        <li class="card mode"><span class="emoji">📅</span><div><h3>Daily map</h3><p>One map for everyone each day, with a share card for bragging rights.</p></div></li>
-        <li class="card mode"><span class="emoji">👑</span><div><h3>The Crown of Palms</h3><p>A campaign of 3 chapters and 24 levels, with up to 3 stars each.</p></div></li>
-        <li class="card mode"><span class="emoji">🤝</span><div><h3>Play a friend</h3><p>By code or link, on any device, at your own pace.</p></div></li>
-        <li class="card mode"><span class="emoji">👥</span><div><h3>Play on one phone</h3><p>Two players, one phone: pass it between turns. Free, no internet needed.</p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <div class="wrap" style="max-width:760px">
-      <h2 class="center">Questions, answered</h2>
-      <details open>
-        <summary>Is it really free?</summary>
-        <p>Yes. The iPhone and iPad app and the browser version are free to play, with no ads, no energy and no timers. On iPhone and iPad you can buy optional one-time unlocks (the Kingdom Pass, Wadi Kings Pro, single peoples or Patron) if you want more or want to support the game. There are no subscriptions, and nothing you buy makes a unit stronger in a fight.</p>
-      </details>
-      <details>
-        <summary>What is Wadi Kings Pro?</summary>
-        <p>The big version for strategy fans: a 16×20 valley, 16 troops, 16 buildings that unlock new troops, four map themes and 40-turn matches against the computer. Switch to it on the home screen of the iPhone and iPad app. Your first Pro match is free; after that it is a one-time purchase that also includes the Kingdom Pass.</p>
-      </details>
-      <details>
-        <summary>Does it work offline?</summary>
-        <p>Single-player modes, including skirmishes and the campaign, work offline once the game has loaded. Matches against a friend need an internet connection to send and receive turns.</p>
-      </details>
-      <details>
-        <summary>Does it work on iPad?</summary>
-        <p>Yes, in portrait and landscape, and in Wadi Kings Pro the iPad shows the whole valley at once. In the browser, Classic also runs on Android phones and tablets, Macs and PCs.</p>
-      </details>
-      <details>
-        <summary>Is it in Arabic?</summary>
-        <p>Fully. Every screen, the army guide and the campaign are in Arabic with a right-to-left layout. Switch any time from the menu, or start at <a href="ar/" lang="ar">ملوك الوادي</a>.</p>
-      </details>
-      <details>
-        <summary>How long is a match?</summary>
-        <p>About 10 to 15 minutes on a small map against the computer. Friend matches take as long as you both like, since each of you plays a turn whenever it suits you.</p>
-      </details>
-      <details>
-        <summary>How do I play against a friend?</summary>
-        <p>Tap <strong>Play a friend</strong>, then <strong>Create a game</strong>, and send the 6-letter code or link. Your friend opens it on any phone, tablet or browser. No account is needed on either side. Sitting together? Tap <strong>Play on one phone</strong> and pass the phone between turns.</p>
-      </details>
+      <h2>Questions</h2>
+      <details open><summary>Is it really free?</summary><p>Yes. You can play every day without paying, and there are no ads. If you want more peoples, more levels or the big Pro map, you pay once and keep it. There are no subscriptions.</p></details>
+      <details><summary>I have an Android phone. Can I play?</summary><p>Yes, in your browser: <a href="play/?lang=en">open the game</a> and play for free with nothing to install. The Android app is not on Google Play yet. The optional purchases are only in the iPhone and iPad app.</p></details>
+      <details><summary>Does it work without internet?</summary><p>The iPhone and iPad app does. The campaign, the computer opponents and Majlis Night all work offline. You need a connection only to play a friend on another phone.</p></details>
+      <details><summary>How long is a match?</summary><p>About 10 to 15 minutes against the computer. You can stop at any time and continue later. Pro matches are longer.</p></details>
+      <details><summary>Is it in Arabic?</summary><p>Yes, all of it, with every screen laid out from right to left. You can switch language whenever you like.</p></details>
+      <details><summary>Does it work on iPad?</summary><p>Yes, upright or on its side.</p></details>
     </div>
   </section>
 
   <section class="final">
     <div class="wrap">
-      <img class="hero-icon" src="img/icon.png" alt="" width="88" height="88" loading="lazy" />
+      <img src="img/icon.png" alt="" width="84" height="84" loading="lazy" />
       <h2>Your kingdom is waiting</h2>
-      <p class="lead">Fifteen minutes. No ads. Just you, your people and one rival capital.</p>
       <div class="cta">
         <a class="store-badge" href="https://apps.apple.com/app/id6831518435" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
-        <a class="btn btn-outline" href="play/">Play Classic in your browser</a>
+        <a class="btn btn-browser" href="play/?lang=en">Play in your browser</a>
       </div>
+      <p class="cta-note">Free. No ads. Arabic and English.</p>
     </div>
   </section>
 
@@ -347,14 +220,30 @@
   <div class="wrap">
     <span>© 2026 Wadi Kings · ملوك الوادي</span>
     <nav aria-label="Footer">
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms of Use</a>
+      <a href="learn/">Learn to play</a>
       <a href="support.html">Support</a>
-      <a href="mailto:alhassan.mu@gmail.com?subject=Wadi%20Kings">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
       <a href="ar/" lang="ar" hreflang="ar">العربية</a>
     </nav>
   </div>
 </footer>
 
+<div class="getbar" id="getbar">
+  <span>Wadi Kings<small>Free, no ads</small></span>
+  <a class="btn only-ios" href="https://apps.apple.com/app/id6831518435">Download</a>
+  <a class="btn only-other" href="play/?lang=en">Play now</a>
+</div>
+<script>
+  // Show the download bar only while neither pair of buttons is on screen.
+  if ('IntersectionObserver' in window) {
+    var seen = new Set(), bar = document.getElementById('getbar');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      bar.classList.toggle('on', !seen.size);
+    });
+    document.querySelectorAll('.cta').forEach(function (c) { io.observe(c); });
+  }
+</script>
 </body>
 </html>
