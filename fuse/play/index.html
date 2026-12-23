@@ -1,19 +1,37 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#0b0d11" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-itunes-app" content="app-id=6832858240" />
-    <meta name="description" content="Fusecore: Merge Defense. Merge. Fuse. Hold the core." />
-    <link rel="icon" type="image/png" href="/fuse/play/assets/icon-only-DD2_KHoa.png" />
-    <title>Fusecore</title>
-    <script type="module" crossorigin src="/fuse/play/assets/index-BPjstZG_.js"></script>
-    <link rel="stylesheet" crossorigin href="/fuse/play/assets/index-BVXhIMXW.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusecore: get the app</title>
+<meta name="description" content="Fusecore is on the App Store for iPhone and iPad.">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6832858240">
+<meta property="og:title" content="Fusecore">
+<meta property="og:description" content="Get it on the App Store for iPhone and iPad.">
+<meta property="og:image" content="https://hassma0k.github.io/fuse/og.png">
+<link rel="icon" href="icon.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d11;color:#f2f5fa;font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+main{max-width:26rem;padding:2rem 1.25rem}img{border-radius:22%}h1{font-size:1.7rem;margin:.6rem 0 .2rem}p{margin:.4rem 0 1rem}
+.code{display:inline-block;font:700 2rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.18em;padding:.5rem 1rem;border:2px dashed currentColor;border-radius:12px;user-select:all}
+.btn{display:inline-block;background:#f2f5fa;color:#0b0d11;font-weight:700;text-decoration:none;padding:.85rem 1.6rem;border-radius:14px}a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.png" alt="" width="96" height="96">
+<h1 dir="auto">Fusecore</h1>
+<div id="join" hidden><p data-en="A friend invited you. Get the app, choose to play a friend, and enter this code:" data-ar="صديقك يدعوك. حمّل التطبيق، واختر اللعب مع صديق، ثم أدخل هذا الرمز:"></p><p><bdi class="code" id="code"></bdi></p></div>
+<p data-en="Play it in the app on iPhone and iPad." data-ar="العبها في التطبيق على الآيفون والآيباد.">Play it in the app on iPhone and iPad.</p>
+<p><a class="btn" href="https://apps.apple.com/app/id6832858240" data-en="Get it on the App Store" data-ar="حمّلها من App Store">Get it on the App Store</a></p>
+<p><a href="../" data-en="About the game" data-ar="عن اللعبة">About the game</a></p>
+</main>
+<script>
+(function(){var q=new URLSearchParams(location.search),l=q.get('lang')||navigator.language||'en',ar=/^ar/i.test(l),c=(q.get('join')||q.get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12);
+document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+document.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute(ar?'data-ar':'data-en')});
+if(c){document.getElementById('code').textContent=c;document.getElementById('join').hidden=false}})();
+</script>
+</body>
 </html>
