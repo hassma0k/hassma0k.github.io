@@ -1,12 +1,13 @@
-/* H360 landing page: Arabic / English switch.
-   No cookies, no storage, no network. The choice lives only in the URL (?lang=ar|en);
-   without it the browser language decides. Without JavaScript both languages are shown, Arabic first. */
+/* H360 landing page: Arabic / English switch and the phone download bar.
+   No cookies, no storage, no network. The language lives only in the URL (?lang=ar|en);
+   without it the browser language decides. Other parameters (such as ?src=) are left alone.
+   Without JavaScript both languages are shown, Arabic first. */
 (function () {
   var html = document.documentElement;
   html.classList.add("js");
 
   function pick() {
-    var m = /[?&]lang=(ar|en)\b/.exec(location.search);
+    var m = /[?&]lang=(ar|en)(?:&|$)/.exec(location.search);
     if (m) return m[1];
     var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < langs.length; i++) {
@@ -34,19 +35,48 @@
     }
   }
 
+  function urlFor(lang) {
+    var parts = location.search.replace(/^\?/, "").split("&").filter(function (p) {
+      return p && p.split("=")[0] !== "lang";
+    });
+    parts.unshift("lang=" + lang);
+    return location.pathname + "?" + parts.join("&") + location.hash;
+  }
+
   var current = pick();
   apply(current); // before first paint, so the page never flashes the other language
 
   document.addEventListener("DOMContentLoaded", function () {
     apply(current);
     var btn = document.getElementById("lang-toggle");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      current = current === "ar" ? "en" : "ar";
-      apply(current);
-      if (window.history && history.replaceState) {
-        history.replaceState(null, "", location.pathname + "?lang=" + current + location.hash);
-      }
-    });
+    if (btn) {
+      btn.addEventListener("click", function () {
+        current = current === "ar" ? "en" : "ar";
+        apply(current);
+        if (window.history && history.replaceState) history.replaceState(null, "", urlFor(current));
+        watch();
+      });
+    }
+    watch();
   });
+
+  /* Phone download bar: appears once the hero button has scrolled away,
+     and steps aside while the last download button or the footer is on screen. */
+  var io = null;
+  function watch() {
+    var bar = document.getElementById("getbar");
+    if (!bar || !("IntersectionObserver" in window)) return;
+    if (io) io.disconnect();
+    var seen = {};
+    var targets = [].slice.call(document.querySelectorAll(".l-" + current + " [data-cta], footer"));
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[targets.indexOf(e.target)] = e.isIntersecting; });
+      var any = false;
+      for (var k in seen) if (seen[k]) any = true;
+      var show = !any && window.scrollY > 120;
+      bar.classList.toggle("on", show);
+      if (show) bar.removeAttribute("inert"); else bar.setAttribute("inert", "");
+    });
+    targets.forEach(function (t) { io.observe(t); });
+  }
 })();
