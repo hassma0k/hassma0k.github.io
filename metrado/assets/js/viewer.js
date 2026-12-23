@@ -13,7 +13,8 @@
 
    Metrado 1.7 (all optional; every older link reads exactly as before, scripts/fixtures/old-links.json):
    `biz.c` = the business's colour, "#RRGGBB" and nothing else; `terms` = whole lines (replaces `termsSummary`);
-   `tm: 1` = some lines were left out, the page says where the rest is. */
+   `tm: 1` = some lines were left out, the page says where the rest is; `options[i].f` = the option's full name, used
+   wherever the option stands on its own, while `name` stays the short name on the option cards. */
 (function (root) {
   'use strict';
 
@@ -159,7 +160,10 @@
       var t = op.tax;
       if (t && typeof t === 'object') t = { label: str(t.label, 60), amount: str(t.amount, 60) };
       else t = str(t, 60) ? { label: '', amount: str(t, 60) } : null;
-      options.push({ name: str(op.name, 120), lines: lines, subtotal: str(op.subtotal, 60), tax: t, total: str(op.total, 60), m: minorOf(op.m) });
+      var opt = { name: str(op.name, 120), lines: lines, subtotal: str(op.subtotal, 60), tax: t, total: str(op.total, 60), m: minorOf(op.m) };
+      var full = str(op.f, 240).replace(/^\s+|\s+$/g, '');
+      if (full) opt.f = full;
+      options.push(opt);
     }
     var extras = [];
     if (Array.isArray(o.x)) {
@@ -221,6 +225,9 @@
     }
   }
 
+  // An option's name where it stands on its own: "Walls + ceiling + doors", not "All of that + doors".
+  function fullName(op) { return op.f || op.name; }
+
   // The terms to print: whole lines (1.7), or the one text of an older link. `more` = the rest is in the PDF: the
   // sender said so (`tm`), or an older text was cut (it does not end with a full stop).
   function termsOf(data) {
@@ -268,7 +275,7 @@
       biz: data.biz.name,
       number: data.doc.number,
       title: data.title ? ' (' + data.title + ')' : '',
-      option: op.name,
+      option: fullName(op),
       // With extras the total is the total with them; a page without sums lists the extras and keeps the option total.
       total: live && picked.length ? live.total : op.total,
       extras: names.length && m.ext ? ' ' + fill(m.ext, { v: names.join(', ') }) : '',
@@ -502,11 +509,11 @@
         bigTotal.textContent = total;
         bigTotal.className = 'doc-total num' + (total.replace(/[\u200E\u200F\u061C]/g, '').length > 13 ? ' doc-total-long' : '');
         // under the total: what it is for, when there is a choice
-        bigWhat.textContent = many || names.length ? [many ? op.name || (I.option + ' ' + (sel + 1)) : ''].concat(live ? names : []).filter(Boolean).join(' + ') : '';
+        bigWhat.textContent = many || names.length ? [many ? fullName(op) || (I.option + ' ' + (sel + 1)) : ''].concat(live ? names : []).filter(Boolean).join(' + ') : '';
         bigWhat.hidden = !bigWhat.textContent;
 
         while (detail.firstChild) detail.removeChild(detail.firstChild);
-        detail.appendChild(tx('h2', '', op.name || I.option));
+        detail.appendChild(tx('h2', '', fullName(op) || I.option));
         var tbody = el('tbody');
         var priced = false;
         op.lines.forEach(function (l) {
@@ -535,7 +542,7 @@
         var summed = live && names.length ? ' + ' + names.join(', ') : '';
         var after = !live && names.length ? ' + ' + ticked.map(function (j) { return d.extras[j].label + ' ' + d.extras[j].amount; }).join(', ') : '';
         // one option: the job says more than "Scope of work"
-        chosen.appendChild(tx('bdi', '', ((many ? op.name : d.title || op.name) || I.option) + summed));
+        chosen.appendChild(tx('bdi', '', ((many ? fullName(op) : d.title || fullName(op)) || I.option) + summed));
         chosen.appendChild(tx('span', '', ' '));
         chosen.appendChild(tx('strong', 'doc-intro-total num', total));
         if (after) chosen.appendChild(tx('bdi', '', after));
