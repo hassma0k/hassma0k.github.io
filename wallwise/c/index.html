@@ -1,95 +1,70 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Wallwise: you have a friend challenge</title>
-  <meta name="apple-itunes-app" content="app-id=6832853933" />
-  <meta name="description" content="A friend challenged you in Wallwise. Open the game, tap Challenge a Friend, and paste the code." />
-  <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#070b18" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Wallwise" />
-  <meta property="og:title" content="Wallwise: a friend challenged you" />
-  <meta property="og:description" content="Same map, same waves, one winner. Open Wallwise and join with the code." />
-  <meta property="og:image" content="https://hassma0k.github.io/wallwise/og-en.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
-  <link rel="apple-touch-icon" href="../icon-180.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="../landing.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wallwise for iPhone and iPad</title>
+<meta name="description" content="A strategy puzzle game for iPhone and iPad. Place a wall and the enemy’s path bends. Free to start. No ads.">
+<meta name="theme-color" content="#070b18">
+<meta name="apple-itunes-app" content="app-id=6832853933">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wallwise">
+<meta property="og:title" content="Place a wall. Watch the path bend.">
+<meta property="og:description" content="A strategy puzzle game for iPhone and iPad. Place a wall and the enemy’s path bends. Free to start. No ads.">
+<meta property="og:image" content="https://hassma0k.github.io/wallwise/og-en.jpg?v=ab5ebaf9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../landing.css?v=ab5ebaf9">
+<script>document.documentElement.className='is-'+(/Android/i.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)?'ios':'desk')</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="../" dir="ltr"><img src="../icon-64.png" alt="" width="36" height="36" /> Wallwise</a>
-  <button class="lang" id="sw" type="button" style="background:none;cursor:pointer;font:inherit">العربية</button>
-</div></header>
+<a class="skip" href="#main">Skip to content</a>
 
-<main class="doc" style="text-align:center">
-  <div data-l="en">
-    <span class="eyebrow">Friend challenge</span>
-    <h1>A friend challenged you.</h1>
-    <p class="lead" style="margin-inline:auto">Same map. Same waves. Highest score wins.</p>
-  </div>
-  <div data-l="ar" hidden dir="rtl" lang="ar">
-    <span class="eyebrow">تحدّي صديق</span>
-    <h1>صديقك يتحدّاك.</h1>
-    <p class="lead" style="margin-inline:auto">الخريطة نفسها والموجات نفسها. الأعلى نتيجة يفوز.</p>
-  </div>
-
-  <strong class="codebox" id="code" aria-live="polite">------</strong>
-  <p><button class="btn btn-ghost btn-sm" id="copy" type="button">Copy code</button></p>
-
-  <div data-l="en" style="text-align:start">
-    <ol class="csteps">
-      <li>Open <b>Wallwise</b> on your iPhone or iPad.</li>
-      <li>Tap <b>Challenge a Friend</b>.</li>
-      <li>Paste the code under <b>Join with a code</b> and tap Join.</li>
-    </ol>
-  </div>
-  <div data-l="ar" hidden dir="rtl" lang="ar" style="text-align:start">
-    <ol class="csteps">
-      <li>افتح <b>Wallwise</b> على الآيفون أو الآيباد.</li>
-      <li>اضغط <b>تحدّي صديق</b>.</li>
-      <li>الصق الرمز في خانة <b>انضم برمز</b> ثم اضغط انضمام.</li>
-    </ol>
-  </div>
-
-  <div class="cta" style="justify-content:center;margin-top:26px">
-    <a class="store-badge" href="https://apps.apple.com/app/id6832853933" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
-    <a class="btn btn-ghost" id="play" href="../play/"><span data-l="en">Play in the browser</span><span data-l="ar" hidden>العب في المتصفح</span></a>
-  </div>
-  <p class="note"><span data-l="en">No iPhone? The browser edition works on any phone, tablet or computer.</span><span data-l="ar" hidden dir="rtl">لا تملك آيفون؟ نسخة المتصفح تعمل على أي جوال أو جهاز لوحي أو حاسوب.</span></p>
+<header class="top"><div class="wrap"><a class="brand" href="../" dir="ltr"><img src="../icon-128.png" alt="" width="34" height="34">Wallwise</a><nav aria-label="Main"><button class="swap" type="button" id="swap"></button></nav></div></header>
+<main id="main" class="wrap narrow doc friend">
+<div data-code="no"><div data-l="en" lang="en" dir="ltr"><h1>Get Wallwise on the App Store</h1><p class="lead">A strategy puzzle game for iPhone and iPad. Free to start. No ads.</p></div>
+<div data-l="ar" lang="ar" dir="rtl" hidden><h1>حمّل Wallwise من <bdi dir="ltr">App Store</bdi></h1><p class="lead">لعبة ألغاز واستراتيجية للآيفون والآيباد. ابدأ مجاناً، وبلا إعلانات.</p></div></div>
+<div data-code="yes" hidden><div data-l="en" lang="en" dir="ltr"><h1>Your friend sent you a challenge.</h1><p class="lead">Same map, same waves. The higher score wins.</p></div>
+<div data-l="ar" lang="ar" dir="rtl" hidden><h1>صديقك أرسل إليك تحدياً.</h1><p class="lead">الخريطة نفسها والموجات نفسها. الأعلى نقاطاً يفوز.</p></div>
+<strong class="codebox" id="code"></strong>
+<button class="btn ghost" id="copy" type="button"></button></div>
+<div data-l="en" lang="en" dir="ltr"><div class="cta">
+    <a class="btn store" href="https://apps.apple.com/app/id6832853933"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span>Download on the App Store</span></a>
+    <p class="fine android">The app is for iPhone and iPad.</p>
+  </div></div>
+<div data-l="ar" lang="ar" dir="rtl" hidden><div class="cta">
+    <a class="btn store" href="https://apps.apple.com/app/id6832853933"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span>حمّلها من <bdi dir="ltr">App Store</bdi></span></a>
+    <p class="fine android">التطبيق للآيفون والآيباد.</p>
+  </div></div>
+<div data-code="yes" hidden><div data-l="en" lang="en" dir="ltr"><ol class="steps col"><li><h3>Get Wallwise</h3><p>It is free on iPhone and iPad.</p></li><li><h3>Open Play a Friend</h3><p>You find it on the first screen.</p></li><li><h3>Enter the code</h3><p>Type it under Join with a code.</p></li></ol></div>
+<div data-l="ar" lang="ar" dir="rtl" hidden><ol class="steps col"><li><h3>حمّل Wallwise</h3><p>مجانية على الآيفون والآيباد.</p></li><li><h3>افتح «العب مع صديق»</h3><p>تجده في الشاشة الأولى.</p></li><li><h3>أدخل الرمز</h3><p>اكتبه في خانة «انضم برمز».</p></li></ol></div></div>
 </main>
-
+<footer><div class="wrap"><nav aria-label="More pages" data-l="en" lang="en"><a href="../learn/">Learn to play</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://apps.apple.com/app/id6832853933" dir="ltr">App Store</a></nav><nav aria-label="صفحات أخرى" data-l="ar" lang="ar" hidden><a href="../ar/learn/">تعلّم اللعب</a><a href="../ar/support.html">الدعم</a><a href="../ar/privacy.html">الخصوصية</a><a href="../ar/terms.html">الشروط</a><a href="https://apps.apple.com/app/id6832853933" dir="ltr">App Store</a></nav><p>&copy; 2026 Wallwise</p></div></footer>
 <script>
 (function () {
-  var q = new URLSearchParams(location.search);
-  var code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  var el = document.getElementById('code');
-  el.textContent = code.length === 6 ? code : '------';
-  var play = document.getElementById('play');
-  if (code.length === 6) play.href = '../play/?join=' + code;
-  var cp = document.getElementById('copy');
-  if (code.length !== 6) cp.hidden = true;
-  cp.addEventListener('click', function () {
-    var done = function () { cp.textContent = document.documentElement.lang === 'ar' ? 'تم النسخ' : 'Copied'; };
-    try { navigator.clipboard.writeText(code).then(done, done); } catch (e) { done(); }
-  });
-  var ar = (navigator.language || '').toLowerCase().indexOf('ar') === 0;
-  function setLang(a) {
-    document.documentElement.lang = a ? 'ar' : 'en';
-    document.documentElement.dir = a ? 'rtl' : 'ltr';
-    [].forEach.call(document.querySelectorAll('[data-l]'), function (n) { n.hidden = (n.getAttribute('data-l') === 'ar') !== a; });
-    document.getElementById('sw').textContent = a ? 'English' : 'العربية';
-    cp.textContent = a ? 'انسخ الرمز' : 'Copy code';
-    document.title = a ? 'Wallwise: صديقك يتحدّاك' : 'Wallwise: you have a friend challenge';
-    ar = a;
+  var q = new URLSearchParams(location.search), $ = function (i) { return document.getElementById(i) };
+  var each = function (s, f) { document.querySelectorAll(s).forEach(f) };
+  var code = (q.get('join') || q.get('code') || '').trim().toUpperCase(), valid = /^[A-Z0-9]{6}$/.test(code);
+  var T = {"en":["Copy the code","Copied"],"ar":["انسخ الرمز","تم النسخ"]};
+  var ar = q.get('lang') ? q.get('lang') === 'ar' : (navigator.languages || [navigator.language || '']).some(function (x) { return /^ar/i.test(x) });
+  if (valid) {
+    $('code').textContent = code;
+    each('[data-code]', function (n) { n.hidden = n.dataset.code === 'no' });
   }
-  document.getElementById('sw').addEventListener('click', function () { setLang(!ar); });
-  setLang(ar);
+  $('copy').onclick = function () { navigator.clipboard.writeText(code).then(function () { $('copy').textContent = T[ar ? 'ar' : 'en'][1] }) };
+  function show() {
+    document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    each('[data-l]', function (n) { n.hidden = (n.dataset.l === 'ar') !== ar });
+    $('swap').textContent = ar ? 'English' : 'العربية'; $('copy').textContent = T[ar ? 'ar' : 'en'][0];
+  }
+  $('swap').onclick = function () { ar = !ar; show() };
+  show();
 })();
 </script>
 </body>
