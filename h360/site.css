@@ -165,3 +165,9 @@ footer p { max-width: 46em; margin: 8px auto 0; }
   html { scroll-behavior: auto; }
   .getbar, .store { transition: none; }
 }
+
+/* The button for the phone in hand: lang.js adds is-android on Android phones. */
+.android-only { display: none; }
+.is-android .ios-only, .is-android .getbar, .is-android .get .qr { display: none; }
+.is-android .android-only { display: inline-flex; }
+#ar-android .plain, #en-android .plain { margin-top: 12px; }

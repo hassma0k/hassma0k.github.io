@@ -5,6 +5,7 @@
 (function () {
   var html = document.documentElement;
   html.classList.add("js");
+  if (/Android/i.test(navigator.userAgent)) html.classList.add("is-android");
 
   function pick() {
     var m = /[?&]lang=(ar|en)(?:&|$)/.exec(location.search);
