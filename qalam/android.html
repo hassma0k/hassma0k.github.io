@@ -28,9 +28,9 @@
 <div data-live hidden><h1>قلم وقمر على أندرويد</h1><p>التطبيق متاح الآن على Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.qalamqamar.app">حمّلوه من Google Play</a></div>
 <div data-test><h1>جرّبوا نسخة أندرويد</h1>
 <p>ساعدونا قبل الإطلاق. التجربة لا تحتاج إلى أي دفع.</p>
-<p data-soon><strong>تُفتح التجربة قريبًا. عودوا إلينا بعد قليل.</strong></p>
+<p data-soon><strong>انضمّوا إلى المجموعة الآن (الخطوة ١). تُفتح بقية الخطوات هنا بعد موافقة Google، خلال أيام.</strong></p>
 <ol>
-<li>انضمّوا إلى مجموعة Google الخاصة بالمختبِرين، بحساب Google المستخدم في هاتف أندرويد.<br><a class="btn" data-group data-open hidden>انضمّوا إلى المجموعة</a></li>
+<li>انضمّوا إلى مجموعة Google الخاصة بالمختبِرين، بحساب Google المستخدم في هاتف أندرويد.<br><a class="btn" data-group hidden>انضمّوا إلى المجموعة</a></li>
 <li>افتحوا صفحة الانضمام واضغطوا «Become a tester» (كن مختبِرًا).<br><a class="btn" data-open hidden href="https://play.google.com/apps/testing/com.qalamqamar.app">افتحوا صفحة الانضمام</a></li>
 <li>ثبّتوا التطبيق من رابط Google Play الظاهر في تلك الصفحة.</li>
 <li>أبقوه مثبّتًا ١٤ يومًا على الأقل، وافتحوه من وقت لآخر.</li>
@@ -42,9 +42,9 @@
 <div data-live hidden><h1>Qalam &amp; Qamar on Android</h1><p>The app is now on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.qalamqamar.app">Get it on Google Play</a></div>
 <div data-test><h1>Test the Android version</h1>
 <p>Help us before launch. Testing needs no payment.</p>
-<p data-soon><strong>The test opens soon. Please check back.</strong></p>
+<p data-soon><strong>Join the group now (step 1). The next steps open here once Google approves the test, within days.</strong></p>
 <ol>
-<li>Join our testers’ Google Group with the Google account you use on your Android phone.<br><a class="btn" data-group data-open hidden>Join the group</a></li>
+<li>Join our testers’ Google Group with the Google account you use on your Android phone.<br><a class="btn" data-group hidden>Join the group</a></li>
 <li>Open the opt-in page and tap “Become a tester”.<br><a class="btn" data-open hidden href="https://play.google.com/apps/testing/com.qalamqamar.app">Open the opt-in page</a></li>
 <li>Install the app from the Google Play link shown on that page.</li>
 <li>Keep it installed for at least 14 days, and open it now and then.</li>
@@ -55,12 +55,14 @@
 </article></main>
 <footer><div class="wrap"><span>© 2026 Qalam &amp; Qamar</span><nav><a href="./privacy.html">الخصوصية · Privacy</a><a href="./terms.html">الشروط · Terms</a><a href="./support.html">الدعم · Support</a></nav></div></footer>
 <script>
-const GROUP_URL = '';
+const GROUP_URL = 'https://groups.google.com/g/qalam-qamar-testers';
+const TEST_OPEN = false; // true once Google has approved the closed test (the opt-in page works only then)
 const PLAY_LIVE = false;
 (function(){
 function each(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
 if(PLAY_LIVE){each('[data-live]',function(e){e.hidden=false});each('[data-test]',function(e){e.hidden=true});return}
-if(GROUP_URL){each('[data-group]',function(e){e.href=GROUP_URL});each('[data-open]',function(e){e.hidden=false});each('[data-soon]',function(e){e.hidden=true})}
+if(GROUP_URL)each('[data-group]',function(e){e.href=GROUP_URL;e.hidden=false});
+if(TEST_OPEN){each('[data-open]',function(e){e.hidden=false});each('[data-soon]',function(e){e.hidden=true})}
 })();
 </script>
 </body></html>
