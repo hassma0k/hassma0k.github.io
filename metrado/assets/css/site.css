@@ -117,6 +117,12 @@ html[lang="ar"] .hero h1 { letter-spacing: 0; line-height: 1.22; font-size: clam
 .hero-offer { font-weight: 700; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.4; color: #FFFFFF; margin-bottom: var(--s-4); text-wrap: balance; }
 .hero-offer span, .final .ea-intro span { display: inline-block; }
 .hero .btn-store, .final .btn-store { width: 100%; padding-inline: var(--s-4); font-size: 1.0625rem; }
+.store-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.final .store-row { justify-content: center; }
+.play-soon { flex-basis: 100%; margin: 0; font-size: .9375rem; line-height: 1.5; color: #C7D9E1; }
+.btn-play { width: 100%; padding-inline: var(--s-4); border-color: #F4F2ED; color: #F4F2ED; text-align: center; }
+.btn-play:hover { background: rgba(244, 242, 237, .12); }
+@media (min-width: 600px) { .btn-play { width: auto; padding-inline: var(--s-8); } .play-soon { flex-basis: auto; } }
 .hero-note { font-size: .875rem; line-height: 1.5; color: #C7D9E1; margin: var(--s-3) 0 0; }
 .hero-visual { clip-path: inset(-80px -80px 0 -80px); height: 430px; display: flex; justify-content: center; }
 .hero-visual .phone { width: 284px; }
