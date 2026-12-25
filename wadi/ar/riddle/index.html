@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>تقدر تأخذ العاصمة في دور واحد؟ | ملوك الوادي</title>
+  <meta name="description" content="لغز معركة من ملوك الوادي: ساحة صغيرة ودور واحد لتأخذ العاصمة. لغز جديد كل يوم، مجاناً في التطبيق." />
+  
+  <meta name="theme-color" content="#fbd375" />
+  <link rel="canonical" href="https://hassma0k.github.io/wadi/ar/riddle/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ملوك الوادي" />
+  <meta property="og:title" content="تقدر تأخذ العاصمة في دور واحد؟" />
+  <meta property="og:description" content="ساحة صغيرة ودور واحد. لغز جديد كل يوم، مجاناً في التطبيق." />
+  <meta property="og:url" content="https://hassma0k.github.io/wadi/ar/riddle/" />
+  <meta property="og:image" content="https://hassma0k.github.io/wadi/img/og-riddle-ar.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../../img/favicon.png" />
+  <link rel="stylesheet" href="../../landing.css" />
+  <meta name="apple-itunes-app" content="app-id=6831518435" />
+</head>
+<body>
+<main class="share">
+  <img src="../../img/icon.png" alt="" width="84" height="84" style="border-radius:20px" />
+  <h1>تقدر تأخذ العاصمة في دور واحد؟</h1>
+  <img class="pic riddle-pic" src="../../img/riddle-board.svg" width="300" height="300" alt="ساحة لغز: فارسك وراميك، ونهر، والعاصمة الحمراء وفيها رامٍ" />
+  <p id="num" hidden><b>صديقك حلّ اللغز رقم <bdi></bdi>. جاء دورك.</b></p>
+  <p>ساحة صغيرة ودور واحد، ولا مكان للحظ. لغز جديد كل يوم، مجاني وهو نفسه للجميع.</p>
+  <p id="open" hidden><a class="btn" href="wadikings://riddle">افتحه في التطبيق</a></p>
+  <a class="store-badge" href="https://apps.apple.com/app/id6831518435" aria-label="حمّلها من App Store"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>حمّلها من</small>App Store</span></a>
+  <p>ملوك الوادي. مجانية وبلا إعلانات. للآيفون والآيباد، وقريباً على أندرويد.</p>
+  <p><a href="../">عن اللعبة</a></p>
+</main>
+<script>
+  // ?n= is the number of a daily riddle (53). Phones with the app can open it there.
+  var n = new URLSearchParams(location.search).get('n') || '';
+  if (/^\d{1,5}$/.test(n)) { document.querySelector('#num bdi').textContent = n; document.getElementById('num').hidden = false; }
+  if (/iPhone|iPad|iPod|Android/.test(navigator.userAgent)) document.getElementById('open').hidden = false;
+</script>
+</body>
+</html>

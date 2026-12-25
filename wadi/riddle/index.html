@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Can you take the capital in one turn? | Wadi Kings</title>
+  <meta name="description" content="A battle riddle from Wadi Kings: one small board, one turn to take the capital. A new one every day, free in the app." />
+  
+  <meta name="theme-color" content="#fbd375" />
+  <link rel="canonical" href="https://hassma0k.github.io/wadi/riddle/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Wadi Kings" />
+  <meta property="og:title" content="Can you take the capital in one turn?" />
+  <meta property="og:description" content="One small board, one turn. A new riddle every day, free in the app." />
+  <meta property="og:url" content="https://hassma0k.github.io/wadi/riddle/" />
+  <meta property="og:image" content="https://hassma0k.github.io/wadi/img/og-riddle-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../img/favicon.png" />
+  <link rel="stylesheet" href="../landing.css" />
+  <meta name="apple-itunes-app" content="app-id=6831518435" />
+</head>
+<body>
+<main class="share">
+  <img src="../img/icon.png" alt="" width="84" height="84" style="border-radius:20px" />
+  <h1>Can you take the capital in one turn?</h1>
+  <img class="pic riddle-pic" src="../img/riddle-board.svg" width="300" height="300" alt="A riddle board: your rider and archer, a river, and the red capital with an archer inside" />
+  <p id="num" hidden><b>Your friend solved riddle #<bdi></bdi>. Your turn.</b></p>
+  <p>One small board, one turn, no luck. A new riddle every day, free and the same for everyone.</p>
+  <p id="open" hidden><a class="btn" href="wadikings://riddle">Open it in the app</a></p>
+  <a class="store-badge" href="https://apps.apple.com/app/id6831518435" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
+  <p>Wadi Kings. Free, no ads. For iPhone and iPad, with Android on the way.</p>
+  <p><a href="../">About the game</a></p>
+</main>
+<script>
+  // ?n= is the number of a daily riddle (53). Phones with the app can open it there.
+  var n = new URLSearchParams(location.search).get('n') || '';
+  if (/^\d{1,5}$/.test(n)) { document.querySelector('#num bdi').textContent = n; document.getElementById('num').hidden = false; }
+  if (/iPhone|iPad|iPod|Android/.test(navigator.userAgent)) document.getElementById('open').hidden = false;
+</script>
+</body>
+</html>

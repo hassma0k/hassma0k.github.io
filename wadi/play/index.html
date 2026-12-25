@@ -23,7 +23,8 @@ main{max-width:26rem;padding:2rem 1.25rem}img{border-radius:22%}h1{font-size:1.7
 <img src="../icon-192.png" alt="" width="96" height="96">
 <h1 dir="auto">Wadi Kings · ملوك الوادي</h1>
 <div id="join" hidden><p data-en="A friend invited you. Get the app, choose to play a friend, and enter this code:" data-ar="صديقك يدعوك. حمّل التطبيق، واختر اللعب مع صديق، ثم أدخل هذا الرمز:"></p><p><bdi class="code" id="code"></bdi></p></div>
-<p data-en="Play it in the app on iPhone and iPad." data-ar="العبها في التطبيق على الآيفون والآيباد.">Play it in the app on iPhone and iPad.</p>
+<p id="open" hidden><a class="btn" href="#" data-en="I have the app: open this match" data-ar="عندي التطبيق: افتح المباراة"></a></p>
+<p data-en="Play it in the app on iPhone and iPad. Android is on the way." data-ar="العبها في التطبيق على الآيفون والآيباد، وقريباً على أندرويد.">Play it in the app on iPhone and iPad. Android is on the way.</p>
 <p><a class="btn" href="https://apps.apple.com/app/id6831518435" data-en="Get it on the App Store" data-ar="حمّلها من App Store">Get it on the App Store</a></p>
 <p><a href="../" data-en="About the game" data-ar="عن اللعبة">About the game</a></p>
 </main>
@@ -31,7 +32,7 @@ main{max-width:26rem;padding:2rem 1.25rem}img{border-radius:22%}h1{font-size:1.7
 (function(){var q=new URLSearchParams(location.search),l=q.get('lang')||navigator.language||'en',ar=/^ar/i.test(l),c=(q.get('join')||q.get('code')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12);
 document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
 document.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute(ar?'data-ar':'data-en')});
-if(c){document.getElementById('code').textContent=c;document.getElementById('join').hidden=false}})();
+if(c){document.getElementById('code').textContent=c;document.getElementById('join').hidden=false;if(/^[A-Z0-9]{6}$/.test(c)&&/iPhone|iPad|iPod|Android/.test(navigator.userAgent)){var o=document.getElementById('open');o.querySelector('a').href='wadikings://join/'+c;o.hidden=false}}})();
 </script>
 </body>
 </html>
