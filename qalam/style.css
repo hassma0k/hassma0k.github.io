@@ -32,6 +32,7 @@ img{max-width:100%;height:auto}
 .btn:hover{filter:brightness(1.05)}
 .hero .badge.main{min-height:60px;padding:10px 30px;justify-content:center;border-radius:20px}
 .hero .badge.main b{font-size:22px;font-weight:800}
+html[lang=en] .hero .badge.main{padding-inline:18px}html[lang=en] .hero .badge.main b{font-size:19px;white-space:nowrap}
 .hero p.free{color:var(--teal2);font-weight:800;font-size:18px;margin:10px 0 0}
 .loop{display:block;width:min(100%,400px);height:auto;aspect-ratio:1;margin-inline:auto;background:#fff;border:3px solid #E9DFC9;border-radius:var(--r)}
 .more{text-align:center;margin:14px 0 0;font-weight:800}
