@@ -28,15 +28,12 @@ img{max-width:100%;height:auto}
 .badge b{display:block;font-size:20px;line-height:1.15;font-weight:700}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border-radius:16px;background:var(--amber);color:#2B1A00;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #C97F06}
 .btn:hover{filter:brightness(1.05)}
-.stage{position:relative;width:min(80vw,340px);aspect-ratio:1;margin-inline:auto}
-.stage .moon{position:absolute;inset:6%;border-radius:50%;background:var(--sand2)}
-.stage .big{position:absolute;inset:0;display:grid;place-items:center;font:800 min(40vw,190px)/1 "Baloo Bhaijaan 2",sans-serif;color:var(--teal)}
-.stage .c{position:absolute;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 24px/1 "Baloo Bhaijaan 2","Nunito",sans-serif;width:64px;height:64px;animation:bob 4s ease-in-out infinite}
-.stage .c1{background:var(--coral);top:2%;inset-inline-start:4%}
-.stage .c2{background:var(--sky);bottom:4%;inset-inline-end:2%;animation-delay:1s}
-.stage .c3{background:var(--amber);bottom:14%;inset-inline-start:0;animation-delay:2s;color:#2B1A00}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.stage .c{animation:none}}
+.hero .badge.main{min-height:60px;padding:10px 30px;justify-content:center;border-radius:20px}
+.hero .badge.main b{font-size:22px;font-weight:800}
+.hero p.free{color:var(--teal2);font-weight:800;font-size:18px;margin:10px 0 0}
+.loop{display:block;width:min(100%,400px);height:auto;aspect-ratio:1;margin-inline:auto;background:#fff;border:3px solid #E9DFC9;border-radius:var(--r)}
+.more{text-align:center;margin:14px 0 0;font-weight:800}
+@media(max-width:699px){.hero-in{text-align:center;padding-block:6px 40px;gap:18px}.hero h1{font-size:clamp(28px,8.2vw,40px);line-height:1.3}.hero p.lead{margin:0 auto 16px;line-height:1.6}.cta{justify-content:center}.hero .badge.main{width:100%;max-width:340px}.loop{width:min(74vw,320px)}}
 section{padding-block:48px}
 h2{font-size:clamp(28px,5.5vw,40px);line-height:1.25;margin:0 0 10px;font-weight:800}
 .sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
