@@ -45,6 +45,22 @@
   <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "MobileApplication", "name": "H360: Arabic Health Coach", "alternateName": ["H360", "H360: مدرّبك الصحي بالعربي"], "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17.0 or later", "inLanguage": ["ar", "en"], "description": "A wellness coach in Arabic and English: meal logging by photo, voice or text with Gulf dishes, fasting counted from your meals, a Ramadan companion, a morning readiness score and private cycle tracking. A wellness app, not a medical device.", "url": "https://hassma0k.github.io/h360/", "downloadUrl": "https://apps.apple.com/app/id6820465673", "installUrl": "https://apps.apple.com/app/id6820465673", "image": "https://hassma0k.github.io/h360/icon.png", "screenshot": "https://hassma0k.github.io/h360/og-image.jpg", "publisher": {"@type": "Organization", "name": "H360 Health Coach"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR", "description": "Free download with a 7-day free trial (no card). After the trial, continued use needs an in-app subscription (H360 Plus, monthly or yearly); the price is shown in the app before purchase."}}
   </script>
+<style>
+/* Two equal buttons: iPhone and Android */
+.duo{display:grid;gap:12px;width:100%;max-width:360px;margin-inline:auto;}
+.duo a{display:flex;align-items:center;gap:14px;min-height:66px;padding:9px 20px;border-radius:18px;box-sizing:border-box;text-decoration:none!important;text-align:start;line-height:1.25}
+.duo .ap{background:#fff;color:#0B0D10}.duo .an{background:#3DDC84;color:#06210F}
+.duo svg{width:32px;height:32px;flex:none;margin:0;fill:currentColor}.duo span{display:block}.duo small{display:block;font-size:13.5px;font-weight:600;line-height:1.3;opacity:.95}.duo b{display:block;font-size:18px;font-weight:800;line-height:1.3;color:inherit}
+.duo a:hover{filter:brightness(1.08)}.duo a:focus-visible,.asteps a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.is-android .duo .an{order:-1}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr;max-width:620px}.duo a{padding-inline:14px;gap:11px}.duo b{font-size:16.5px}}
+.asteps{max-width:680px;margin:36px auto;padding:22px 20px;border:1px solid rgba(128,128,128,.35);border-radius:22px;box-sizing:border-box;text-align:start}
+.asteps h2{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.3;margin:0 0 14px;text-align:start}.asteps h2 svg{width:34px;height:34px;flex:none;color:#3DDC84}
+.asteps ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;counter-reset:s}.asteps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-weight:700;margin:0}.asteps li::before{content:counter(s);width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;line-height:1;background:#3DDC84;color:#06210F;font-weight:800}
+.asteps p{margin:0 0 14px;text-align:start;max-width:none}.asteps .go{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:16px;background:#3DDC84;color:#06210F;font-weight:800;font-size:18px;text-decoration:none}
+@media(max-width:719px){.asteps{margin-inline:18px}}
+.asteps{background:var(--surface)}.hero .duo{margin-top:20px}.hero .get{flex-wrap:wrap}.hero .get .duo{flex:1 0 100%}@media(min-width:760px){.hero .duo{margin-inline:0;max-width:560px}}.asteps p{color:var(--text2)}
+</style>
 </head>
 <body>
 
@@ -61,10 +77,10 @@
     <section class="hero" aria-labelledby="ar-h1">
       <div class="wrap">
         <div>
-          <p class="eyebrow">للآيفون، وقريبًا لأندرويد · بالعربية والإنجليزية</p>
+          <p class="eyebrow">للآيفون وأندرويد · بالعربية والإنجليزية</p>
           <h1 id="ar-h1">مدرّبك الصحي الذي يعرف الكبسة</h1>
           <p class="sub">سعرات صحنك من صورة، ورمضان بتوقيت مدينتك، ونومك وجاهزيتك كل صباح.</p>
-          <div class="get"><a class="store ios-only" data-cta href="https://apps.apple.com/app/id6820465673" rel="noopener" aria-label="تحميل H360 من App Store"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.2 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.8zM14 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>تحميل من <span class="ltr">App Store</span></span></a><a class="store android-only" href="#ar-android"><span>تجربة <span class="ltr">H360</span> على أندرويد</span></a><div class="qr"><img src="qr-appstore.svg" alt="رمز QR يفتح صفحة H360 في App Store" width="104" height="104" loading="lazy"><span>مسح الرمز بكاميرا الآيفون.</span></div></div>
+          <div class="get"><div class="duo"><a class="ap" data-cta rel="noopener" href="https://apps.apple.com/app/id6820465673"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.82 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.83 1.3 10.39.87 1.25 1.9 2.66 3.26 2.61 1.31-.05 1.8-.85 3.38-.85 1.57 0 2.02.85 3.4.82 1.41-.03 2.3-1.28 3.16-2.54 1-1.45 1.41-2.86 1.43-2.93-.03-.01-2.75-1.05-2.78-4.17zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg><span><small>للآيفون والآيباد</small><b>تحميل H360 من App Store</b></span></a><a class="an" href="android.html?lang=ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>نسخة تجريبية مجانية</small><b>تجربة H360 على أندرويد</b></span></a></div><div class="qr"><img src="qr-appstore.svg" alt="رمز QR يفتح صفحة H360 في App Store" width="104" height="104" loading="lazy"><span>مسح الرمز بكاميرا الآيفون.</span></div></div>
           <p class="honest"><b>7 أيام مجانًا ودون بطاقة.</b> بعدها يحتاج <span class="ltr">H360</span> إلى اشتراك شهري أو سنوي لمن يريد أن يكمل.</p>
         </div>
         <div class="shot"><img src="shots/ar-home.webp?v=14" alt="الشاشة الرئيسية في H360: أهم شيء لك اليوم، والسعرات المتبقية، وأهداف الأسبوع" width="600" height="1266" fetchpriority="high" decoding="async"></div>
@@ -139,16 +155,7 @@
         <ol class="steps"><li><div><b>تحميل <span class="ltr">H360</span></b><span>مجانًا من <span class="ltr">App Store</span>.</span></div></li><li><div><b>بضعة أسئلة</b><span>عن أهدافك ومدينتك، ودون بطاقة.</span></div></li><li><div><b>صورة لأول وجبة</b><span>ويبدأ يومك يتّضح.</span></div></li></ol>
       </div>
     </section>
-    <section id="ar-android">
-      <div class="wrap">
-        <div class="card narrow">
-          <span class="kicker k-fast">أندرويد</span>
-          <h2><span class="ltr">H360</span> لأندرويد قريبًا</h2>
-          <p class="plain">نجهّزه الآن مع مجموعة صغيرة قبل نشره في <span class="ltr">Google Play</span>. للانضمام إلى التجربة المبكرة راسلنا من صفحة الدعم، واذكر بريد حساب <span class="ltr">Google</span> الموجود في جوالك. نستخدمه لإضافتك إلى التجربة فقط.</p>
-          <a class="more" href="https://hassma0k.github.io/h360-site/support.html">الانضمام إلى تجربة أندرويد</a>
-        </div>
-      </div>
-    </section>
+    <section class="asteps" id="ar-android"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>على أندرويد: ثلاث خطوات</span></h2><ol><li>الانضمام إلى مجموعة المختبِرين</li><li>الضغط على <bdi>Become a tester</bdi></li><li>التثبيت من متجر <bdi>Google Play</bdi></li></ol><p>مجانًا، ومن صفحات <bdi>Google</bdi> نفسها. لا كلمة مرور ولا بطاقة ولا ملف تثبيت.</p><a class="go" href="android.html?lang=ar">البدء بالخطوة 1</a></section>
     <section id="ar-cost">
       <div class="wrap">
         <div class="card cost narrow">
@@ -162,14 +169,14 @@
     <section>
       <div class="wrap narrow">
         <h2 class="center">أجوبة قصيرة</h2>
-        <div class="faq"><details><summary><span>هل <span class="ltr">H360</span> مجاني؟</span></summary><p>التحميل مجاني، ومعه 7 أيام كاملة دون بطاقة. بعدها يحتاج التطبيق إلى اشتراك شهري أو سنوي، والسعر يظهر داخل التطبيق أولًا.</p></details><details><summary><span>هل أحتاج إلى <span class="ltr">Apple Watch</span>؟</span></summary><p>لا. الأكل والصيام ورمضان والماء تعمل بالآيفون وحده. أما الجاهزية وتفاصيل النوم فتحتاج إلى ساعة تحفظ النوم ونبض القلب في تطبيق «الصحة».</p></details><details><summary><span>ما مدى دقة السعرات؟</span></summary><p>هي تقديرات تُعرض كنطاق، لا رقمًا قاطعًا. والكمية والزيت والسمن قابلة للتعديل قبل الحفظ.</p></details><details><summary><span>كيف يُلغى الاشتراك؟</span></summary><p>من إعدادات الآيفون، ثم اسمك، ثم «الاشتراكات». حذف التطبيق لا يُلغي الاشتراك.</p></details><details><summary><span>هل توجد نسخة لأندرويد؟</span></summary><p>قريبًا. طريقة الانضمام إلى التجربة المبكرة في <a href="#ar-android">قسم أندرويد</a>. وعلى الآيفون يعمل <span class="ltr">H360</span> بنظام <span class="ltr">iOS 17</span> أو أحدث.</p></details></div>
+        <div class="faq"><details><summary><span>هل <span class="ltr">H360</span> مجاني؟</span></summary><p>التحميل مجاني، ومعه 7 أيام كاملة دون بطاقة. بعدها يحتاج التطبيق إلى اشتراك شهري أو سنوي، والسعر يظهر داخل التطبيق أولًا.</p></details><details><summary><span>هل أحتاج إلى <span class="ltr">Apple Watch</span>؟</span></summary><p>لا. الأكل والصيام ورمضان والماء تعمل بالآيفون وحده. أما الجاهزية وتفاصيل النوم فتحتاج إلى ساعة تحفظ النوم ونبض القلب في تطبيق «الصحة».</p></details><details><summary><span>ما مدى دقة السعرات؟</span></summary><p>هي تقديرات تُعرض كنطاق، لا رقمًا قاطعًا. والكمية والزيت والسمن قابلة للتعديل قبل الحفظ.</p></details><details><summary><span>كيف يُلغى الاشتراك؟</span></summary><p>من إعدادات الآيفون، ثم اسمك، ثم «الاشتراكات». حذف التطبيق لا يُلغي الاشتراك.</p></details><details><summary><span>هل توجد نسخة لأندرويد؟</span></summary><p>نعم، نسخة تجريبية مجانية. <a href="android.html?lang=ar">خطوات التثبيت على أندرويد</a>. وعلى الآيفون يعمل <span class="ltr">H360</span> بنظام <span class="ltr">iOS 17</span> أو أحدث.</p></details></div>
       </div>
     </section>
     <section class="final">
       <div class="wrap">
         <h2>أسبوع للتجربة، والقرار بعده</h2>
         <p class="lead">7 أيام مجانًا ودون بطاقة. وللاستمرار بعدها اشتراك من اختيارك.</p>
-        <a class="store ios-only" data-cta href="https://apps.apple.com/app/id6820465673" rel="noopener" aria-label="تحميل H360 من App Store"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.2 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.8zM14 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>تحميل من <span class="ltr">App Store</span></span></a><a class="store android-only" href="#ar-android"><span>تجربة <span class="ltr">H360</span> على أندرويد</span></a>
+        <div class="duo"><a class="ap" data-cta rel="noopener" href="https://apps.apple.com/app/id6820465673"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.82 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.83 1.3 10.39.87 1.25 1.9 2.66 3.26 2.61 1.31-.05 1.8-.85 3.38-.85 1.57 0 2.02.85 3.4.82 1.41-.03 2.3-1.28 3.16-2.54 1-1.45 1.41-2.86 1.43-2.93-.03-.01-2.75-1.05-2.78-4.17zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg><span><small>للآيفون والآيباد</small><b>تحميل H360 من App Store</b></span></a><a class="an" href="android.html?lang=ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>نسخة تجريبية مجانية</small><b>تجربة H360 على أندرويد</b></span></a></div>
         <div><div class="qr"><img src="qr-appstore.svg" alt="رمز QR يفتح صفحة H360 في App Store" width="104" height="104" loading="lazy"><span>مسح الرمز بكاميرا الآيفون.</span></div></div>
       </div>
     </section>
@@ -180,10 +187,10 @@
     <section class="hero" aria-labelledby="en-h1">
       <div class="wrap">
         <div>
-          <p class="eyebrow">For iPhone, soon for Android · Arabic and English</p>
+          <p class="eyebrow">For iPhone and Android · Arabic and English</p>
           <h1 id="en-h1">The health coach that knows kabsa.</h1>
           <p class="sub">Calories from a photo of your plate. Ramadan timed to your city. Your sleep and readiness every morning.</p>
-          <div class="get"><a class="store ios-only" data-cta href="https://apps.apple.com/app/id6820465673" rel="noopener" aria-label="Download H360 on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.2 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.8zM14 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>Download on the App Store</span></a><a class="store android-only" href="#en-android"><span>Try H360 on Android</span></a><div class="qr"><img src="qr-appstore.svg" alt="QR code that opens H360 on the App Store" width="104" height="104" loading="lazy"><span>Scan with your iPhone camera.</span></div></div>
+          <div class="get"><div class="duo"><a class="ap" data-cta rel="noopener" href="https://apps.apple.com/app/id6820465673"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.82 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.83 1.3 10.39.87 1.25 1.9 2.66 3.26 2.61 1.31-.05 1.8-.85 3.38-.85 1.57 0 2.02.85 3.4.82 1.41-.03 2.3-1.28 3.16-2.54 1-1.45 1.41-2.86 1.43-2.93-.03-.01-2.75-1.05-2.78-4.17zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg><span><small>iPhone and iPad</small><b>Download on the App Store</b></span></a><a class="an" href="android.html?lang=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>Free test version</small><b>Try H360 on Android</b></span></a></div><div class="qr"><img src="qr-appstore.svg" alt="QR code that opens H360 on the App Store" width="104" height="104" loading="lazy"><span>Scan with your iPhone camera.</span></div></div>
           <p class="honest"><b>7 days free, no card.</b> After that, H360 needs a monthly or yearly plan if you want to continue.</p>
         </div>
         <div class="shot"><img src="shots/en-home.webp?v=14" alt="H360 Home screen: your one thing today, calories left and this week’s goals" width="600" height="1266" fetchpriority="high" decoding="async"></div>
@@ -258,16 +265,7 @@
         <ol class="steps"><li><div><b>Download H360</b><span>Free on the App Store.</span></div></li><li><div><b>Answer a few questions</b><span>Your goals and your city. No card.</span></div></li><li><div><b>Photograph your next meal</b><span>Your day starts to fill in.</span></div></li></ol>
       </div>
     </section>
-    <section id="en-android">
-      <div class="wrap">
-        <div class="card narrow">
-          <span class="kicker k-fast">Android</span>
-          <h2>H360 for Android is coming.</h2>
-          <p class="plain">We are getting it ready with a small group before it opens on Google Play. To join the early test, write to us from the support page with the Google account email on your phone. We use it only to add you to the test.</p>
-          <a class="more" href="https://hassma0k.github.io/h360-site/support.html">Join the Android test</a>
-        </div>
-      </div>
-    </section>
+    <section class="asteps" id="en-android"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>On Android: three steps</span></h2><ol><li>Join the testers group</li><li>Tap “Become a tester”</li><li>Install from the Google Play Store</li></ol><p>Free, on Google’s own pages. No password, no card, no install file.</p><a class="go" href="android.html?lang=en">Start with step 1</a></section>
     <section id="en-cost">
       <div class="wrap">
         <div class="card cost narrow">
@@ -281,14 +279,14 @@
     <section>
       <div class="wrap narrow">
         <h2 class="center">Short answers</h2>
-        <div class="faq"><details><summary><span>Is H360 free?</span></summary><p>It is free to download and free for 7 days, with no card. After that it needs a monthly or yearly plan. You see the price in the app first.</p></details><details><summary><span>Do I need an Apple Watch?</span></summary><p>No. Food, fasting, Ramadan and water work with your iPhone alone. Readiness and sleep detail need a watch that saves sleep and heart rate to Apple Health.</p></details><details><summary><span>How accurate are the calories?</span></summary><p>They are estimates, shown as a range and never as one exact number. You can adjust portions, oil and ghee before you save.</p></details><details><summary><span>How do I cancel?</span></summary><p>In iPhone Settings, tap your name, then Subscriptions. Deleting the app does not cancel a plan.</p></details><details><summary><span>Is there an Android version?</span></summary><p>Soon. To join the early test, see <a href="#en-android">the Android section</a>. On iPhone, H360 needs iOS 17 or later.</p></details></div>
+        <div class="faq"><details><summary><span>Is H360 free?</span></summary><p>It is free to download and free for 7 days, with no card. After that it needs a monthly or yearly plan. You see the price in the app first.</p></details><details><summary><span>Do I need an Apple Watch?</span></summary><p>No. Food, fasting, Ramadan and water work with your iPhone alone. Readiness and sleep detail need a watch that saves sleep and heart rate to Apple Health.</p></details><details><summary><span>How accurate are the calories?</span></summary><p>They are estimates, shown as a range and never as one exact number. You can adjust portions, oil and ghee before you save.</p></details><details><summary><span>How do I cancel?</span></summary><p>In iPhone Settings, tap your name, then Subscriptions. Deleting the app does not cancel a plan.</p></details><details><summary><span>Is there an Android version?</span></summary><p>Yes, as a free test version: <a href="android.html?lang=en">how to install it on Android</a>. On iPhone, H360 needs iOS 17 or later.</p></details></div>
       </div>
     </section>
     <section class="final">
       <div class="wrap">
         <h2>Try it for a week. Decide after.</h2>
         <p class="lead">7 days free, no card. To continue after that, you pick a plan.</p>
-        <a class="store ios-only" data-cta href="https://apps.apple.com/app/id6820465673" rel="noopener" aria-label="Download H360 on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.2 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.8zM14 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>Download on the App Store</span></a><a class="store android-only" href="#en-android"><span>Try H360 on Android</span></a>
+        <div class="duo"><a class="ap" data-cta rel="noopener" href="https://apps.apple.com/app/id6820465673"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.82 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.83 1.3 10.39.87 1.25 1.9 2.66 3.26 2.61 1.31-.05 1.8-.85 3.38-.85 1.57 0 2.02.85 3.4.82 1.41-.03 2.3-1.28 3.16-2.54 1-1.45 1.41-2.86 1.43-2.93-.03-.01-2.75-1.05-2.78-4.17zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg><span><small>iPhone and iPad</small><b>Download on the App Store</b></span></a><a class="an" href="android.html?lang=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>Free test version</small><b>Try H360 on Android</b></span></a></div>
         <div><div class="qr"><img src="qr-appstore.svg" alt="QR code that opens H360 on the App Store" width="104" height="104" loading="lazy"><span>Scan with your iPhone camera.</span></div></div>
       </div>
     </section>
@@ -325,5 +323,7 @@
   </div>
 </div>
 
+<script>/* Android phones: the small download bar opens the Android page */
+if(/Android/i.test(navigator.userAgent)){[].forEach.call(document.querySelectorAll('.getbar a'),function(a){a.href='android.html?lang='+a.closest('[lang]').lang;a.removeAttribute('aria-label')})}</script>
 </body>
 </html>
