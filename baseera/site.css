@@ -1,9 +1,9 @@
 /* Baseera site (landing + legal pages): the app's day / night palette, self-hosted fonts only —
    Noto Naskh Arabic for Arabic, EB Garamond for English, KFGQPC Hafs only for the Quran sample. */
-@font-face { font-family: "BaseeraNaskh"; src: url("app/fonts/NotoNaskhArabic-VF.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "BaseeraGaramond"; src: url("app/fonts/EBGaramond-VF.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-024F, U+2000-206F, U+20AC; }
+@font-face { font-family: "BaseeraNaskh"; src: url("fonts/NotoNaskhArabic-VF.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "BaseeraGaramond"; src: url("fonts/EBGaramond-VF.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-024F, U+2000-206F, U+20AC; }
 @font-face {
-  font-family: "BaseeraHafs"; src: url("app/fonts/KFGQPC-UthmanicHafs-v22.ttf") format("truetype"); font-display: swap;
+  font-family: "BaseeraHafs"; src: url("fonts/KFGQPC-UthmanicHafs-v22.ttf") format("truetype"); font-display: swap;
   unicode-range: /*HAFS-RANGE*/U+0020, U+0028-0029, U+0030-0039, U+005B, U+005D, U+00A0, U+0600-0601, U+0621, U+0623-063A, U+0640-0657, U+065E, U+0660-0669, U+066E, U+0670-0671, U+06D6-06DE, U+06E0-06E2, U+06E4-06EA, U+06EC-06ED, U+200C-200F, U+FC00-FD1D, U+FD50-FD7D/*END*/;
 }
 
