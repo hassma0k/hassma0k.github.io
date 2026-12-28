@@ -83,3 +83,16 @@ footer small{display:block;margin-top:8px;color:#93a6cb;font-size:13px}
 @media (prefers-reduced-motion:reduce){.pipe::after,.acc{animation:none!important}.pipe::after{left:45%}}
 @media (max-width:860px){.hero .wrap,.cd{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.feat,.g2{grid-template-columns:1fr}.nav{display:none}.top .wrap .lang{margin-inline-start:auto}}
 @media (max-width:520px){.g4{grid-template-columns:1fr}section{padding:48px 0}.cd{padding:26px}.hero{padding:40px 0 48px}.leg{grid-template-columns:1fr 34px 1fr}.flow .effects{grid-template-columns:1fr}}
+
+.stores{display:flex;flex-wrap:wrap;gap:12px}.cta-band .stores{justify-content:center}
+html:lang(ar) .badge{direction:rtl;text-align:right;padding:8px 16px 8px 20px}
+html:lang(ar) .badge small{font-size:12px}
+.asteps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;counter-reset:s;padding:0;margin:0 0 26px}
+.asteps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;font-weight:700}
+.asteps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#0B1F42;margin-bottom:10px}
+html:lang(ar) .flow{direction:rtl;text-align:right}
+/* The T-account keeps its sides in Arabic: debit on the right, credit on the left. */
+html:lang(ar) .leg{direction:ltr}html:lang(ar) .acc{direction:rtl;text-align:right}
+html:lang(ar) .acc b{letter-spacing:0;font-size:14px}
+@media (max-width:860px){.asteps ol{grid-template-columns:1fr}}
+@media (max-width:520px){.top .btn-sm{display:none}}
