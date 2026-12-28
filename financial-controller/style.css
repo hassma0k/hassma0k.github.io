@@ -94,5 +94,6 @@ html:lang(ar) .flow{direction:rtl;text-align:right}
 /* The T-account keeps its sides in Arabic: debit on the right, credit on the left. */
 html:lang(ar) .leg{direction:ltr}html:lang(ar) .acc{direction:rtl;text-align:right}
 html:lang(ar) .acc b{letter-spacing:0;font-size:14px}
+html:lang(ar) .pipe::after{animation-direction:reverse}
 @media (max-width:860px){.asteps ol{grid-template-columns:1fr}}
 @media (max-width:520px){.top .btn-sm{display:none}}
