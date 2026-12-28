@@ -16,7 +16,7 @@
 h1{font-size:30px;line-height:1.2;margin:6px 0 8px}h2{font-size:21px;margin:34px 0 8px}h3{font-size:17px;margin:22px 0 6px}
 .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}.soon{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--goldb);border-radius:99px;font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.06em}
 .muted{color:var(--mute);font-size:14px}a{color:var(--gold)}hr{border:0;border-top:1px solid var(--line);margin:34px 0}
-.lang{position:absolute;top:18px;right:20px;font-size:14px}
+.lang{text-align:end;font-size:14px;margin:-14px 0 14px}
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}.card.custom{border-style:dashed;border-color:var(--goldb)}
 .card b{display:block;font-size:17px}.price{font-size:22px;font-weight:800;color:var(--gold);margin-top:4px}.unit{font-size:12.5px;color:var(--mute)}.card p{font-size:14px;margin:8px 0 0}
 ul{padding-left:20px}li{margin:4px 0}
@@ -26,8 +26,10 @@ input,select,textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;bo
 button{margin-top:14px;width:100%;padding:13px;font:inherit;font-weight:800;border:0;border-radius:12px;background:#1a1d21;color:#fff;cursor:pointer}.note{font-size:12.5px;color:var(--mute);margin-top:8px}
 .faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}
 [dir=rtl]{text-align:right}[dir=rtl] ul{padding-right:20px;padding-left:0}
-</style></head><body>
-<div class="lang"><a href="./">Home</a> · <a href="#ar">العربية</a></div>
+.t-ar{display:none}html[lang=ar] .t-en{display:none}html[lang=ar] .t-ar{display:revert}html[lang=en] #ar,html[lang=ar] #en{display:none}html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Segoe UI",-apple-system,Tahoma,sans-serif}html[lang=ar] .kicker{letter-spacing:0}
+</style><script>/* One language at a time: teams.html or teams.html#ar */
+(function(){function s(){var a=location.hash==="#ar",h=document.documentElement;h.lang=a?"ar":"en";h.dir=a?"rtl":"ltr";document.title=a?"الفرق والمؤسسات · The CFO Game":"Teams & institutions — The CFO Game"}s();addEventListener("hashchange",function(){s();scrollTo(0,0)})})();</script></head><body>
+<div class="lang"><span class="t-en"><a href="./">Home</a> · <a href="#ar" lang="ar">العربية</a></span><span class="t-ar"><a href="ar.html">الرئيسية</a> · <a href="#en" lang="en">English</a></span></div>
 
 <section id="en">
 <div class="kicker">The CFO Game · Teams & institutions</div>
@@ -77,27 +79,27 @@ button{margin-top:14px;width:100%;padding:13px;font:inherit;font-weight:800;bord
 <dl class="faq">
 <dt>Does my group need accounts, or anything installed?</dt><dd>No accounts and nothing to install. Players open the invite link, type a name and play in their browser. Their name, decisions and score go to the organiser's dashboard and are deleted automatically 90 days after the game ends.</dd>
 <dt>Is there a certificate, and is it accredited?</dt><dd>People who complete modules in the app can earn a certificate that lists them. It is not accredited, and it is not an academic or professional qualification. <a href="verify.html">How verification works</a>.</dd>
-<dt>Is the game in Arabic?</dt><dd>The interface is in English. Partner materials are in English and Arabic, and the debrief is run in the language of the cohort.</dd>
+<dt>Is the game in Arabic?</dt><dd>Yes. Each player picks English or Arabic, in the same game. Partner materials are in both languages, and the debrief is run in the language of the cohort.</dd>
 <dt>Can it be included in programmes eligible for HRDF support?</dt><dd>Providers can include it in their accredited programmes as a component. The game itself is not HRDF-accredited and we make no claims about reimbursement; eligibility is confirmed by the provider with HRDF.</dd>
 <dt>How do we buy?</dt><dd>Up to 50 players: buy a Team Pass in the app (Play with your team) and share the link — it works today. Larger groups and invoices: send a request above; invoiced packages are delivered through accredited training providers (coming soon).</dd>
 <dt>Can the number of players be enforced?</dt><dd>Yes. Each pack has a fixed number of seats (5, 10, 25 or 50). A seat is used when a player joins, and once every seat is taken the link tells new players the game is full.</dd>
 </dl>
 </section>
 
-<hr>
-
 <section id="ar" dir="rtl" lang="ar">
 <div class="kicker">The CFO Game · الفرق والمؤسسات</div>
 <h1>درّبوا فريقكم على التفكير كمدير مالي.</h1>
-<p>تضع The CFO Game المشارك في مقعد المدير المالي لشركة افتراضية عبر 15 قراراً في التمويل المؤسسي. تتحرك القيمة الاقتصادية المضافة (EVA) مباشرة، ويُقيَّم كل قرار مقارنة بأفضل قرار متاح، ويُختتم التدريب بتقرير من صفحة واحدة. يصمّم المنظّم الشركة (القطاع والحجم والصعوبة وعدد القرارات)، ويرسل رابطاً واحداً، ويتابع كل لاعب مباشرة على لوحة متابعة: الأسماء والقرارات والدرجات وتحليل للفريق مع أسئلة للنقاش. لا يحتاج اللاعبون إلى تطبيق أو حساب. الواجهة باللغة الإنجليزية.</p>
-<p><strong>سعر مدروس: 20 ريالاً لكل لاعب.</strong> تشتري الفرق الصغيرة Team Pass من تطبيق الآيفون اليوم وتشارك رابطاً واحداً. والجامعات والأكاديميات والمنشآت الكبيرة بالسعر نفسه لكل مشارك بفاتورة عبر مزوّدي تدريب معتمدين (قريباً).</p>
+<p>تضع The CFO Game المشارك في مقعد المدير المالي لشركة افتراضية عبر 15 قراراً في مالية الشركات. تتحرك القيمة الاقتصادية المضافة (EVA) مباشرة، ويُقيَّم كل قرار مقارنة بأفضل قرار متاح، ويُختتم التدريب بتقرير من صفحة واحدة. يصمّم المنظّم الشركة (القطاع والحجم والصعوبة وعدد القرارات)، ويرسل رابطاً واحداً، ويتابع كل لاعب مباشرة على لوحة متابعة: الأسماء والقرارات والدرجات وتحليل للفريق مع أسئلة للنقاش. لا يحتاج اللاعبون إلى تطبيق أو حساب. الواجهة بالعربية والإنجليزية.</p>
+<p><strong>سعر مدروس: 20 ريالاً لكل لاعب.</strong> تشتري الفرق الصغيرة Team Pass من التطبيق اليوم وتشارك رابطاً واحداً. والجامعات والأكاديميات والمنشآت الكبيرة بالسعر نفسه لكل مشارك بفاتورة عبر مزوّدي تدريب معتمدين (قريباً).</p>
 
 <h2>الباقات <span class="muted">(أسعار App Store شاملة الضريبة؛ أسعار الفواتير غير شاملة ضريبة القيمة المضافة)</span></h2>
 <div class="pk">
-  <div class="card"><b>Team Pass — من التطبيق</b><div class="price">20 ريالاً</div><div class="unit">لكل لاعب · باقات 5 أو 10 أو 25 أو 50</div><p>اشترِه من تطبيق الآيفون (5 لاعبين 100 ريال · 10 بـ 200 · 25 بـ 500 · 50 بـ 1,000). صمّم اللعبة وشارك رابطاً واحداً؛ ينضم كل لاعب باسمه ويلعب في المتصفح حتى نهاية الشهر التالي. تشمل لوحة متابعة مباشرة وتقرير نتائج PDF. متاح الآن.</p></div>
+  <div class="card"><b>Team Pass — من التطبيق</b><div class="price">20 ريالاً</div><div class="unit">لكل لاعب · باقات 5 أو 10 أو 25 أو 50</div><p>اشترِه من التطبيق (5 لاعبين 100 ريال · 10 بـ 200 · 25 بـ 500 · 50 بـ 1,000). صمّم اللعبة وشارك رابطاً واحداً؛ ينضم كل لاعب باسمه ويلعب في المتصفح حتى نهاية الشهر التالي. تشمل لوحة متابعة مباشرة وتقرير نتائج PDF. متاح الآن.</p></div>
   <div class="card"><b>الفصول والمنشآت</b><div class="price">20 ريالاً</div><div class="unit">لكل مشارك · بفاتورة</div><p>أكثر من 50 شخصاً، أو مقرر جامعي، أو دفعة أكاديمية: السعر نفسه بفاتورة عبر مزوّدي تدريب معتمدين. قريباً.</p></div>
   <div class="card custom"><b>البرنامج المخصّص</b><div class="price" style="font-size:17px">السعر حسب الطلب</div><div class="unit">نرسل العرض خلال أيام</div><p>شركة افتراضية خاصة بكم، جلسات تناسب مجموعتكم، جلسة مراجعة مُيسَّرة، وتقرير قبل/بعد.</p></div>
 </div>
+
+<p><strong>بالعربية والإنجليزية:</strong> يختار كل لاعب لغته في اللعبة نفسها.</p>
 
 <h2>سجّلوا اهتمامكم أو اطلبوا عرضاً</h2>
 <form id="f-ar" data-lang="ar">
@@ -120,8 +122,10 @@ button{margin-top:14px;width:100%;padding:13px;font:inherit;font-weight:800;bord
 </ul>
 </section>
 
-<hr><p class="muted">Questions / للاستفسار: <a href="mailto:alhassan.mu@gmail.com">alhassan.mu@gmail.com</a> · <a href="https://apps.apple.com/app/id6810646240">App Store</a> · <a href="android.html?lang=en">Android</a> · <a href="https://hassma0k.github.io/cfo-game-legal/privacy.html">Privacy</a> · <a href="https://hassma0k.github.io/cfo-game-legal/terms.html">Terms</a></p>
-<p class="muted">The CFO Game is an independent educational simulation. All companies and figures in it are fictional; it is not financial advice.</p>
+<hr><p class="muted t-ar">للاستفسار: <a href="mailto:alhassan.mu@gmail.com" dir="ltr">alhassan.mu@gmail.com</a> · <a href="https://apps.apple.com/app/id6810646240">App Store</a> · <a href="android.html?lang=ar">أندرويد</a> · <a href="https://hassma0k.github.io/cfo-game-legal/privacy.html">الخصوصية</a> · <a href="https://hassma0k.github.io/cfo-game-legal/terms.html">الشروط</a></p>
+<p class="muted t-ar">The CFO Game محاكاة تعليمية مستقلة. الشركات والأرقام فيها خيالية، وليست نصيحة مالية.</p>
+<p class="muted t-en">Questions: <a href="mailto:alhassan.mu@gmail.com">alhassan.mu@gmail.com</a> · <a href="https://apps.apple.com/app/id6810646240">App Store</a> · <a href="android.html?lang=en">Android</a> · <a href="https://hassma0k.github.io/cfo-game-legal/privacy.html">Privacy</a> · <a href="https://hassma0k.github.io/cfo-game-legal/terms.html">Terms</a></p>
+<p class="muted t-en">The CFO Game is an independent educational simulation. All companies and figures in it are fictional; it is not financial advice.</p>
 <script>
 document.querySelectorAll('form').forEach(function (f) {
   f.addEventListener('submit', function (e) {
