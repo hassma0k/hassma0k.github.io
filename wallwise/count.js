@@ -2,7 +2,7 @@
 // Sends only the page's language, "itch" or "other", and which of the three it was. No cookie, no id, nothing kept in the browser.
 (function () {
   if (location.hostname !== 'hassma0k.github.io' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl || navigator.webdriver) return;
-  var page = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  var page = document.documentElement.lang;
   var itch = /[?&]from=itch/.test(location.search) || /^https:\/\/([a-z0-9-]+\.)*itch\.(io|zone)\//.test(document.referrer);
   function hit(event) {
     fetch('https://znskogxiaywthbthbdmd.supabase.co/rest/v1/rpc/ag_site_hit', {
