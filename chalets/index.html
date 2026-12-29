@@ -85,9 +85,28 @@ h1{text-wrap:wrap}h1 em{display:block;font-style:normal;color:var(--gold)}
 .arches .on i{border-color:var(--gold);background:linear-gradient(#f0dca8,#c6a15b 62%,#8d6c34)}
 .arches b{display:block;font-size:clamp(11px,2.95vw,18px);font-weight:700}
 .arches span{font-size:clamp(11px,2.8vw,16px);color:var(--soft)}.arches .on span{color:var(--gold);font-weight:700}
-.ex{color:#969085;font-size:14.5px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.ex{color:#969085;font-size:14.5px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 @keyframes lit{from{opacity:.12}to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){.arches .on i{animation:lit .9s ease-out backwards;animation-delay:calc(.35s + var(--i)*.14s)}}
+@media (prefers-reduced-motion:no-preference){.arches .on i{animation:lit .9s ease-out backwards;animation-delay:calc(.35s + var(--i)*.14s)}.arches .on.new i{animation-delay:.3s}}
+/* the example: a message comes for a day and becomes its light; a lit day is not taken twice */
+.ask{position:relative;height:98px;margin-top:20px}.ask+.arches{margin-top:0}
+.msg{position:absolute;bottom:18px;width:max-content;max-width:min(100%,310px);padding:11px 18px 10px;border-radius:20px;background:#22352b;color:#eef5ee;font-size:16.5px;line-height:1.5;white-space:pre-line;opacity:0;visibility:hidden;transform:translateY(-10px);transform-origin:var(--x) calc(100% + 40px)}
+.msg::after{content:"";position:absolute;left:var(--x);top:calc(100% - 1px);margin-left:-8px;border:8px solid transparent;border-top-color:#22352b;border-bottom:0}
+.msg.in{opacity:1;visibility:visible;transform:none;transition:opacity .48s cubic-bezier(.2,.8,.2,1),transform .48s cubic-bezier(.2,.8,.2,1)}
+.msg.go{opacity:0;visibility:hidden;transform:translateY(34px) scale(.12);transition:transform .56s cubic-bezier(.4,0,.2,1),opacity .2s ease-in .36s,visibility 0s .56s}
+.arches button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arches button i{transition:border-color .18s,box-shadow .48s ease}
+.arches button:hover i{border-color:var(--gold)}
+.arches .full i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.arches .hint i{animation:hint 1.2s ease-in-out 3}
+@keyframes hint{50%{border-color:var(--gold);box-shadow:0 0 26px -4px rgba(224,201,143,.55)}}
+.hold .arches .on i{animation-play-state:paused}
+.say{display:grid;grid-template-columns:1fr 32px;gap:16px;align-items:center;min-height:56px;margin-top:20px}
+.say p{color:var(--ink);font-size:18.5px;font-weight:700;line-height:1.5}
+.say button{position:relative;display:grid;place-items:center;width:32px;height:32px;border:1px solid #45413a;border-radius:50%;background:none;color:var(--gold);cursor:pointer}
+.say button::after{content:"";position:absolute;inset:-7px}.say button[hidden]{display:none}
+.say path{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.say [data-s=pause] .i-pause,.say [data-s=play] .i-play,.say [data-s=again] .i-again{display:block}
 
 /* one day: hours down the rail */
 .rail>li{display:grid;gap:12px;padding-block:32px 0;border-top:1px solid var(--line)}
@@ -132,7 +151,7 @@ footer p{max-width:54em;margin-top:6px}
   section{padding-block:104px}
   .hero{padding-block:36px 90px}.hero-g{grid-template-columns:1.18fr .82fr;gap:48px;align-items:center}
   .week{padding-block:76px 56px}.wk-t{max-width:44em}
-  .arches i{aspect-ratio:3/3.7}
+  .arches i{aspect-ratio:3/3.7}.arches .full i{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--gold)}
   .rail>li{grid-template-columns:170px 1fr 330px;gap:40px;align-items:center;padding-block:0;min-height:430px}
   .rail>li:first-child{min-height:430px}.hr b{font-size:92px}.hr{align-self:center}
   .cut{width:330px;margin:0;align-self:end;margin-top:36px;aspect-ratio:310/390}
@@ -301,6 +320,39 @@ function set(l){d.lang=l;d.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'Engl
 set(d.lang==='en'?'en':'ar');
 b.addEventListener('click',function(){var l=d.lang==='ar'?'en':'ar';set(l);try{localStorage.setItem('chalets-lang',l)}catch(e){}history.replaceState(null,'','?lang='+l)});
 })();
+/* the week: a message for a free day lights its arch, a message for a lit day is not accepted. Plays once, then it is yours to tap. */
+var W={
+ar:{ask:'السلام عليكم،\nهل الشاليه متاح يوم {d}؟',days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],on:'محجوز',off:'متاح',yes:'رسالة واتساب أصبحت حجزاً.',no:'وقت محجوز؟ لا يقبله التطبيق.',tap:'اضغط على أي يوم وجرّب.',pause:'إيقاف مؤقت',play:'تشغيل',again:'إعادة'},
+en:{ask:'Hello, is the chalet free on {d}?',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],on:'Booked',off:'Free',yes:'A WhatsApp message became a booking.',no:'Already booked? The app does not accept it.',tap:'Tap any day to try it.',pause:'Pause',play:'Play',again:'Replay'}};
+function week(root,T){
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,ul=root.querySelector('.arches'),li=[].slice.call(ul.children),first=li.map(function(l){return l.classList.contains('on')});
+var ask=document.createElement('div'),msg=document.createElement('p'),say=document.createElement('div');
+ask.className='ask';msg.className='msg';ask.append(msg);ul.before(ask);
+say.className='say';say.innerHTML='<p role="status"></p><button type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M9 7v10M15 7v10"/><path class="i-play" d="M9 6.5v11l8.5-5.5z"/><path class="i-again" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 4v3.6h-3.6"/></svg></button>';ul.after(say);
+var p=say.firstChild,ctl=say.lastChild,state='wait',t=0,last=0,next=0,raf=0,seen=false,timers=[];
+var btn=li.map(function(l,i){var b=document.createElement('button');b.type='button';b.append.apply(b,[].slice.call(l.childNodes));l.append(b);b.addEventListener('click',function(){hand(i)});return b});
+function tell(s){if(p.textContent!==s)p.textContent=s}
+function book(i,on,fresh){li[i].classList.toggle('on',on);li[i].classList.toggle('new',!!fresh);li[i].querySelector('span').textContent=on?T.on:T.off}
+function clear(){timers.forEach(clearTimeout);timers=[];li.forEach(function(l){l.classList.remove('full','hint')})}
+function place(i){var a=ask.getBoundingClientRect(),r=li[i].getBoundingClientRect(),x=r.left-a.left+r.width/2,w=msg.offsetWidth,l=Math.max(0,Math.min(a.width-w,x-w/2));msg.style.left=l+'px';msg.style.setProperty('--x',x-l+'px')}
+function send(i){msg.className='msg';msg.textContent=T.ask.replace('{d}',T.days[i]);place(i);msg.dataset.i=i;void msg.offsetWidth;msg.classList.add('in')}
+function take(i){msg.classList.add('go');msg.classList.remove('in');book(i,true,true);tell(T.yes)}
+function refuse(i){li[i].classList.add('full');tell(T.no)}
+function answer(i){li[i].classList.contains('on')?refuse(i):take(i)}
+function hand(i){clear();state='done';show();send(i);if(still)return answer(i);timers.push(setTimeout(function(){answer(i)},1100))}
+var B=[[1500,function(){send(3)}],[3000,function(){take(3)}],[4900,function(){send(4)}],[5900,function(){refuse(4)}],[8200,function(){state='done';show();tell(T.tap);li[1].classList.add('hint')}]];
+function show(){var s=state==='done'?'again':state==='pause'?'play':'pause';ctl.dataset.s=s;ctl.title=T[s];ctl.setAttribute('aria-label',T[s]);root.classList.toggle('hold',state==='wait'||state==='pause')}
+function tick(n){raf=0;if(state!=='play'||!seen||document.hidden)return;if(last)t+=Math.min(n-last,100);last=n;while(next<B.length&&t>=B[next][0])B[next++][1]();if(state==='play')raf=requestAnimationFrame(tick)}
+function run(){if(state==='play'&&!raf&&seen&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}}
+function start(){clear();msg.className='msg';p.textContent='';li.forEach(function(l,i){l.classList.remove('on');void l.offsetWidth;book(i,first[i])});t=next=0;state='play';show();run()}
+ctl.addEventListener('click',function(){if(state==='done')return start();state=state==='pause'?'play':'pause';show();run()});
+function fix(){if(msg.dataset.i)place(+msg.dataset.i)}addEventListener('resize',fix);document.getElementById('lang').addEventListener('click',fix);if(document.fonts)document.fonts.ready.then(fix);
+if(still||!window.IntersectionObserver){ctl.hidden=true;send(4);refuse(4);tell(T.tap);state='done';show();return}
+show();
+new IntersectionObserver(function(e){seen=e[e.length-1].intersectionRatio>=.5;if(seen&&state==='wait')setTimeout(function(){if(seen&&state==='wait')start()},400);run()},{threshold:[0,.5,.8]}).observe(ul);
+document.addEventListener('visibilitychange',run);
+}
+document.querySelectorAll('.week').forEach(function(r){week(r,W[r.closest('.l-en')?'en':'ar'])});
 </script>
 <script src="/from.js" defer></script>
 </body>

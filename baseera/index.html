@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="fonts/NotoNaskhArabic-VF.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
   <script src="lang.js"></script>
 </head>
 <body>
@@ -58,10 +58,110 @@
         <ul class="promise" aria-label="وعدنا لك"><li>بلا حساب</li><li>بلا إعلانات</li><li>بلا تتبّع</li><li>يعمل دون اتصال</li></ul>
       </section>
 
-      <figure class="sample" aria-label="آيةٌ بخط مصحف المدينة">
-        <p class="q" lang="ar">ٱلَّذِينَ ءَامَنُوا۠ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ <span class="am">٢٨</span></p>
-        <figcaption class="r">سورة الرعد · ٢٨</figcaption>
+      <figure class="sample" id="card-ar" aria-label="مثال: آيةٌ كاملة لما في القلب">
+        <p class="ask"><small>مثال</small><span class="ws"><span class="hint" aria-hidden="true">اكتب ما يخبرك به قلبك</span><span class="w on">قلبي مقبوض</span><span class="w">الحمد لله</span><span class="w">مرهق</span></span></p>
+        <div class="stage">
+          <div class="item on">
+            <p class="q" lang="ar">ٱلَّذِينَ ءَامَنُوا۠ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ <span class="am">٢٨</span></p>
+            <p class="r">سورة الرعد · ٢٨</p>
+            <p class="s"><b>خطوة طيبة ليومك</b>أغلق عينيك دقيقة واحدة، وردّد «ألا بذكر الله تطمئن القلوب» مع كل نفَسٍ بطيء.</p>
+          </div><div class="item">
+            <p class="q" lang="ar">وَإِن تَعُدُّوا۠ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآۗ إِنَّ ٱللَّهَ لَغَفُورٌ رَّحِيمٌ <span class="am">١٨</span></p>
+            <p class="r">سورة النحل · ١٨</p>
+            <p class="s"><b>خطوة طيبة ليومك</b>حاول أن تعدّ نِعَم الله في جسدك وحده مدّةَ دقيقة، ثم توقّف حين تعجز، وقل: الحمد لله.</p>
+          </div><div class="item">
+            <p class="q" lang="ar">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۠ ٱسْتَعِينُوا۠ بِٱلصَّبْرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ <span class="am">١٥٣</span></p>
+            <p class="r">سورة البقرة · ١٥٣</p>
+            <p class="s"><b>خطوة طيبة ليومك</b>حين يضيق صدرك اليوم، صلِّ ركعتين — أو اجلس في ذكرٍ هادئ إن لم تتيسّر لك الصلاة — قبل أن تتّخذ أي قرار.</p>
+          </div>
+        </div>
+        <div class="feel" role="group" aria-label="اختر ما في قلبك"><button type="button" aria-pressed="true">القلق</button><button type="button" aria-pressed="false">الشكر</button><button type="button" aria-pressed="false">الصبر</button><button type="button" class="ctl" data-s="pause" data-pause="إيقاف مؤقت" data-play="تشغيل" data-again="إعادة" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M9 7v10M15 7v10"/><path class="i-play" d="M9 6.5v11l8.5-5.5z"/><path class="i-again" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 4v3.6h-3.6"/></svg></button></div>
       </figure>
+      <script>function calmCard(root) {
+  if (!root || !window.IntersectionObserver) return;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var all = function (q) { return [].slice.call(root.querySelectorAll(q)); };
+  var chips = all(".feel button:not(.ctl)"), words = all(".ask .w"), items = all(".item");
+  var ask = root.querySelector(".ask"), stage = root.querySelector(".stage"), ctl = root.querySelector(".ctl");
+  var state = "wait", t = 0, last = 0, next = 0, raf = 0, now = 0, timers = [];
+  var seen = new Map();
+  var BEATS = [[1200, 1, ask, 0.1], [2400, 2, stage, 0.1], [4200, 3, stage, 0.4], [5600, 4, stage, 0.6], [7600, 5, stage, 0.6]];
+  function step(n) { root.dataset.step = n; }
+  function pick(i) {
+    now = i;
+    [words, items].forEach(function (l) { l.forEach(function (e, k) { e.classList.toggle("on", k === i); }); });
+    chips.forEach(function (c, k) { c.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+  }
+  function label() {
+    var s = state === "done" ? "again" : state === "pause" ? "play" : "pause";
+    ctl.dataset.s = s;
+    ctl.title = ctl.dataset[s];
+    ctl.setAttribute("aria-label", ctl.dataset[s]);
+  }
+  function watching() { return !document.hidden && (seen.get(ask) > 0.1 || seen.get(stage) > 0.1); }
+  function tick(at) {
+    raf = 0;
+    if (state !== "play" || !watching()) return;
+    if (last) t += Math.min(at - last, 100);
+    last = at;
+    var b = BEATS[next];
+    if (b && t >= b[0]) {
+      if (seen.get(b[2]) >= b[3]) { step(b[1]); next++; } else t = b[0];
+    }
+    if (!b && t > 9200) { state = "done"; return label(); }
+    raf = requestAnimationFrame(tick);
+  }
+  function run() {
+    if (state === "play" && !raf && watching()) { last = 0; raf = requestAnimationFrame(tick); }
+  }
+  function start() {
+    clear();
+    pick(0);
+    step(0);
+    t = next = 0;
+    state = "play";
+    label();
+    run();
+  }
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function later(f, ms) { timers.push(setTimeout(f, still ? 0 : ms)); }
+
+  chips.forEach(function (c, i) {
+    c.addEventListener("click", function () {
+      state = "done";
+      label();
+      clear();
+      stage.setAttribute("aria-live", "polite");
+      if (still) { pick(i); return step(5); }
+      chips.forEach(function (x, k) { x.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      root.classList.add("is-swap"); // the card empties softly, then the new verse opens whole
+      later(function () { pick(i); step(1); root.classList.remove("is-swap"); }, 620);
+      later(function () { step(2); }, 1000);
+      later(function () { step(3); }, 2200);
+      later(function () { step(5); }, 2900);
+    });
+  });
+  ctl.addEventListener("click", function () {
+    if (state === "done") return start();
+    state = state === "pause" ? "play" : "pause";
+    label();
+    run();
+  });
+
+  root.classList.add("is-live");
+  if (still) { state = "done"; return; }
+  step(0);
+  label();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen.set(e.target, e.intersectionRatio); });
+    if (state === "wait" && seen.get(ask) > 0.9) setTimeout(function () { if (state === "wait" && seen.get(ask) > 0.9) start(); }, 400);
+    run();
+  }, { threshold: [0, 0.1, 0.12, 0.4, 0.42, 0.6, 0.62, 0.92, 1] });
+  io.observe(ask);
+  io.observe(stage);
+  document.addEventListener("visibilitychange", run);
+}
+calmCard(document.getElementById("card-ar"))</script>
 
       <div class="ornament" aria-hidden="true"><span></span></div>
 
@@ -100,10 +200,26 @@
         <ul class="promise" aria-label="Our promise"><li>No account</li><li>No ads</li><li>No tracking</li><li>Works offline</li></ul>
       </section>
 
-      <figure class="sample" aria-label="An Ayah in the Madinah Mushaf script">
-        <p class="q" lang="ar">ٱلَّذِينَ ءَامَنُوا۠ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ <span class="am">٢٨</span></p>
-        <figcaption class="r" lang="ar">سورة الرعد · ٢٨</figcaption>
+      <figure class="sample" id="card-en" aria-label="Example: a complete Ayah for what the heart holds">
+        <p class="ask"><small>Example</small><span class="ws"><span class="hint" aria-hidden="true">Type what your heart tells you</span><span class="w on">overwhelmed</span><span class="w">thankful</span><span class="w">tired</span></span></p>
+        <div class="stage">
+          <div class="item on">
+            <p class="q" lang="ar">ٱلَّذِينَ ءَامَنُوا۠ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ <span class="am">٢٨</span></p>
+            <p class="r"><span lang="ar" dir="rtl">سورة الرعد · ٢٨</span> <span class="ref-en">Ar-Ra'd 13:28</span></p>
+            <p class="s"><b>One good step for today</b>Close your eyes for one minute and, with each slow breath, repeat: “Truly, in the remembrance of Allah do hearts find rest.”</p>
+          </div><div class="item">
+            <p class="q" lang="ar">وَإِن تَعُدُّوا۠ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآۗ إِنَّ ٱللَّهَ لَغَفُورٌ رَّحِيمٌ <span class="am">١٨</span></p>
+            <p class="r"><span lang="ar" dir="rtl">سورة النحل · ١٨</span> <span class="ref-en">An-Nahl 16:18</span></p>
+            <p class="s"><b>One good step for today</b>For one minute, try to count Allah’s blessings in your body alone; stop when you cannot keep up, and say: al-hamdu lillah.</p>
+          </div><div class="item">
+            <p class="q" lang="ar">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۠ ٱسْتَعِينُوا۠ بِٱلصَّبْرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ <span class="am">١٥٣</span></p>
+            <p class="r"><span lang="ar" dir="rtl">سورة البقرة · ١٥٣</span> <span class="ref-en">Al-Baqarah 2:153</span></p>
+            <p class="s"><b>One good step for today</b>When your chest tightens today, pray two rakʿahs — or sit in quiet remembrance if prayer is not possible for you — before making any decision.</p>
+          </div>
+        </div>
+        <div class="feel" role="group" aria-label="Choose what your heart holds"><button type="button" aria-pressed="true">Anxiety</button><button type="button" aria-pressed="false">Gratitude</button><button type="button" aria-pressed="false">Patience</button><button type="button" class="ctl" data-s="pause" data-pause="Pause" data-play="Play" data-again="Replay" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M9 7v10M15 7v10"/><path class="i-play" d="M9 6.5v11l8.5-5.5z"/><path class="i-again" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 4v3.6h-3.6"/></svg></button></div>
       </figure>
+      <script>calmCard(document.getElementById("card-en"))</script>
 
       <div class="ornament" aria-hidden="true"><span></span></div>
 
