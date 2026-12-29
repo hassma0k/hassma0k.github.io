@@ -34,6 +34,7 @@
 <link rel="apple-touch-icon" href="/metrado/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/metrado/manifest.webmanifest">
 <link rel="stylesheet" href="/metrado/assets/css/site.css">
+<script src="/metrado/assets/js/demo.js" defer></script>
 <script src="/metrado/assets/js/from.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metrado","alternateName":"ميترادو","applicationCategory":"BusinessApplication","operatingSystem":"iOS","description":"Mide el cuarto, muéstrale al cliente cómo sacaste el precio y envía la cotización antes de irte. Para pintura, azulejo, pisos, yeso, jardinería y limpieza.","inLanguage":["en","es","ar"],"url":"https://hassma0k.github.io/metrado/es/","image":"https://hassma0k.github.io/metrado/assets/img/og-image-es.png","installUrl":"https://apps.apple.com/app/id6825869835","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free download. The first job is free: quote, invoice and receipt. Metrado Pro is an in-app subscription."}}</script>
 </head>
@@ -64,7 +65,16 @@
 <p class="hero-note">Sin cuenta. En iPhone, y en Android como versión de prueba. En español, inglés y árabe.</p>
 <p class="hero-us">¿Trabajas en Estados Unidos? <a href="/metrado/es/estimados/">Saca tu estimado en pies cuadrados</a></p>
 </div>
-<div class="hero-visual"><div class="phone"><img src="/metrado/assets/img/screens/es/measure.webp" width="720" height="1528" alt="Pantalla de medir: sala de 5 por 4 por 2.5 metros, con muros, plafón y molduras, total de $4,950.00." loading="lazy" decoding="async"></div><div class="phone"><img src="/metrado/assets/img/screens/es/show.webp" width="720" height="1528" alt="Pantalla para el cliente en Metrado: la sala dibujada, 5 por 4 metros, y debajo cada partida como medida × precio. Total $4,950.00." fetchpriority="high"></div></div>
+<div class="demo" id="demo" role="group" aria-label="Pruébalo: un cuarto y su precio">
+<div class="dm-sum"><p><span>Total</span><b class="dm-total num">$4,960.00</b></p><p class="dm-pill" data-k="paid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Cobrado</span></p></div>
+<div class="dm-room"><input type="range" aria-label="Largo" dir="ltr" min="2.5" max="8.5" step="0.1" value="5"><input type="range" aria-label="Ancho" dir="ltr" min="2.5" max="5.5" step="0.1" value="4"><svg viewBox="0 -8 340 210" aria-hidden="true"><defs><pattern id="dm-g" x="50" y="32" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M0 0H60M0 0V60"/></pattern></defs><rect class="dm-floor" x="50" y="32" width="135" height="108"/><rect class="dm-grid" x="50" y="32" width="135" height="108" fill="url(#dm-g)"/><path class="dm-walls" d="M50 32h135v108h-135z"/><rect class="dm-gap"/><path class="dm-door"/><rect class="dm-win"/><path class="dm-dim dm-top" d="M50 12v8m0-4h135m0-4v8"/><path class="dm-dim dm-side" d="M33 32h8m-4 0v108m-4 0h8"/><text class="dm-top-t" x="117.5" y="9" text-anchor="middle">5 m</text><text class="dm-side-t" x="17" y="90" text-anchor="middle">4 m</text><text class="dm-name" x="117.5" y="80" text-anchor="middle">Sala</text><text class="dm-high" x="117.5" y="98" text-anchor="middle">Altura del techo 2.5 m</text></svg><button class="dm-bead" type="button" tabindex="-1" aria-hidden="true"><i class="bead"></i></button></div>
+<div class="dm-chips" role="group" aria-label="Opciones para el cliente"><button type="button" aria-pressed="false">Bueno</button><button type="button" aria-pressed="true">Mejor</button><button type="button" aria-pressed="false">Superior</button></div>
+<p class="dm-head"><b>Tu medida × tu precio</b><span>Tarifas de ejemplo</span></p>
+<ul class="dm-rows num"><li><b>Muros</b><span><bdi>45 m² × $80.00</bdi></span><span><bdi>$3,600.00</bdi></span></li><li><b>Plafón</b><span><bdi>20 m² × $50.00</bdi></span><span><bdi>$1,000.00</bdi></span></li><li><b>Molduras</b><span><bdi>18 m × $20.00</bdi></span><span><bdi>$360.00</bdi></span></li><li class="off"><b>Puerta</b><span><bdi>1 × $60.00</bdi></span><span><bdi>$60.00</bdi></span></li></ul>
+<div class="dm-foot"><span>Arrastra la esquina. El precio la sigue.</span><button class="dm-btn" type="button" data-i="again" aria-label="Repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/><path class="i-again" d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/></svg></button></div>
+<span class="visually-hidden" role="status"></span>
+<script type="application/json" id="demo-data">{"unit":"m","high":2.5,"rates":[80,50,20,60],"money":"$0","first":[4,3],"rest":[5,4],"min":2.5,"max":[8.5,5.5],"step":0.1,"scale":27,"door":0.9,"total":"Total","sent":"Cotización enviada","paid":"Cobrado","btn":{"pause":"Pausar","play":"Reproducir","again":"Repetir"}}</script>
+</div>
 </div>
 <div class="hero-edge"><span class="bead" aria-hidden="true"></span><div class="hero-band"><p class="wrap">Para pintura, azulejo, pisos, yeso, jardinería y limpieza</p></div></div>
 </section>
@@ -90,7 +100,7 @@
 <ol>
 <li><h3>Lo ve</h3><p>El cuarto a escala y cada partida como medida × tu precio.</p><div class="phone"><img src="/metrado/assets/img/screens/es/show.webp" width="720" height="1528" alt="Pantalla para el cliente: el cuarto con sus medidas y las partidas de muros y plafón." loading="lazy" decoding="async"></div></li>
 <li><h3>Elige</h3><p>Bueno, Mejor y Superior, con lo que suma cada opción.</p><div class="phone"><img src="/metrado/assets/img/screens/es/options.webp" width="720" height="1528" alt="Tres opciones para elegir: $4,600.00, $4,950.00 recomendada y $6,050.00." loading="lazy" decoding="async"></div></li>
-<li><h3>Firma</h3><p>Con el dedo, en tu teléfono. La aceptación queda guardada con la fecha.</p><div class="phone"><img src="/metrado/assets/img/screens/es/sign.webp" width="720" height="1528" alt="Aceptar y firmar: el total, el nombre del cliente y la firma." loading="lazy" decoding="async"></div></li>
+<li><h3><span class="sign">Firma<svg viewBox="0 0 120 22" aria-hidden="true"><path pathLength="1" d="M3 14c8-13 14-13 11-3s4 7 9-2 8-3 5 4 6 3 11-3 6 5 13 2 8-10 12-6-4 10 4 8 12-9 19-8 13 2 30-3"/></svg></span></h3><p>Con el dedo, en tu teléfono. La aceptación queda guardada con la fecha.</p><div class="phone"><img src="/metrado/assets/img/screens/es/sign.webp" width="720" height="1528" alt="Aceptar y firmar: el total, el nombre del cliente y la firma." loading="lazy" decoding="async"></div></li>
 <li><h3>Escanea para pagar</h3><p>El anticipo, con tu propio enlace de pago. Metrado nunca maneja el dinero.</p><div class="phone"><img src="/metrado/assets/img/screens/es/signed.webp" width="720" height="1528" alt="Después de firmar: gracias, anticipo de $1,485.00 y un código para pagar al negocio." loading="lazy" decoding="async"></div></li>
 </ol>
 </div>

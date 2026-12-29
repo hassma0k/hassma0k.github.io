@@ -155,16 +155,18 @@
 
     if (STILL || !('IntersectionObserver' in window)) { mode = 'end'; btn.hidden = true; free(false); draw(); }
     else {
-      set('wait'); first();
+      /* a card that only peeks over the edge keeps its finished picture; the scene opens when the ring is in view */
+      var opened = false;
+      set('wait'); draw();
       new IntersectionObserver(function (es) {
-        var e = es[es.length - 1];
-        seen = e.isIntersecting && e.intersectionRatio > 0.2;
+        var e = es[es.length - 1], r = e.intersectionRatio;
+        seen = r > 0.1;
         clearTimeout(arm);
-        if (mode === 'wait' && (e.intersectionRatio >= 0.5 || e.intersectionRect.height > innerHeight * 0.5)) {
-          if (taken) { sweep = 1; v = REST.slice(); free(false); draw(); set('end'); return; }
-          arm = setTimeout(function () { set('play'); wake(); }, 400);
-        } else wake();
-      }, { threshold: [0, 0.2, 0.5, 0.8] }).observe(el);
+        if (mode !== 'wait') return wake();
+        if (taken) { sweep = 1; v = REST.slice(); free(false); draw(); return set('end'); }
+        if (!opened && (r >= 0.6 || !r)) { opened = true; first(); }
+        if (r >= 0.6) arm = setTimeout(function () { if (!opened) first(); set('play'); wake(); }, 400);
+      }, { threshold: [0, 0.1, 0.6, 0.9] }).observe($('.rd-top'));
     }
     el.classList.add('on');
   }

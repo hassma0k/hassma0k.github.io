@@ -36,6 +36,7 @@
 <link rel="preload" href="/metrado/assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/metrado/assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/metrado/assets/css/site.css">
+<script src="/metrado/assets/js/demo.js" defer></script>
 <script src="/metrado/assets/js/from.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metrado","alternateName":"ميترادو","applicationCategory":"BusinessApplication","operatingSystem":"iOS","description":"قِس الغرفة، وأرِ عميلك كيف حسبت السعر، وأرسل العرض قبل أن تغادر. للدهانين والمبلّطين ومقاولي الجبس والحدائق والنظافة. عملك الأول مجاني.","inLanguage":["en","es","ar"],"url":"https://hassma0k.github.io/metrado/ar/","image":"https://hassma0k.github.io/metrado/assets/img/og-image-ar.png","installUrl":"https://apps.apple.com/app/id6825869835","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free download. The first job is free: quote, invoice and receipt. Metrado Pro is an in-app subscription."}}</script>
 </head>
@@ -66,7 +67,16 @@
 <p class="hero-note">بلا حساب. على iPhone، وعلى Android كنسخة تجريبية. بالعربية والإنجليزية والإسبانية.</p>
 
 </div>
-<div class="hero-visual"><div class="phone"><img src="/metrado/assets/img/screens/ar/measure.webp" width="720" height="1528" alt="شاشة القياس: مجلس 6 × 5 × 3 أمتار، الجدران والسقف والكرانيش، والإجمالي 2,950.00 ريالاً." loading="lazy" decoding="async"></div><div class="phone"><img src="/metrado/assets/img/screens/ar/show.webp" width="720" height="1528" alt="شاشة العميل في ميترادو: المجلس مرسوم بمقاس 6 × 5 أمتار، وتحته كل بند: المقاس × السعر. الإجمالي 2,950.00 ريالاً." fetchpriority="high"></div></div>
+<div class="demo" id="demo" role="group" aria-label="جرّب: غرفة وسعرها">
+<div class="dm-sum"><p><span>الإجمالي</span><b class="dm-total num">2,952.00 ر.س</b></p><p class="dm-pill" data-k="paid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>تم الدفع</span></p></div>
+<div class="dm-room"><input type="range" aria-label="الطول" dir="ltr" min="2.5" max="8.5" step="0.1" value="6"><input type="range" aria-label="العرض" dir="ltr" min="2.5" max="5.5" step="0.1" value="5"><svg viewBox="0 -8 340 210" aria-hidden="true"><defs><pattern id="dm-g" x="50" y="32" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M0 0H60M0 0V60"/></pattern></defs><rect class="dm-floor" x="50" y="32" width="162" height="135"/><rect class="dm-grid" x="50" y="32" width="162" height="135" fill="url(#dm-g)"/><path class="dm-walls" d="M50 32h162v135h-162z"/><rect class="dm-gap"/><path class="dm-door"/><rect class="dm-win"/><path class="dm-dim dm-top" d="M50 12v8m0-4h162m0-4v8"/><path class="dm-dim dm-side" d="M33 32h8m-4 0v135m-4 0h8"/><text class="dm-top-t" x="131" y="9" text-anchor="middle" direction="rtl">6 م</text><text class="dm-side-t" x="17" y="103.5" text-anchor="middle" direction="rtl">5 م</text><text class="dm-name" x="131" y="93.5" text-anchor="middle" direction="rtl">المجلس</text><text class="dm-high" x="131" y="111.5" text-anchor="middle" direction="rtl">ارتفاع السقف 3 م</text></svg><button class="dm-bead" type="button" tabindex="-1" aria-hidden="true"><i class="bead"></i></button></div>
+<div class="dm-chips" role="group" aria-label="الخيارات للعميل"><button type="button" aria-pressed="false">جيد</button><button type="button" aria-pressed="true">أفضل</button><button type="button" aria-pressed="false">الأمثل</button></div>
+<p class="dm-head"><b>مقاسك × سعرك</b><span>أسعار للتوضيح</span></p>
+<ul class="dm-rows num"><li><b>الجدران</b><span><bdi>66 م² × 30.00 ر.س</bdi></span><span><bdi>1,980.00 ر.س</bdi></span></li><li><b>السقف</b><span><bdi>30 م² × 28.00 ر.س</bdi></span><span><bdi>840.00 ر.س</bdi></span></li><li><b>الكرانيش</b><span><bdi>22 م × 6.00 ر.س</bdi></span><span><bdi>132.00 ر.س</bdi></span></li><li class="off"><b>الباب</b><span><bdi>1 × 250.00 ر.س</bdi></span><span><bdi>250.00 ر.س</bdi></span></li></ul>
+<div class="dm-foot"><span>اسحب الزاوية، والسعر يتبعها.</span><button class="dm-btn" type="button" data-i="again" aria-label="إعادة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/><path class="i-again" d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/></svg></button></div>
+<span class="visually-hidden" role="status"></span>
+<script type="application/json" id="demo-data">{"unit":"م","high":3,"rates":[30,28,6,250],"money":"0 ر.س","first":[5,4],"rest":[6,5],"min":2.5,"max":[8.5,5.5],"step":0.1,"scale":27,"door":0.9,"total":"الإجمالي","sent":"أُرسل العرض","paid":"تم الدفع","btn":{"pause":"إيقاف مؤقت","play":"تشغيل","again":"إعادة"}}</script>
+</div>
 </div>
 <div class="hero-edge"><span class="bead" aria-hidden="true"></span><div class="hero-band"><p class="wrap">للدهانين والمبلّطين ومقاولي الجبس والحدائق والنظافة</p></div></div>
 </section>
@@ -92,7 +102,7 @@
 <ol>
 <li><h3>يرى الحساب</h3><p>الغرفة مرسومة بمقاساتها، وكل بند: المقاس × سعرك.</p><div class="phone"><img src="/metrado/assets/img/screens/ar/show.webp" width="720" height="1528" alt="شاشة العميل: الغرفة بمقاساتها، ثم بنود الجدران والسقف." loading="lazy" decoding="async"></div></li>
 <li><h3>يختار</h3><p>جيد وأفضل والأمثل، مع ما يضيفه كل خيار.</p><div class="phone"><img src="/metrado/assets/img/screens/ar/options.webp" width="720" height="1528" alt="ثلاثة خيارات: 2,820.00 و2,950.00 الموصى به و3,580.00 ريالاً." loading="lazy" decoding="async"></div></li>
-<li><h3>يوقّع</h3><p>بإصبعه على جوالك، وتُحفظ موافقته مع التاريخ.</p><div class="phone"><img src="/metrado/assets/img/screens/ar/sign.webp" width="720" height="1528" alt="القبول والتوقيع: الإجمالي واسم العميل وتوقيعه." loading="lazy" decoding="async"></div></li>
+<li><h3><span class="sign">يوقّع<svg viewBox="0 0 120 22" aria-hidden="true"><path pathLength="1" d="M3 14c8-13 14-13 11-3s4 7 9-2 8-3 5 4 6 3 11-3 6 5 13 2 8-10 12-6-4 10 4 8 12-9 19-8 13 2 30-3"/></svg></span></h3><p>بإصبعه على جوالك، وتُحفظ موافقته مع التاريخ.</p><div class="phone"><img src="/metrado/assets/img/screens/ar/sign.webp" width="720" height="1528" alt="القبول والتوقيع: الإجمالي واسم العميل وتوقيعه." loading="lazy" decoding="async"></div></li>
 <li><h3>يمسح ويدفع</h3><p>العربون عبر رابط الدفع الخاص بك. ميترادو لا يستلم أي مبالغ.</p><div class="phone"><img src="/metrado/assets/img/screens/ar/signed.webp" width="720" height="1528" alt="بعد التوقيع: شكراً، والعربون 885.00 ريالاً، ورمز يمسحه للدفع إلى المنشأة." loading="lazy" decoding="async"></div></li>
 </ol>
 </div>
