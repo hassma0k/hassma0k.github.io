@@ -403,6 +403,21 @@
   var from = ((/[?&]from=([^&#]*)/.exec(location.search) || [])[1] || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
   if (from) document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) { a.href = a.href.replace(/([?&]ct=)[^&]*/, '$1' + from); });
 
+  // ---------- home, website only: the passages beside the verse appear slowly, one after another, once ----------
+  // The verse itself is always there. Only opacity changes, so nothing moves and the page keeps its height.
+  function unfold(card) {
+    if (!window.IntersectionObserver || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (card.getBoundingClientRect().top < window.innerHeight * 0.8) return; // already being read: leave it as it is
+    card.classList.add('unfold');
+    var io = new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      if (document.hidden || !e.isIntersecting || (e.intersectionRatio < 0.4 && e.intersectionRect.height < window.innerHeight * 0.5)) return;
+      io.disconnect(); card.classList.add('unfolded');
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1] });
+    io.observe(card);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { io.unobserve(card); if (!card.classList.contains('unfolded')) io.observe(card); } });
+  }
+
   // ---------- home: today's reflection, people also ask ----------
   if (body.classList.contains('home')) {
     var todayBox = document.querySelector('[data-today-reflection]');
@@ -411,7 +426,9 @@
       var short = list.filter(function (r) { return r.a.length < 200; }); // a verse that leaves room on the first screen
       var item = shuffled(short.length ? short : list, dayNumber())[0];
       while (todayBox.firstChild) todayBox.removeChild(todayBox.firstChild);
-      todayBox.appendChild(rcardEl(item));
+      var card = rcardEl(item);
+      todayBox.appendChild(card);
+      if (!APP) unfold(card);
     });
     var also = document.querySelector('[data-also-ask]');
     if (also) loadData('questions', function (list) {

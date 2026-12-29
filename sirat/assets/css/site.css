@@ -196,6 +196,16 @@ html[dir="rtl"] .tile-name { line-height: 1.6; }
 .rcard .rq { margin: 16px 2px 4px; font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
 html[dir="rtl"] .rcard .rq { line-height: 1.7; }
 .rcard-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+/* Home on the website: the passages beside the verse appear one after another, joined by one thin line at the start edge */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .unfold { position: relative; animation: none; }
+  .unfold::before { content: ""; position: absolute; inset-block: 20px; inset-inline-start: 0; width: 2px; border-radius: 2px; background: var(--glow); clip-path: inset(0 0 100% 0); }
+  .unfold .beside, .unfold .rq { opacity: 0; }
+  .unfolded::before { clip-path: inset(0); transition: clip-path 1.6s ease-in-out; }
+  .unfolded .beside, .unfolded .rq { opacity: 1; transition: opacity 1.2s ease-in-out .3s; }
+  .unfolded .beside + .beside, .unfolded .beside + .rq { transition-delay: 1.2s; }
+  .unfolded .beside + .beside + .rq { transition-delay: 2.1s; }
+}
 .small-btn { min-height: 40px; padding: 0 14px; font-size: .85rem; gap: 6px; }
 .share-icon { width: 18px; height: 18px; }
 .feed-more { text-align: center; padding: 20px 0 40px; }
