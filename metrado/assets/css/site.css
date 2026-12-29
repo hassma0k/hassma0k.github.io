@@ -599,3 +599,6 @@ html[lang="ar"] .diagram text { font-family: var(--font-ar); }
 .us-send { display: grid; gap: var(--s-2); margin: var(--s-4) 0 var(--s-3); }
 @media (min-width: 900px) { .us-grid { grid-template-columns: 1fr 1fr; gap: var(--s-12); } .us-send { grid-template-columns: 1fr 1fr; } .us-send #copy { grid-column: 1 / -1; } }
 .us-send .btn-outline { background: transparent; }
+/* both store buttons above the calculator, side by side on a phone */
+.us-top { margin-top: var(--s-5); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); max-width: 44rem; }
+.us-top .btn { min-width: 0; width: 100%; padding: var(--s-2) var(--s-3); gap: var(--s-2); font-size: 1rem; line-height: 1.25; text-align: start; white-space: normal; }
