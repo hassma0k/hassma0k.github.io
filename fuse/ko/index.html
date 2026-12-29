@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preload" as="image" type="image/webp" href="../img/hero-ko-720.webp" imagesrcset="../img/hero-ko-720.webp 720w, ../img/hero-ko-1000.webp 1000w" imagesizes="(min-width:700px) 46vw, 92vw" fetchpriority="high">
-<link rel="stylesheet" href="../style.css?v=4f3b7c26">
+<link rel="stylesheet" href="../style.css?v=380be710">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Fusecore: Merge Defense","operatingSystem":"iOS, iPadOS","applicationCategory":"GameApplication","url":"https://hassma0k.github.io/fuse/","installUrl":"https://apps.apple.com/app/id6832858240","image":"https://hassma0k.github.io/fuse/img/og-ko.jpg","inLanguage":["en","ja","ko","de","fr","ar"]}</script>
 </head>
 <body class="has-sticky">
@@ -42,7 +42,8 @@
 <div class="hero">
 <h1>합성하고, 융합하고, 코어를 지키세요.</h1>
 <p class="promise">지갑이 아니라 작전으로 이기는 타워 디펜스.</p>
-<div class="pic"><img src="../img/hero-ko-720.webp" srcset="../img/hero-ko-720.webp 720w, ../img/hero-ko-1000.webp 1000w" sizes="(min-width:700px) 46vw, 92vw" alt="플레이 화면: 타워 셋이 신화 히페리온으로 융합되고, 광선이 트랙 위의 보스를 맞히고 있다" width="1000" height="1000" fetchpriority="high"></div>
+<div class="pic" id="how" data-text="{&quot;steps&quot;:[&quot;타워를 소환&quot;,&quot;둘을 합성&quot;,&quot;셋을 융합&quot;,&quot;코어를 방어&quot;],&quot;pause&quot;:&quot;일시정지&quot;,&quot;play&quot;:&quot;재생&quot;,&quot;summon&quot;:&quot;소환&quot;,&quot;fuse&quot;:&quot;벌컨 융합&quot;,&quot;vulcan&quot;:&quot;벌컨&quot;,&quot;names&quot;:{&quot;autocannon&quot;:&quot;블래스터&quot;,&quot;ammo&quot;:&quot;스피드&quot;,&quot;mortar&quot;:&quot;박격포&quot;,&quot;rail&quot;:&quot;스나이퍼&quot;,&quot;tesla&quot;:&quot;재퍼&quot;,&quot;cryo&quot;:&quot;프리저&quot;,&quot;flux&quot;:&quot;파워&quot;,&quot;vulcan&quot;:&quot;벌컨&quot;}}"><div class="stage"><img src="../img/hero-ko-720.webp" srcset="../img/hero-ko-720.webp 720w, ../img/hero-ko-1000.webp 1000w" sizes="(min-width:700px) 46vw, 92vw" alt="플레이 화면: 타워 셋이 신화 히페리온으로 융합되고, 광선이 트랙 위의 보스를 맞히고 있다" width="1000" height="1000" fetchpriority="high"><canvas dir="ltr" role="img" aria-label="짧은 게임 영상: 타워를 소환하고, 블래스터 둘을 더 강한 하나로 합성한 뒤, 블래스터, 스피드, 박격포를 신화 벌컨으로 융합한다. 적은 보드 둘레를 돈다"></canvas><span class="pill" aria-hidden="true"></span><svg class="hand" viewBox="0 0 40 48" aria-hidden="true"><path d="M14 3.5a4 4 0 0 1 4 4V21l12.5 2.6a6 6 0 0 1 4.7 6.7l-1.2 9.2a7 7 0 0 1-7 6H18.6a8 8 0 0 1-6.4-3.2L3.9 31.2a3.6 3.6 0 0 1 5.4-4.7l.7.7V7.5a4 4 0 0 1 4-4z" fill="#fff" stroke="#10151d" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+<div class="bar"><b class="num" aria-hidden="true">1</b><span class="say" aria-hidden="true">타워를 소환</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" aria-label="일시정지"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="a" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/><path class="b" d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div></div>
 <div class="cta"><a class="store play" href="https://hassma0k.itch.io/fusecore"><span>지금 브라우저에서 플레이</span><small>무료 체험판, itch.io에서</small></a><a class="store" href="https://apps.apple.com/app/id6832858240?pt=129365781&amp;ct=site-ko&amp;mt=8"><span>App Store에서 받기</span><small>무료 다운로드</small></a><ul class="facts"><li>iPhone, iPad</li><li>광고 없음</li><li>오프라인 가능</li></ul></div>
 <div class="more"><a href="../learn/">플레이 방법 (영어)</a></div>
 </div>
@@ -103,6 +104,7 @@
 </footer>
 <div class="sticky"><a class="store play" href="https://hassma0k.itch.io/fusecore"><span>지금 브라우저에서 플레이</span></a><a class="store" href="https://apps.apple.com/app/id6832858240?pt=129365781&amp;ct=site-ko&amp;mt=8"><span>App Store에서 받기</span></a></div>
 <script>"use strict";(function(){var e=document,s=e.documentElement;if(s.lang==="en"){var c=(navigator.language||"").slice(0,2),n=c!=="en"&&e.querySelector('.langs a[hreflang="'+c+'"]');n&&(n=n.cloneNode(!0),n.className="hint",e.querySelector(".langs").prepend(n))}var i=e.querySelector(".sticky"),a=e.querySelectorAll("main .store");if(i&&a.length&&"IntersectionObserver"in window){var r=new Set,l=new IntersectionObserver(function(t){t.forEach(function(o){o.isIntersecting?r.add(o.target):r.delete(o.target)}),i.classList.toggle("on",!r.size)});a.forEach(function(t){l.observe(t)})}})();</script>
+<script src="../how.js?v=56c9d833" defer></script>
 <script src="../count.js" defer></script>
 <script src="/from.js" defer></script>
 </body>

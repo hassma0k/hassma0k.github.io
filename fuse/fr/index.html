@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preload" as="image" type="image/webp" href="../img/hero-fr-720.webp" imagesrcset="../img/hero-fr-720.webp 720w, ../img/hero-fr-1000.webp 1000w" imagesizes="(min-width:700px) 46vw, 92vw" fetchpriority="high">
-<link rel="stylesheet" href="../style.css?v=4f3b7c26">
+<link rel="stylesheet" href="../style.css?v=380be710">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Fusecore: Merge Defense","operatingSystem":"iOS, iPadOS","applicationCategory":"GameApplication","url":"https://hassma0k.github.io/fuse/","installUrl":"https://apps.apple.com/app/id6832858240","image":"https://hassma0k.github.io/fuse/img/og-fr.jpg","inLanguage":["en","ja","ko","de","fr","ar"]}</script>
 </head>
 <body class="has-sticky">
@@ -42,7 +42,8 @@
 <div class="hero">
 <h1>Combine. Fusionne. Tiens le noyau.</h1>
 <p class="promise">Un tower defense où ton plan gagne, pas ton portefeuille.</p>
-<div class="pic"><img src="../img/hero-fr-720.webp" srcset="../img/hero-fr-720.webp 720w, ../img/hero-fr-1000.webp 1000w" sizes="(min-width:700px) 46vw, 92vw" alt="Une partie en cours : trois tours viennent de fusionner en Hyperion, un Mythique, et son rayon touche un boss sur la piste" width="1000" height="1000" fetchpriority="high"></div>
+<div class="pic" id="how" data-text="{&quot;steps&quot;:[&quot;Invoque des tours&quot;,&quot;Combine deux tours&quot;,&quot;Fusionne-en trois&quot;,&quot;Tiens le noyau&quot;],&quot;pause&quot;:&quot;Pause&quot;,&quot;play&quot;:&quot;Lecture&quot;,&quot;summon&quot;:&quot;INVOQUER&quot;,&quot;fuse&quot;:&quot;FUSION Vulcan&quot;,&quot;vulcan&quot;:&quot;Vulcan&quot;,&quot;names&quot;:{&quot;autocannon&quot;:&quot;Blaster&quot;,&quot;ammo&quot;:&quot;Vitesse&quot;,&quot;mortar&quot;:&quot;Mortier&quot;,&quot;rail&quot;:&quot;Sniper&quot;,&quot;tesla&quot;:&quot;Zapper&quot;,&quot;cryo&quot;:&quot;Givreur&quot;,&quot;flux&quot;:&quot;Force&quot;,&quot;vulcan&quot;:&quot;Vulcan&quot;}}"><div class="stage"><img src="../img/hero-fr-720.webp" srcset="../img/hero-fr-720.webp 720w, ../img/hero-fr-1000.webp 1000w" sizes="(min-width:700px) 46vw, 92vw" alt="Une partie en cours : trois tours viennent de fusionner en Hyperion, un Mythique, et son rayon touche un boss sur la piste" width="1000" height="1000" fetchpriority="high"><canvas dir="ltr" role="img" aria-label="Petit film du jeu : des tours sont invoquées, deux Blasters se combinent en un plus fort, puis un Blaster, une Vitesse et un Mortier fusionnent en Vulcan, un Mythique, pendant que les ennemis tournent autour du plateau"></canvas><span class="pill" aria-hidden="true"></span><svg class="hand" viewBox="0 0 40 48" aria-hidden="true"><path d="M14 3.5a4 4 0 0 1 4 4V21l12.5 2.6a6 6 0 0 1 4.7 6.7l-1.2 9.2a7 7 0 0 1-7 6H18.6a8 8 0 0 1-6.4-3.2L3.9 31.2a3.6 3.6 0 0 1 5.4-4.7l.7.7V7.5a4 4 0 0 1 4-4z" fill="#fff" stroke="#10151d" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+<div class="bar"><b class="num" aria-hidden="true">1</b><span class="say" aria-hidden="true">Invoque des tours</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="a" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/><path class="b" d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div></div>
 <div class="cta"><a class="store play" href="https://hassma0k.itch.io/fusecore"><span>Jouer dans le navigateur</span><small>Démo gratuite sur itch.io</small></a><a class="store" href="https://apps.apple.com/app/id6832858240?pt=129365781&amp;ct=site-fr&amp;mt=8"><span>Télécharger dans l’App Store</span><small>Téléchargement gratuit</small></a><ul class="facts"><li>iPhone et iPad</li><li>Sans pub</li><li>Jouable hors ligne</li></ul></div>
 <div class="more"><a href="../learn/">Comment jouer (en anglais)</a></div>
 </div>
@@ -103,6 +104,7 @@
 </footer>
 <div class="sticky"><a class="store play" href="https://hassma0k.itch.io/fusecore"><span>Jouer dans le navigateur</span></a><a class="store" href="https://apps.apple.com/app/id6832858240?pt=129365781&amp;ct=site-fr&amp;mt=8"><span>Télécharger dans l’App Store</span></a></div>
 <script>"use strict";(function(){var e=document,s=e.documentElement;if(s.lang==="en"){var c=(navigator.language||"").slice(0,2),n=c!=="en"&&e.querySelector('.langs a[hreflang="'+c+'"]');n&&(n=n.cloneNode(!0),n.className="hint",e.querySelector(".langs").prepend(n))}var i=e.querySelector(".sticky"),a=e.querySelectorAll("main .store");if(i&&a.length&&"IntersectionObserver"in window){var r=new Set,l=new IntersectionObserver(function(t){t.forEach(function(o){o.isIntersecting?r.add(o.target):r.delete(o.target)}),i.classList.toggle("on",!r.size)});a.forEach(function(t){l.observe(t)})}})();</script>
+<script src="../how.js?v=56c9d833" defer></script>
 <script src="../count.js" defer></script>
 <script src="/from.js" defer></script>
 </body>

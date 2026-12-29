@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" as="image" type="image/webp" href="img/hero-en-720.webp" imagesrcset="img/hero-en-720.webp 720w, img/hero-en-1000.webp 1000w" imagesizes="(min-width:700px) 46vw, 92vw" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=4f3b7c26">
+<link rel="stylesheet" href="style.css?v=380be710">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Fusecore: Merge Defense","operatingSystem":"iOS, iPadOS","applicationCategory":"GameApplication","url":"https://hassma0k.github.io/fuse/","installUrl":"https://apps.apple.com/app/id6832858240","image":"https://hassma0k.github.io/fuse/img/og-en.jpg","inLanguage":["en","ja","ko","de","fr","ar"]}</script>
 </head>
 <body class="has-sticky">
@@ -42,7 +42,8 @@
 <div class="hero">
 <h1>Merge. Fuse. Hold the core.</h1>
 <p class="promise">Tower defense where your plan wins, not your wallet.</p>
-<div class="pic"><img src="img/hero-en-720.webp" srcset="img/hero-en-720.webp 720w, img/hero-en-1000.webp 1000w" sizes="(min-width:700px) 46vw, 92vw" alt="A game in progress: three towers have just fused into Hyperion, a Mythic, and its beam hits a boss on the track" width="1000" height="1000" fetchpriority="high"></div>
+<div class="pic" id="how" data-text="{&quot;steps&quot;:[&quot;Summon towers&quot;,&quot;Merge two&quot;,&quot;Fuse three&quot;,&quot;Hold the core&quot;],&quot;pause&quot;:&quot;Pause&quot;,&quot;play&quot;:&quot;Play&quot;,&quot;summon&quot;:&quot;SUMMON&quot;,&quot;fuse&quot;:&quot;FUSE Vulcan&quot;,&quot;vulcan&quot;:&quot;Vulcan&quot;,&quot;names&quot;:{&quot;autocannon&quot;:&quot;Blaster&quot;,&quot;ammo&quot;:&quot;Speed&quot;,&quot;mortar&quot;:&quot;Mortar&quot;,&quot;rail&quot;:&quot;Sniper&quot;,&quot;tesla&quot;:&quot;Zapper&quot;,&quot;cryo&quot;:&quot;Freezer&quot;,&quot;flux&quot;:&quot;Power&quot;,&quot;vulcan&quot;:&quot;Vulcan&quot;}}"><div class="stage"><img src="img/hero-en-720.webp" srcset="img/hero-en-720.webp 720w, img/hero-en-1000.webp 1000w" sizes="(min-width:700px) 46vw, 92vw" alt="A game in progress: three towers have just fused into Hyperion, a Mythic, and its beam hits a boss on the track" width="1000" height="1000" fetchpriority="high"><canvas dir="ltr" role="img" aria-label="Short film of the game: towers are summoned, two Blasters merge into a stronger one, then a Blaster, a Speed booster and a Mortar fuse into Vulcan, a Mythic, while enemies run around the board"></canvas><span class="pill" aria-hidden="true"></span><svg class="hand" viewBox="0 0 40 48" aria-hidden="true"><path d="M14 3.5a4 4 0 0 1 4 4V21l12.5 2.6a6 6 0 0 1 4.7 6.7l-1.2 9.2a7 7 0 0 1-7 6H18.6a8 8 0 0 1-6.4-3.2L3.9 31.2a3.6 3.6 0 0 1 5.4-4.7l.7.7V7.5a4 4 0 0 1 4-4z" fill="#fff" stroke="#10151d" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+<div class="bar"><b class="num" aria-hidden="true">1</b><span class="say" aria-hidden="true">Summon towers</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="a" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/><path class="b" d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div></div>
 <div class="cta"><a class="store play" href="https://hassma0k.itch.io/fusecore"><span>Play now in your browser</span><small>Free demo on itch.io</small></a><a class="store" href="https://apps.apple.com/app/id6832858240?pt=129365781&amp;ct=site-home&amp;mt=8"><span>Get it on the App Store</span><small>Free to download</small></a><ul class="facts"><li>iPhone and iPad</li><li>No ads</li><li>Works offline</li></ul></div>
 <div class="more"><a href="learn/">How to play and win</a></div>
 </div>
@@ -103,6 +104,7 @@
 </footer>
 <div class="sticky"><a class="store play" href="https://hassma0k.itch.io/fusecore"><span>Play now in your browser</span></a><a class="store" href="https://apps.apple.com/app/id6832858240?pt=129365781&amp;ct=site-home&amp;mt=8"><span>Get it on the App Store</span></a></div>
 <script>"use strict";(function(){var e=document,s=e.documentElement;if(s.lang==="en"){var c=(navigator.language||"").slice(0,2),n=c!=="en"&&e.querySelector('.langs a[hreflang="'+c+'"]');n&&(n=n.cloneNode(!0),n.className="hint",e.querySelector(".langs").prepend(n))}var i=e.querySelector(".sticky"),a=e.querySelectorAll("main .store");if(i&&a.length&&"IntersectionObserver"in window){var r=new Set,l=new IntersectionObserver(function(t){t.forEach(function(o){o.isIntersecting?r.add(o.target):r.delete(o.target)}),i.classList.toggle("on",!r.size)});a.forEach(function(t){l.observe(t)})}})();</script>
+<script src="how.js?v=56c9d833" defer></script>
 <script src="count.js" defer></script>
 <script src="/from.js" defer></script>
 </body>

@@ -41,7 +41,23 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:8px
 [lang=de] .hero h1{font-size:clamp(28px,8vw,36px)}
 .promise{color:#cfd7e2;font-size:17px;line-height:1.4;text-wrap:balance}
 .pic{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.hero .pic img{width:100%;height:clamp(190px,calc(100svh - 372px),400px);object-fit:cover;object-position:50% 0}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* the "how to play" film: the board of the game, drawn by how.js over the picture; without scripts the picture stays */
+.stage{position:relative;z-index:1;aspect-ratio:1;width:min(100%,clamp(190px,calc(100svh - 416px),400px));margin:0 auto}
+.stage canvas{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.on .stage canvas{opacity:1}.out .stage canvas{opacity:0;transition-duration:.25s}
+.live .stage img{visibility:hidden}
+.pill{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);padding:.42em 1.1em;border-radius:12px;background:#253041;color:#fff;border:1px solid #4a5a72;box-shadow:0 4px 0 #0009;font-weight:800;font-size:clamp(13px,4.4vw,18px);line-height:1.25;white-space:nowrap;visibility:hidden}
+.pill.show{visibility:visible}.pill.gold{background:var(--amber);color:var(--ink);border-color:var(--gold);box-shadow:0 4px 0 var(--lip)}.pill.down{transform:translate(-50%,3px);box-shadow:none}
+.hand{position:absolute;left:0;top:0;width:34px;height:41px;margin:-3px 0 0 -12px;transform-origin:12px 3px;opacity:0;filter:drop-shadow(0 3px 4px #000a);pointer-events:none}
+.bar{display:none;align-items:center;gap:10px;height:48px;padding-inline:12px 2px;border-top:1px solid var(--line)}
+:is(.ios,.other) .bar{display:flex}
+.bar .num{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:15px;line-height:1}
+.bar .say{flex:1;font-weight:750;font-size:18px;line-height:1.2;white-space:nowrap}
+.bar .dots{display:flex;gap:6px}.bar .dots i{width:7px;height:7px;border-radius:50%;background:#465468}.bar .dots .now{background:var(--gold)}
+.bar button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:#cfd7e2;cursor:pointer}
+.bar button:hover{background:var(--panel2)}
+.bar .b,.bar .paused .a{display:none}.bar .paused .b{display:inline}
 .store{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:8px 24px;border-radius:var(--r);background:var(--amber);color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;line-height:1.2;box-shadow:0 5px 0 var(--lip);text-align:center}
 .store.play{display:none}
 .other .store.play{display:flex;margin-bottom:12px}
@@ -200,7 +216,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
  .cta{grid-area:4/1;max-width:400px;margin-top:12px}
  .more{grid-area:5/1;justify-content:flex-start}
  .hero .pic{grid-area:1/2/7/3;align-self:start}
- .hero .pic img{height:auto;aspect-ratio:1/1}
+ .stage{width:100%}
  .sticky{display:none}
  .learn-hero .store{display:inline-flex;margin-top:22px}
  section{padding:54px 0}
