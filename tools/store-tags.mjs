@@ -11,7 +11,7 @@ import { join, relative, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // App Store Connect > any app > Analytics > Acquisition > Campaigns > Generate a campaign link: the number after "pt=".
-export const PROVIDER_TOKEN = '';
+export const PROVIDER_TOKEN = '129365781';
 
 const HOST = 'https://hassma0k.github.io';
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,13 +27,13 @@ export function pages(dir, out = []) {
   return out;
 }
 
-/** 'cfo/learn/ar/zatca.html' in the user site -> 'site-learn-ar-zatca'. Apple allows 40 characters. */
+/** 'cfo/learn/ar/zatca.html' in the user site -> 'site-learn-ar-zatca'. Apple allows 30 characters. */
 export function campaign(path, dropFirst) {
   let parts = path.replace(/\\/g, '/').replace(/\.html$/, '').split('/');
   if (dropFirst) parts = parts.slice(1);
   if (parts.length > 1 && parts.at(-1) === 'index') parts.pop();
   const name = parts.join('-').replace(/[^a-zA-Z0-9-]+/g, '-').toLowerCase();
-  return `site-${name === 'index' || !name ? 'home' : name}`.slice(0, 40);
+  return `site-${name === 'index' || !name ? 'home' : name}`.slice(0, 30).replace(/-+$/, '');
 }
 
 export function tag(html, ct, pt = PROVIDER_TOKEN) {
