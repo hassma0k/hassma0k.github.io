@@ -15,7 +15,7 @@ select,input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 button{width:100%;margin-top:20px;min-height:52px;border:0;border-radius:10px;background:var(--go);color:var(--go-ink);font:inherit;font-weight:700;cursor:pointer}
 button[disabled]{opacity:.6;cursor:default}
 .hint,.note{color:var(--soft);font-size:15px;margin:6px 0 0}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #status{min-height:1.6em;margin:12px 0 0;font-weight:600}
 #status.ok{color:var(--ok)}#status.bad{color:var(--bad)}
 footer{margin-top:28px;color:var(--soft);font-size:15px}
