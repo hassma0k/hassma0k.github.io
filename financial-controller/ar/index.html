@@ -26,7 +26,8 @@
 <meta name="twitter:image" content="https://hassma0k.github.io/financial-controller/og-ar.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="../img/icon-32.png" />
 <link rel="apple-touch-icon" href="../img/icon-180.png" />
-<link rel="stylesheet" href="../style.css" />
+<link rel="stylesheet" href="../style.css?v=2" />
+<script src="../flow.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -46,10 +47,15 @@
 <p class="note">التحميل مجاني. النسخة الاحترافية (Pro): 24.99 ر.س شهريًا للتجربة، أو 249.99 ر.س مرة واحدة مدى الحياة.</p>
 <ul class="chips"><li>بدون إنترنت</li><li>بدون ذكاء اصطناعي</li><li>بدون حساب</li><li>عربي + إنجليزي</li><li>فاتح + داكن</li></ul>
 </div>
-<div class="flow" role="img" aria-label="مثال متحرك: عند توقيع عقد إيجار يُجعل أصل حق الاستخدام مدينًا والتزام الإيجار دائنًا، مع بيان الأثر على القوائم المالية.">
-<p class="cap">محاكي القيد المحاسبي</p><p class="ev">القرار: توقيع عقد إيجار مكتب لمدة 10 سنوات</p>
-<div class="leg"><div class="acc cr"><b>دائن · إلى حـ/</b><span>التزام الإيجار</span><i>+ التزام</i></div><div class="pipe"></div><div class="acc dr"><b>مدين · من حـ/</b><span>أصل حق الاستخدام</span><i>+ أصل</i></div></div>
-<div class="effects"><div>قائمة المركز المالي<strong>ارتفاع الأصول والالتزامات</strong></div><div>قائمة الربح أو الخسارة<strong>استهلاك وفائدة</strong></div><div>قائمة التدفقات النقدية<strong>لا نقد في اليوم الأول</strong></div></div>
+<div class="flow" role="group" aria-label="مثال من محاكي القيد المحاسبي: اختر قرارًا وشاهد المدين والدائن والأثر على القوائم المالية.">
+<p class="cap"><span>محاكي القيد المحاسبي</span><span class="tag">مثال</span></p>
+<div class="pick" role="group" aria-label="اختر قرارًا"><button type="button" aria-pressed="true">عقد إيجار</button><button type="button" aria-pressed="false">بيع أصل</button><button type="button" aria-pressed="false">هبوط في القيمة</button></div>
+<p class="ev" data-swap><span class="on">القرار: توقيع عقد إيجار مكتب لمدة 10 سنوات</span><span aria-hidden="true">القرار: بيع أصل بأعلى من مبلغه الدفتري</span><span aria-hidden="true">القرار: تخفيض قيمة وحدة أعمال</span></p><p class="sub" data-swap><span class="on">50,000 ر.س شهريًا، بمعدل خصم 6%</span><span aria-hidden="true">التكلفة 1,000,000 ر.س، والاستهلاك المسجّل 600,000 ر.س، وسعر البيع 500,000 ر.س</span><span aria-hidden="true">المبلغ الدفتري 50,000,000 ر.س، والمبلغ القابل للاسترداد 42,000,000 ر.س</span></p>
+<div class="leg"><b class="hcr">دائن · إلى حـ/</b><b class="hdr">مدين · من حـ/</b><div class="col cr"><div class="acc"><i></i><span>التزام الإيجار</span><b>4,503,673 ر.س</b></div></div><div class="pipe" aria-hidden="true"><svg viewBox="0 0 54 164" preserveAspectRatio="none"><path d="M0 82H54" stroke-width="16"/></svg></div><div class="col dr"><div class="acc"><i></i><span>أصل حق الاستخدام</span><b>4,503,673 ر.س</b></div></div></div>
+<div class="effects"><div>قائمة المركز المالي<strong data-swap><span class="on">ارتفاع الأصول والالتزامات</span><span aria-hidden="true">يخرج الأصل ويدخل النقد</span><span aria-hidden="true">انخفاض الشهرة</span></strong></div><div>قائمة الربح أو الخسارة<strong data-swap><span class="on">استهلاك وفائدة</span><span aria-hidden="true">مكسب 100,000 ر.س</span><span aria-hidden="true">خسارة 8,000,000 ر.س</span></strong></div><div>قائمة التدفقات النقدية<strong data-swap><span class="on">لا نقد في اليوم الأول</span><span aria-hidden="true">دخول 500,000 ر.س</span><span aria-hidden="true">لا يخرج نقد</span></strong></div></div>
+<div class="ff"><span>اختر قرارًا وشاهد القيد يتحرك.</span><button class="fbtn" type="button" data-i="again" aria-label="إعادة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/><path class="i-again" d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/></svg></button></div>
+<span class="vh" role="status"></span>
+<script type="application/json">{"money": "0 ر.س", "btn": {"pause": "إيقاف مؤقت", "play": "تشغيل", "again": "إعادة"}, "cr": "دائن", "dr": "مدين", "cases": [{"cr": ["التزام الإيجار"], "dr": ["أصل حق الاستخدام"]}, {"cr": ["العقارات والآلات والمعدات", "مكسب استبعاد عقارات وآلات ومعدات"], "dr": ["النقد وما في حكمه", "مجمع الاستهلاك – العقارات والآلات والمعدات"]}, {"cr": ["الشهرة", "مجمع خسائر الهبوط في القيمة – العقارات والآلات والمعدات"], "dr": ["خسارة الهبوط في القيمة"]}]}</script>
 </div>
 </div></section>
 

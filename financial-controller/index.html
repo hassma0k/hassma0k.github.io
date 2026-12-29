@@ -26,7 +26,8 @@
 <meta name="twitter:image" content="https://hassma0k.github.io/financial-controller/og.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png" />
 <link rel="apple-touch-icon" href="img/icon-180.png" />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=2" />
+<script src="flow.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,10 +47,15 @@
 <p class="note">Free to download. Pro: SAR 24.99 a month to try it, or SAR 249.99 once for lifetime.</p>
 <ul class="chips"><li>Offline</li><li>No AI</li><li>No account</li><li>English + Arabic</li><li>Light + dark</li></ul>
 </div>
-<div class="flow" role="img" aria-label="Animated example: signing a lease credits the lease liability and debits the right-of-use asset, and shows the effect on the statements.">
-<p class="cap">JOURNAL-ENTRY SIMULATOR</p><p class="ev">Decision: sign a 10-year office lease</p>
-<div class="leg"><div class="acc cr"><b>CREDIT</b><span>Lease liability</span><i>+ liability</i></div><div class="pipe"></div><div class="acc dr"><b>DEBIT</b><span>Right-of-use asset</span><i>+ asset</i></div></div>
-<div class="effects"><div>Balance sheet<strong>Assets and liabilities up</strong></div><div>Income statement<strong>Depreciation and interest</strong></div><div>Cash flow<strong>No cash on day one</strong></div></div>
+<div class="flow" role="group" aria-label="Example from the journal-entry simulator: pick a decision and see the credit, the debit and the effect on the statements.">
+<p class="cap"><span>JOURNAL-ENTRY SIMULATOR</span><span class="tag">Example</span></p>
+<div class="pick" role="group" aria-label="Pick a decision"><button type="button" aria-pressed="true">Lease</button><button type="button" aria-pressed="false">Sell an asset</button><button type="button" aria-pressed="false">Impairment</button></div>
+<p class="ev" data-swap><span class="on">Decision: sign a 10-year office lease</span><span aria-hidden="true">Decision: sell an asset above its book value</span><span aria-hidden="true">Decision: write down a business unit</span></p><p class="sub" data-swap><span class="on">SAR 50,000 a month, discounted at 6%</span><span aria-hidden="true">Cost SAR 1,000,000, depreciated SAR 600,000, sold for SAR 500,000</span><span aria-hidden="true">Book value SAR 50,000,000, recoverable amount SAR 42,000,000</span></p>
+<div class="leg"><b class="hcr">CREDIT</b><b class="hdr">DEBIT</b><div class="col cr"><div class="acc"><i></i><span>Lease liability</span><b>SAR 4,503,673</b></div></div><div class="pipe" aria-hidden="true"><svg viewBox="0 0 54 164" preserveAspectRatio="none"><path d="M0 82H54" stroke-width="16"/></svg></div><div class="col dr"><div class="acc"><i></i><span>Right-of-use asset</span><b>SAR 4,503,673</b></div></div></div>
+<div class="effects"><div>Balance sheet<strong data-swap><span class="on">Assets and liabilities up</span><span aria-hidden="true">Asset out, cash in</span><span aria-hidden="true">Goodwill down</span></strong></div><div>Income statement<strong data-swap><span class="on">Depreciation and interest</span><span aria-hidden="true">Gain of SAR 100,000</span><span aria-hidden="true">Loss of SAR 8,000,000</span></strong></div><div>Cash flow<strong data-swap><span class="on">No cash on day one</span><span aria-hidden="true">SAR 500,000 comes in</span><span aria-hidden="true">No cash leaves</span></strong></div></div>
+<div class="ff"><span>Tap a decision. Watch the entry move.</span><button class="fbtn" type="button" data-i="again" aria-label="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/><path class="i-again" d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/></svg></button></div>
+<span class="vh" role="status"></span>
+<script type="application/json">{"money": "SAR 0", "btn": {"pause": "Pause", "play": "Play", "again": "Replay"}, "cr": "Credit", "dr": "Debit", "cases": [{"cr": ["Lease liability"], "dr": ["Right-of-use asset"]}, {"cr": ["Property, plant and equipment", "Gain on disposal of PP&E"], "dr": ["Cash and cash equivalents", "Accumulated depreciation – PP&E"]}, {"cr": ["Goodwill", "Accumulated impairment – PP&E"], "dr": ["Impairment loss"]}]}</script>
 </div>
 </div></section>
 
