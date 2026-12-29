@@ -7,6 +7,7 @@ Managed from the private app repo (src/domain/slug.ts). Do not add other pages h
 Only landing, learn, support and legal pages with App Store buttons. Do not publish game builds to `<app>/play/`.
 `<app>/play/index.html` is a small "get the app" page: installed apps share `play/?join=CODE` links, so keep that address and the code box.
 Exception: `cfo/play/` stays, because Team Pass groups bought in the CFO Game app play in the browser.
+Wallwise's free demo (its six free puzzles) is on https://hassma0k.itch.io/wallwise, linked from `wallwise/`; it is not hosted here. itch.io links back with `?from=itch-site`.
 The removed builds are saved on the owner's PC in `Claude Code/GitHub Backup 2026-12-23`.
 
 ## App Store link tags and sitemaps

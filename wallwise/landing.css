@@ -52,6 +52,9 @@ bdi { white-space: nowrap; }
 .qr img { width: 108px; height: 108px; background: #fff; border-radius: 12px; padding: 6px; }
 .qr p { max-width: 15em; }
 .is-ios .notios { display: none; }
+.try { display: grid; gap: 8px; }
+.is-android .hero .try { order: -1; }
+.is-android .hero .try .btn { background: var(--cyan); color: var(--ink); }
 .hero { display: grid; gap: 18px; padding-block: 8px 44px; }
 .hero h1 { font-size: clamp(29px, 8.7vw, 58px); margin-bottom: 8px; letter-spacing: -.01em; }
 .hero h1 span { display: block; }
@@ -163,6 +166,7 @@ body { font-size: 18px; }
 .plan li, .plan li small { font-size: 17px; }
 .cta .btn { width: auto; align-self: flex-start; }
 .btn { padding-inline: 28px; }
+.cta .try { justify-items: start; }
 .idea .btn, .last .btn { align-self: center; }
 .steps + .btn, .friend .ghost { width: auto; }
 section.s { padding-block: 64px; }
