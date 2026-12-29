@@ -86,3 +86,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 }
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}section{padding-block:80px}}
 @media(min-width:1000px){.grid .card:last-child:nth-child(3n+1){grid-column:1/-1}}
+.demo-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 0; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.demo-link svg { width: 20px; height: 20px; flex: none; }
+.hero .demo-link { margin-bottom: 14px; }
