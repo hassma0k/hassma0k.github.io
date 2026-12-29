@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://znskogxiaywthbthbdmd.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Contact · Hassma0k</title>
+<link rel="stylesheet" href="contact.css?v=1">
+</head>
+<body>
+<main>
+<nav id="langs" aria-label="Language"></nav>
+<h1 id="t-title">Contact</h1>
+<p id="t-intro">Send a message about any Hassma0k app or website. It goes straight to the developer.</p>
+<noscript><p class="note">This form needs JavaScript. Please turn it on and reload the page. / هذا النموذج يحتاج إلى جافاسكربت. فعّلها ثم أعد تحميل الصفحة.</p></noscript>
+<form id="f" novalidate>
+<label for="app" id="t-app">App</label>
+<select id="app"></select>
+<label for="topic" id="t-topic">What is it about?</label>
+<select id="topic"></select>
+<label for="message" id="t-message">Your message</label>
+<textarea id="message" rows="7" maxlength="5000" required></textarea>
+<label for="email" id="t-email">Your email, if you want an answer</label>
+<input id="email" type="email" maxlength="254" autocomplete="email" dir="ltr" aria-describedby="t-emailhint">
+<p class="hint" id="t-emailhint"></p>
+<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<button type="submit" id="t-send">Send</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+<p class="note" id="t-privacy"></p>
+<footer>© 2026 Hassma0k</footer>
+</main>
+<script src="contact.js?v=1"></script>
+</body>
+</html>
