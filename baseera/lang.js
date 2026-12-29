@@ -1,5 +1,6 @@
 /* Baseera site: Arabic / English switch.
    No cookies, no storage, no network. The choice lives only in the URL (?lang=ar|en).
+   The site always opens in Arabic (owner's decision); English is one tap away.
    Without JavaScript both languages are shown, Arabic first. */
 (function () {
   var html = document.documentElement;
@@ -10,12 +11,6 @@
     if (m) return m[1];
     if (location.hash === "#en") return "en";
     if (location.hash === "#ar") return "ar";
-    var langs = navigator.languages || [navigator.language || ""];
-    for (var i = 0; i < langs.length; i++) {
-      var l = String(langs[i] || "").toLowerCase();
-      if (l.indexOf("ar") === 0) return "ar";
-      if (l.indexOf("en") === 0) return "en";
-    }
     return "ar";
   }
 

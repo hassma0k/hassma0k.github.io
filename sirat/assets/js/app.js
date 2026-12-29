@@ -392,13 +392,16 @@
     openSheet({ full: true, children: [card], onClose: function () { if (!S.tutorialDone) { S.tutorialDone = true; save(); } } });
   }
 
-  // ---------- root language chooser: the phone's language, else the default ----------
+  // ---------- root: English first for everyone (owner's decision, 2026-12-29); #choose shows the list ----------
   if (body.classList.contains('root')) {
     var langs = (body.getAttribute('data-langs') || 'en').split(',');
-    var want = (navigator.language || '').slice(0, 2).toLowerCase();
-    var target = langs.indexOf(want) >= 0 ? want : body.getAttribute('data-default') || langs[0];
-    if (location.hash !== '#choose') location.replace(BASE + '/' + target + '/' + INDEX_FILE);
+    var target = body.getAttribute('data-default') || langs[0];
+    if (location.hash !== '#choose') location.replace(BASE + '/' + target + '/' + INDEX_FILE + location.search);
   }
+
+  // ---------- a post links here with ?from=ig: that word goes on the App Store links, nothing is stored or sent ----------
+  var from = ((/[?&]from=([^&#]*)/.exec(location.search) || [])[1] || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+  if (from) document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) { a.href = a.href.replace(/([?&]ct=)[^&]*/, '$1' + from); });
 
   // ---------- home: today's reflection, people also ask ----------
   if (body.classList.contains('home')) {
@@ -420,7 +423,7 @@
       pick.forEach(function (q) { also.appendChild(row(q.q, { href: q.slug })); });
     });
     // first launch: the tutorial, once, on the home screen only (never on a shared Step)
-    if (!S.tutorialDone) setTimeout(function () { openTutorial(); }, 250);
+    if (APP && !S.tutorialDone) setTimeout(function () { openTutorial(); }, 250); // on the website the page itself is the welcome; Settings still opens the tour
   }
 
   // ---------- the Reflections feed: shuffled by day, filtered by book and theme, loading more without end ----------
