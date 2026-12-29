@@ -25,7 +25,7 @@ main{max-width:26rem;padding:2rem 1.25rem}img{border-radius:22%}h1{font-size:1.7
 <div id="join" hidden><p data-en="A friend invited you. Get the app, choose to play a friend, and enter this code:" data-ar="صديقك يدعوك. حمّل التطبيق، واختر اللعب مع صديق، ثم أدخل هذا الرمز:"></p><p><bdi class="code" id="code"></bdi></p></div>
 <p id="open" hidden><a class="btn" href="#" data-en="I have the app: open this match" data-ar="عندي التطبيق: افتح المباراة"></a></p>
 <p data-en="Play it in the app on iPhone, iPad and Android." data-ar="العبها في التطبيق على الآيفون والآيباد وأندرويد.">Play it in the app on iPhone, iPad and Android.</p>
-<p><a class="btn" href="https://apps.apple.com/app/id6831518435" data-en="iPhone: get it on the App Store" data-ar="للآيفون: حمّلها من App Store">iPhone: get it on the App Store</a></p>
+<p><a class="btn" href="https://apps.apple.com/app/id6831518435?ct=site-play&amp;mt=8" data-en="iPhone: get it on the App Store" data-ar="للآيفون: حمّلها من App Store">iPhone: get it on the App Store</a></p>
 <p><a class="btn" href="../android.html" data-en="Android: try the free test version" data-ar="للأندرويد: جرّب النسخة التجريبية">Android: try the free test version</a></p>
 <p><a href="../" data-en="About the game" data-ar="عن اللعبة">About the game</a></p>
 </main>
@@ -35,5 +35,6 @@ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl'
 document.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute(ar?'data-ar':'data-en')});
 if(c){document.getElementById('code').textContent=c;document.getElementById('join').hidden=false;if(/^[A-Z0-9]{6}$/.test(c)&&/iPhone|iPad|iPod|Android/.test(navigator.userAgent)){var o=document.getElementById('open');o.querySelector('a').href='wadikings://join/'+c;o.hidden=false}}})();
 </script>
+<script src="/from.js" defer></script>
 </body>
 </html>

@@ -24,7 +24,7 @@ main{max-width:26rem;padding:2rem 1.25rem}img{border-radius:22%}h1{font-size:1.7
 <h1 dir="auto">Fusecore</h1>
 <div id="join" hidden><p data-en="A friend invited you. Get the app, choose to play a friend, and enter this code:" data-ar="صديقك يدعوك. حمّل التطبيق، واختر اللعب مع صديق، ثم أدخل هذا الرمز:"></p><p><bdi class="code" id="code"></bdi></p></div>
 <p data-en="Play it in the app on iPhone and iPad." data-ar="العبها في التطبيق على الآيفون والآيباد.">Play it in the app on iPhone and iPad.</p>
-<p><a class="btn" href="https://apps.apple.com/app/id6832858240" data-en="Get it on the App Store" data-ar="حمّلها من App Store">Get it on the App Store</a></p>
+<p><a class="btn" href="https://apps.apple.com/app/id6832858240?ct=site-play&amp;mt=8" data-en="Get it on the App Store" data-ar="حمّلها من App Store">Get it on the App Store</a></p>
 <p><a href="../" data-en="About the game" data-ar="عن اللعبة">About the game</a></p>
 </main>
 <script>
@@ -33,5 +33,6 @@ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl'
 document.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute(ar?'data-ar':'data-en')});
 if(c){document.getElementById('code').textContent=c;document.getElementById('join').hidden=false}})();
 </script>
+<script src="/from.js" defer></script>
 </body>
 </html>
