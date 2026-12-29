@@ -62,6 +62,8 @@
     if (l === lang) { a.setAttribute("aria-current", "true"); }
     $("langs").appendChild(a);
   });
+  var pre = location.hash.indexOf("#m=") === 0 ? location.hash.slice(3) : "";
+  try { $("message").value = decodeURIComponent(pre).slice(0, 5000); } catch (e) { /* bad link: leave the box empty */ }
   var need = function () { return $("topic").value === "privacy" || $("topic").value === "delete"; };
   var hint = function () { $("t-emailhint").textContent = need() ? x.hintNeed : x.hint; $("email").required = need(); };
   $("topic").addEventListener("change", hint); hint();

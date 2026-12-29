@@ -61,8 +61,8 @@ button{margin-top:14px;width:100%;padding:13px;font:inherit;font-weight:800;bord
   <div><label>Interested in</label><select name="Package"><option>Invoiced group (SAR 20 per participant)</option><option>University course / class (SAR 20 per student)</option><option>Custom programme (proposal)</option><option>Founding partner (training provider)</option></select></div></div>
   <div class="row"><div><label>Number of participants</label><input name="Participants" inputmode="numeric"></div><div><label>Preferred dates</label><input name="Preferred dates"></div></div>
   <label>Anything else (sessions, in person / online, goals)</label><textarea name="Notes"></textarea>
-  <button type="submit">Send request by email</button>
-  <div class="note">This opens your email app with the request filled in — nothing is stored on this site.</div>
+  <button type="submit">Continue</button>
+  <div class="note">This opens our contact form with your request filled in. Press Send there to send it.</div>
 </form>
 
 <h2>For training providers — become a founding partner</h2>
@@ -109,8 +109,8 @@ button{margin-top:14px;width:100%;padding:13px;font:inherit;font-weight:800;bord
   <div><label>الاهتمام</label><select name="الباقة"><option>مجموعة بفاتورة (20 ريالاً لكل مشارك)</option><option>مقرر جامعي / فصل (20 ريالاً للطالب)</option><option>برنامج مخصّص (عرض سعر)</option><option>شريك مؤسس (مزوّد تدريب)</option></select></div></div>
   <div class="row"><div><label>عدد المشاركين</label><input name="عدد المشاركين" inputmode="numeric"></div><div><label>المواعيد المفضلة</label><input name="المواعيد"></div></div>
   <label>تفاصيل أخرى (عدد الجلسات، حضوري / عن بُعد، الأهداف)</label><textarea name="ملاحظات"></textarea>
-  <button type="submit">أرسل الطلب بالبريد</button>
-  <div class="note">يفتح هذا تطبيق البريد لديكم مع تعبئة الطلب — لا يُحفظ أي شيء في هذا الموقع.</div>
+  <button type="submit">متابعة</button>
+  <div class="note">يفتح هذا نموذج التواصل وفيه طلبكم جاهزًا. اضغطوا «إرسال» هناك لإرساله.</div>
 </form>
 
 <h2>لمزوّدي التدريب — كونوا شريكاً مؤسساً</h2>
@@ -134,7 +134,7 @@ document.querySelectorAll('form').forEach(function (f) {
     f.querySelectorAll('input,select,textarea').forEach(function (el) { if (el.value.trim()) lines.push(el.name + ': ' + el.value.trim()); });
     var org = (f.querySelector('input').value || '').trim();
     var subject = (ar ? 'طلب — The CFO Game للفرق والمؤسسات' : 'The CFO Game — Teams & institutions request') + (org ? ' — ' + org : '');
-    location.href = 'mailto:alhassan.mu@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n') + '\n');
+    location.href = 'https://hassma0k.github.io/contact/?app=cfo&topic=purchase&lang=' + (ar ? 'ar' : 'en') + '#m=' + encodeURIComponent(subject + '\n\n' + lines.join('\n'));
   });
 });
 </script>
