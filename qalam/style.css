@@ -34,9 +34,10 @@ img{max-width:100%;height:auto}
 .hero .badge.main b{font-size:22px;font-weight:800}
 html[lang=en] .hero .badge.main{padding-inline:18px}html[lang=en] .hero .badge.main b{font-size:19px;white-space:nowrap}
 .hero p.free{color:var(--teal2);font-weight:800;font-size:18px;margin:10px 0 0}
-.loop{display:block;width:min(100%,400px);height:auto;aspect-ratio:1;margin-inline:auto;background:#fff;border:3px solid #E9DFC9;border-radius:var(--r)}
+.vid{position:relative;width:min(100%,400px);margin-inline:auto}
+.loop{display:block;width:100%;height:auto;aspect-ratio:1;background:#fff;border:3px solid #E9DFC9;border-radius:var(--r)}
 .more{text-align:center;margin:14px 0 0;font-weight:800}
-@media(max-width:699px){.hero-in{text-align:center;padding-block:6px 40px;gap:18px}.hero h1{font-size:clamp(28px,8.2vw,40px);line-height:1.3}.hero p.lead{margin:0 auto 16px;line-height:1.6}.cta{justify-content:center}.hero .badge.main{width:100%;max-width:340px}.loop{width:min(74vw,320px)}}
+@media(max-width:699px){.hero-in{text-align:center;padding-block:6px 40px;gap:18px}.hero h1{font-size:clamp(28px,8.2vw,40px);line-height:1.3}.hero p.lead{margin:0 auto 16px;line-height:1.6}.cta{justify-content:center}.hero .badge.main{width:100%;max-width:340px}.vid{width:min(74vw,320px)}}
 section{padding-block:48px}
 h2{font-size:clamp(28px,5.5vw,40px);line-height:1.25;margin:0 0 10px;font-weight:800}
 .sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
@@ -84,3 +85,20 @@ body.live .soon-only{display:none}
 .doc{padding:44px}
 }
 @media(min-width:1000px){.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g4{grid-template-columns:repeat(4,1fr)}.steps.four{grid-template-columns:repeat(4,1fr)}section{padding-block:72px}}
+.pp{position:absolute;inset-inline-end:12px;bottom:12px;width:32px;height:32px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--sand2);color:var(--teal2);cursor:pointer}
+.pp:after{content:"";position:absolute;inset:-6px}
+.pp:focus-visible{outline:3px solid var(--teal2);outline-offset:3px}
+.pp path{display:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pp[data-s=pause] .i-pause,.pp[data-s=play] .i-play{display:block}
+/* the step "three tries while the guide fades": one letter, its stroke is the app's own */
+.steps li{position:relative}
+.try{position:absolute;inset-inline-end:22px;top:16px;width:96px;height:88px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.try .g{opacity:.3}
+.try .g path{stroke:#BFE0DB;stroke-width:17}.try .g .d{stroke:var(--teal);stroke-width:1.6;stroke-dasharray:3 4}.try .g circle{fill:#BFE0DB}
+.try .k{stroke:var(--teal);stroke-width:9;stroke-dasharray:1}.try .o{fill:var(--coral)}
+.try.wait .g{opacity:1}.try.wait .k,.try.wait .o{opacity:0}
+.try.go .g{animation:tg 4.9s linear}.try.go .k{animation:tk 4.9s cubic-bezier(.4,0,.2,1)}.try.go .o{animation:to 4.9s linear}
+@keyframes tg{0%,30%{opacity:1}37%,63%{opacity:.6}70%,100%{opacity:.3}}
+@keyframes tk{0%{stroke-dashoffset:1;opacity:1}27%{stroke-dashoffset:0;opacity:1}31%{stroke-dashoffset:0;opacity:0;animation-timing-function:step-end}33%{stroke-dashoffset:1;opacity:1}60%{stroke-dashoffset:0;opacity:1}64%{stroke-dashoffset:0;opacity:0;animation-timing-function:step-end}66%{stroke-dashoffset:1;opacity:1}94%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes to{0%,26%{opacity:0}28%,29.5%{opacity:1}31%,59%{opacity:0}61%,62.5%{opacity:1}64%,94%{opacity:0}98%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.try *{animation:none!important}}
