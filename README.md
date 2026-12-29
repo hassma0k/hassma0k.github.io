@@ -13,3 +13,7 @@ The removed builds are saved on the owner's PC in `Claude Code/GitHub Backup 202
 `node tools/store-tags.mjs` tags every App Store button with its page (`ct=site-...`) and writes the app folders' sitemaps. Run it after any generator rebuilds pages here, before you commit. For the other site repos: `node tools/store-tags.mjs ../fitt-site`.
 Apple counts these links only after `PROVIDER_TOKEN` is filled in at the top of that file.
 Posts link to a landing page with `?from=tiktok` (any short word); `from.js` puts that word on the page's App Store buttons.
+
+## Google Search Console
+
+`google60c8c85d76cc07a6.html` proves to Google that the owner controls this site. Do not delete or rename it: Search Console stops working without it.
