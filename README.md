@@ -1,7 +1,7 @@
 # hassma0k.github.io
 
 Short booking links for the Chalets app: `https://hassma0k.github.io/?c=<code>` forwards to `https://hassma0k.github.io/chalets-site/c/<code>`.
-Managed from the private app repo (src/domain/slug.ts). Do not add other pages here; project sites (/chalets-site, /arena99-site, ...) are unaffected.
+Managed from the private Chalets app repo (src/domain/slug.ts). Without a code, the home page lists all apps, because Google takes the name of the whole site from it. Keep the script at the top of `index.html`. The home page and `/guides/` are built by `Marketing campaign 2027-01/_build` on the owner's PC.
 
 ## No browser games here (owner decision, 23 Dec 2026)
 Only landing, learn, support and legal pages with App Store buttons. Do not publish game builds to `<app>/play/`.
