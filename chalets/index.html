@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html data-fixed="ar" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script data-go>/* old ?lang=en links */if(/[?&](lang|l)=en\b/.test(location.search))location.replace("en/"+location.search+location.hash)</script>
 <title>شاليهات | تطبيق إدارة حجوزات الشاليه لأصحاب الشاليهات</title>
 <meta name="description" content="رتّب حجوزات شاليهك من جوالك: حجز في ثوانٍ، وتقويم بلا حجز مزدوج، ورابط يحجز منه عملاؤك بلا حساب. ٣ أشهر مجاناً لصاحب الشاليه، بدون بطاقة بنكية.">
 <link rel="canonical" href="https://hassma0k.github.io/chalets/">
-<link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/chalets/?lang=ar">
-<link rel="alternate" hreflang="en" href="https://hassma0k.github.io/chalets/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/chalets/">
+<link rel="alternate" hreflang="en" href="https://hassma0k.github.io/chalets/en/">
+<link rel="alternate" hreflang="x-default" href="https://hassma0k.github.io/chalets/">
 <meta name="apple-itunes-app" content="app-id=6808103808">
 <meta name="theme-color" content="#0f1012">
 <meta name="color-scheme" content="dark">
@@ -29,11 +31,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"شاليهات","alternateName":"Chalets","applicationCategory":"BusinessApplication","operatingSystem":"iOS","description":"رتّب حجوزات شاليهك من جوالك: حجز في ثوانٍ، وتقويم بلا حجز مزدوج، ورابط يحجز منه عملاؤك بلا حساب. ٣ أشهر مجاناً لصاحب الشاليه، بدون بطاقة بنكية.","inLanguage":["ar","en"],"url":"https://hassma0k.github.io/chalets/","installUrl":"https://apps.apple.com/sa/app/id6808103808","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR","description":"تنزيل مجاني. ٣ أشهر مجاناً لصاحب الشاليه، ثم اشتراك."}}</script>
-<script>
-/* language before first paint */
-(function(){var l;try{var q=/[?&]lang=(ar|en)/.exec(location.search);l=q?q[1]:localStorage.getItem('chalets-lang')}catch(e){}
-if(l==='en'){var d=document.documentElement;d.lang='en';d.dir='ltr'}})();
-</script>
 <style>
 :root{--bg:#0f1012;--up:#17181c;--ink:#f3efe8;--soft:#b9b3a8;--line:#2b2a29;--gold:#e0c98f;--deep:#c6a15b;--on:#1a1408}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -164,12 +161,12 @@ footer p{max-width:54em;margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<!--hx:css--><link rel="stylesheet" href="/menu.css?v=1"><!--/hx:css--></head>
 <body>
 <header class="top"><div class="w">
   <a class="brand" href="./"><img src="img/icon.png" alt="" width="40" height="40"><span class="l-ar">شاليهات</span><span class="l-en">Chalets</span></a>
-  <button id="lang" type="button" lang="en">English</button>
-</div></header>
+  <a class="lang" data-langlink href="en/" hreflang="en" lang="en">English</a><button type="button" id="lang" hidden></button>
+</div></header><!--hx:top--><nav class="hx hx-chalets" aria-label="الصفحات"><ul><li><a href="/chalets/" aria-current="page">الرئيسية</a></li><li><a href="/chalets/android.html?lang=ar">نسخة أندرويد</a></li><li><a href="/chalets-site/legal.html">الخصوصية والشروط</a></li></ul></nav><!--/hx:top-->
 <main>
 <div class="l-ar" lang="ar" dir="rtl">
 <section class="hero"><div class="w hero-g">
@@ -315,7 +312,7 @@ footer p{max-width:54em;margin-top:6px}
 </main>
 <script>
 (function(){
-var d=document.documentElement,b=document.getElementById('lang'),t={"ar":"شاليهات | تطبيق إدارة حجوزات الشاليه لأصحاب الشاليهات","en":"Chalets | Booking management app for chalet owners"},m=document.querySelector('meta[name=description]'),x={"ar":"رتّب حجوزات شاليهك من جوالك: حجز في ثوانٍ، وتقويم بلا حجز مزدوج، ورابط يحجز منه عملاؤك بلا حساب. ٣ أشهر مجاناً لصاحب الشاليه، بدون بطاقة بنكية.","en":"Manage your chalet bookings from your phone: add a booking in seconds, one calendar with no double bookings, and a link where guests book without an account. 3 months free for owners."};
+var d=document.documentElement,b=document.getElementById('lang'),t={"ar":"شاليهات | تطبيق إدارة حجوزات الشاليه لأصحاب الشاليهات","en":"Chalets: booking management app for chalet owners"},m=document.querySelector('meta[name=description]'),x={"ar":"رتّب حجوزات شاليهك من جوالك: حجز في ثوانٍ، وتقويم بلا حجز مزدوج، ورابط يحجز منه عملاؤك بلا حساب. ٣ أشهر مجاناً لصاحب الشاليه، بدون بطاقة بنكية.","en":"Manage your chalet bookings from your phone: add a booking in seconds, one calendar with no double bookings, and a link where guests book without an account. 3 months free for owners."};
 function set(l){d.lang=l;d.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar';document.title=t[l];m.content=x[l]}
 set(d.lang==='en'?'en':'ar');
 b.addEventListener('click',function(){var l=d.lang==='ar'?'en':'ar';set(l);try{localStorage.setItem('chalets-lang',l)}catch(e){}history.replaceState(null,'','?lang='+l)});

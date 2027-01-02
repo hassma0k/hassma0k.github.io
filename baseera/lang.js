@@ -7,6 +7,7 @@
   html.classList.add("js");
 
   function pick() {
+    if (html.getAttribute("data-fixed")) return html.getAttribute("data-fixed");
     var m = /[?&]lang=(ar|en)\b/.exec(location.search);
     if (m) return m[1];
     if (location.hash === "#en") return "en";

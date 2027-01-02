@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"
+<html data-fixed="ar" lang="ar" dir="rtl"
       data-title-ar="H360: حساب السعرات بالصورة، يعرف الكبسة ورمضان"
       data-title-en="H360: Arabic Health Coach | Gulf food, Ramadan &amp; sleep"
       data-desc-ar="المدرّب الصحي الذي يعرف الكبسة: سعرات صحنك من صورة، ورمضان بتوقيت مدينتك، ونومك وجاهزيتك كل صباح. 7 أيام مجانًا ودون بطاقة، وبعدها اشتراك شهري أو سنوي."
@@ -7,13 +7,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>H360: حساب السعرات بالصورة، يعرف الكبسة ورمضان</title>
+  <script data-go>/* old ?lang=en links */if(/[?&](lang|l)=en\b/.test(location.search))location.replace("en/"+location.search+location.hash)</script>
+<title>H360: حساب السعرات بالصورة، يعرف الكبسة ورمضان</title>
   <meta name="description" content="صوّر صحنك واعرف سعراته: كبسة ومندي وجريش ولقيمات. رمضان بتوقيت مدينتك، ونومك وجاهزيتك كل صباح. 7 أيام مجانًا بلا بطاقة، ثم اشتراك.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0F1216">
   <!-- Smart App Banner (Safari on iPhone) -->
   <meta name="apple-itunes-app" content="app-id=6820465673">
   <link rel="canonical" href="https://hassma0k.github.io/h360/">
+<link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/h360/">
+<link rel="alternate" hreflang="en" href="https://hassma0k.github.io/h360/en/">
+<link rel="alternate" hreflang="x-default" href="https://hassma0k.github.io/h360/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="H360">
   <meta property="og:url" content="https://hassma0k.github.io/h360/">
@@ -38,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap">
   <link rel="stylesheet" href="site.css?v=15">
-  <script src="lang.js?v=14"></script>
+  <script src="lang.js?v=15"></script>
   <script src="readiness.js?v=15" defer></script>
   <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "MobileApplication", "name": "H360: Arabic Health Coach", "alternateName": ["H360", "H360: مدرّبك الصحي بالعربي"], "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17.0 or later", "inLanguage": ["ar", "en"], "description": "A wellness coach in Arabic and English: meal logging by photo, voice or text with Gulf dishes, fasting counted from your meals, a Ramadan companion, a morning readiness score and private cycle tracking. A wellness app, not a medical device.", "url": "https://hassma0k.github.io/h360/", "downloadUrl": "https://apps.apple.com/app/id6820465673", "installUrl": "https://apps.apple.com/app/id6820465673", "image": "https://hassma0k.github.io/h360/icon.png", "screenshot": "https://hassma0k.github.io/h360/og-image.jpg", "publisher": {"@type": "Organization", "name": "H360 Health Coach"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR", "description": "Free download with a 7-day free trial (no card). After the trial, continued use needs an in-app subscription (H360 Plus, monthly or yearly); the price is shown in the app before purchase."}}
@@ -59,15 +63,15 @@
 @media(max-width:719px){.asteps{margin-inline:18px}}
 .asteps{background:var(--surface)}.hero .duo{margin-top:20px}.hero .get{flex-wrap:wrap}.hero .get .duo{flex:1 0 100%}@media(min-width:760px){.hero .duo{margin-inline:0;max-width:560px}}.asteps p{color:var(--text2)}
 </style>
-</head>
+<!--hx:css--><link rel="stylesheet" href="/menu.css?v=1"><!--/hx:css--></head>
 <body>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="apple-touch-icon.png" alt="" width="34" height="34">H360</a>
-    <button id="lang-toggle" class="lang-toggle" type="button" lang="en">English</button>
+    <a class="lang-toggle" data-langlink href="en/" hreflang="en" lang="en">English</a><button type="button" id="lang-toggle" hidden></button>
   </div>
-</header>
+</header><!--hx:top--><nav class="hx hx-h360" aria-label="الصفحات"><ul><li><a href="/h360/" aria-current="page">الرئيسية</a></li><li><a href="/h360/guides/suarat-aklat-ramadan/">سعرات أكلات رمضان</a></li></ul></nav><!--/hx:top-->
 
 <main>
   <!-- ===================================================== ARABIC -->
@@ -97,7 +101,7 @@
           <span class="vh" role="status"></span>
         </div>
       </div>
-    </section>
+    </section><!--hx:cards--><section class="hxc hx-h360" aria-label="مجانًا قبل رمضان"><div><h2>مجانًا قبل رمضان</h2><ul><li><a href="/h360/guides/suarat-aklat-ramadan/"><b>كم سعرة في فطورك؟</b><span>اضغط على ما في سفرتك واقرأ المجموع: لقيمات وسمبوسة وكبسة وغيرها.</span><i>افتح ←</i></a></li></ul></div></section><!--/hx:cards-->
     <section class="feat flip">
       <div class="wrap">
         <div>

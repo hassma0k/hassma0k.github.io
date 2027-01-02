@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"
+<html data-fixed="ar" lang="ar" dir="rtl"
       data-title-ar="بصيرة: تطبيق قرآن بلا إعلانات، آية لكل شعور"
       data-title-en="Baseera: Quran app without ads, an ayah for every feeling"
       data-desc-ar="بصيرة - من القرآن: رفيقٌ هادئ لتأمّل القرآن الكريم. آيةٌ ومناجاةٌ لكل شعور، والمصحف كاملًا بخط مصحف المدينة، ورحلة القرآن، ومكتبة الأدعية. على الآيفون."
@@ -7,12 +7,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>بصيرة: تطبيق قرآن بلا إعلانات، آية لكل شعور</title>
+  <script data-go>/* old ?lang=en links */if(/[?&](lang|l)=en\b/.test(location.search))location.replace("en/"+location.search+location.hash)</script>
+<title>بصيرة: تطبيق قرآن بلا إعلانات، آية لكل شعور</title>
   <meta name="description" content="بصيرة - من القرآن: رفيقٌ هادئ لتأمّل القرآن الكريم. آيةٌ ومناجاةٌ لكل شعور، والمصحف كاملًا بخط مصحف المدينة، ورحلة القرآن، ومكتبة الأدعية. على الآيفون.">
   <meta name="theme-color" content="#F3EDE2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10161D" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://hassma0k.github.io/baseera/">
+<link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/baseera/">
+<link rel="alternate" hreflang="en" href="https://hassma0k.github.io/baseera/en/">
+<link rel="alternate" hreflang="x-default" href="https://hassma0k.github.io/baseera/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="بصيرة - من القرآن">
   <meta property="og:title" content="بصيرة - من القرآن">
@@ -29,10 +33,10 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="fonts/NotoNaskhArabic-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=2">
-  <script src="lang.js"></script>
+  <script src="lang.js?v=2"></script>
 <meta name="apple-itunes-app" content="app-id=6816617179">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Baseera","operatingSystem":"iOS, iPadOS","applicationCategory":"ReferenceApplication","url":"https://hassma0k.github.io/baseera/","installUrl":"https://apps.apple.com/app/id6816617179","inLanguage":["ar","en"]}</script>
-</head>
+<!--hx:css--><link rel="stylesheet" href="/menu.css?v=1"><!--/hx:css--></head>
 <body>
 
 <header class="site-header">
@@ -41,9 +45,9 @@
       <img src="icons/icon-192.png" alt="" width="34" height="34">
       <span><span class="l-ar" lang="ar">بصيرة - من القرآن</span><span class="l-en en" lang="en">Baseera</span></span>
     </a>
-    <button id="lang-toggle" class="lang-toggle" type="button" lang="en">English</button>
+    <a class="lang-toggle" data-langlink href="en/" hreflang="en" lang="en">English</a><button type="button" id="lang-toggle" hidden></button>
   </div>
-</header>
+</header><!--hx:top--><nav class="hx hx-baseera" aria-label="الصفحات"><ul><li><a href="/baseera/" aria-current="page">الرئيسية</a></li><li><a href="/baseera/guides/quran-app-without-ads/">كيف تختار تطبيق قرآن<em>EN</em></a></li></ul></nav><!--/hx:top-->
 
 <main>
   <!-- ===================================================== ARABIC -->

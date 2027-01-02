@@ -1,0 +1,287 @@
+<!doctype html>
+<html data-fixed="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Chalets: booking management app for chalet owners</title>
+<meta name="description" content="Manage your chalet bookings from your phone: add a booking in seconds, one calendar with no double bookings, and a link where guests book. 3 months free for owners.">
+<link rel="canonical" href="https://hassma0k.github.io/chalets/en/">
+<link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/chalets/">
+<link rel="alternate" hreflang="en" href="https://hassma0k.github.io/chalets/en/">
+<link rel="alternate" hreflang="x-default" href="https://hassma0k.github.io/chalets/">
+<meta name="apple-itunes-app" content="app-id=6808103808">
+<meta name="theme-color" content="#0f1012">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="شاليهات">
+<meta property="og:title" content="Chalets: booking management app for chalet owners">
+<meta property="og:description" content="Manage your chalet bookings from your phone: add a booking in seconds, one calendar with no double bookings, and a link where guests book. 3 months free for owners.">
+<meta property="og:url" content="https://hassma0k.github.io/chalets/en/">
+<meta property="og:image" content="https://hassma0k.github.io/chalets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تطبيق شاليهات لأصحاب الشاليهات والاستراحات">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"شاليهات","alternateName":"Chalets","applicationCategory":"BusinessApplication","operatingSystem":"iOS","description":"رتّب حجوزات شاليهك من جوالك: حجز في ثوانٍ، وتقويم بلا حجز مزدوج، ورابط يحجز منه عملاؤك بلا حساب. ٣ أشهر مجاناً لصاحب الشاليه، بدون بطاقة بنكية.","inLanguage":["ar","en"],"url":"https://hassma0k.github.io/chalets/en/","installUrl":"https://apps.apple.com/sa/app/id6808103808","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR","description":"تنزيل مجاني. ٣ أشهر مجاناً لصاحب الشاليه، ثم اشتراك."}}</script>
+<style>
+:root{--bg:#0f1012;--up:#17181c;--ink:#f3efe8;--soft:#b9b3a8;--line:#2b2a29;--gold:#e0c98f;--deep:#c6a15b;--on:#1a1408}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.75 Tajawal,system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=en] body{line-height:1.6}
+html[lang=ar] .l-en,html[lang=en] .l-ar{display:none}
+img{display:block;max-width:100%;height:auto}ul,ol{list-style:none}a{color:var(--gold)}
+.w{max-width:1120px;margin-inline:auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+h1,h2,h3{font-weight:800;line-height:1.3;text-wrap:balance}
+html[lang=en] h1,html[lang=en] h2{line-height:1.14;letter-spacing:-.015em}html[lang=en] h1{font-size:clamp(29px,8.7vw,58px)}
+h2{font-size:clamp(29px,7.4vw,46px)}h3{font-size:clamp(22px,5.6vw,28px)}
+p{text-wrap:pretty}
+.head{max-width:36em;margin-bottom:44px}.head p{color:var(--soft);font-size:19px;margin-top:10px}
+section{padding-block:72px}
+
+.top{padding-block:14px}.top .w{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;min-height:48px;color:var(--ink);text-decoration:none;font-weight:800;font-size:22px}
+.brand img{width:40px;height:40px;border-radius:11px}
+#lang{min-height:46px;padding-inline:20px;border:1px solid #45413a;border-radius:999px;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#lang:hover{border-color:var(--gold)}
+
+.hero{padding-block:22px 64px;overflow:hidden}
+.hero-g{display:grid;gap:52px}
+.eyebrow{color:var(--gold);font-weight:700;font-size:17px;margin-bottom:12px}
+h1{font-size:clamp(30px,9.2vw,66px);font-weight:900;line-height:1.22}
+h1{text-wrap:wrap}h1 em{display:block;font-style:normal;color:var(--gold)}
+.lead{font-size:clamp(18px,4.8vw,21px);color:#dcd6cc;max-width:31em;margin-top:18px}
+.get{display:grid;gap:12px;margin-top:28px;max-width:560px}
+.st{display:flex;align-items:center;gap:14px;min-height:70px;padding:10px 20px;border-radius:18px;background:var(--gold);color:var(--on);text-decoration:none;transition:background .2s}
+.st:hover{background:#efdcab}.st:active{transform:translateY(1px)}
+.st svg{width:34px;height:34px;flex:none}.st small{display:block;font-size:14.5px;font-weight:700;line-height:1.4}.st b{display:block;font-weight:800;font-size:19px;line-height:1.3}
+.note{margin-top:16px;color:var(--soft)}.note b{color:var(--ink);font-weight:700}
+
+.ph{border:6px solid #2a2a2e;border-radius:38px;overflow:hidden;background:#121315;box-shadow:0 0 0 1px #48464a}
+.ph img{width:100%}
+.duo{position:relative;width:100%;max-width:400px;margin-inline:auto;aspect-ratio:400/520}
+.duo .ph{position:absolute}
+.duo .front{width:55%;inset-inline-start:0;top:0;box-shadow:0 0 0 1px #48464a,0 0 0 9px var(--bg);z-index:1}
+.duo .back{width:50%;inset-inline-end:0;top:44px}
+
+/* the week: seven arches, lit when booked */
+.week{padding-block:56px 44px;background:linear-gradient(#131416,#0f1012);border-block-start:1px solid var(--line)}
+.wk-t{max-width:34em}.wk-t p{color:var(--soft);font-size:18px;margin-top:10px}
+.arches{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1.6vw,20px);margin-top:36px}
+.arches li{text-align:center;line-height:1.35;min-width:0}
+.arches i{display:block;aspect-ratio:3/5;border-radius:999px 999px 4px 4px;border:1.5px solid #4a463d;background:#121316;margin-bottom:12px}
+.arches .on i{border-color:var(--gold);background:linear-gradient(#f0dca8,#c6a15b 62%,#8d6c34)}
+.arches b{display:block;font-size:clamp(11px,2.95vw,18px);font-weight:700}
+.arches span{font-size:clamp(11px,2.8vw,16px);color:var(--soft)}.arches .on span{color:var(--gold);font-weight:700}
+.ex{color:#969085;font-size:14.5px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+@keyframes lit{from{opacity:.12}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.arches .on i{animation:lit .9s ease-out backwards;animation-delay:calc(.35s + var(--i)*.14s)}.arches .on.new i{animation-delay:.3s}}
+/* the example: a message comes for a day and becomes its light; a lit day is not taken twice */
+.ask{position:relative;height:98px;margin-top:20px}.ask+.arches{margin-top:0}
+.msg{position:absolute;bottom:18px;width:max-content;max-width:min(100%,310px);padding:11px 18px 10px;border-radius:20px;background:#22352b;color:#eef5ee;font-size:16.5px;line-height:1.5;white-space:pre-line;opacity:0;visibility:hidden;transform:translateY(-10px);transform-origin:var(--x) calc(100% + 40px)}
+.msg::after{content:"";position:absolute;left:var(--x);top:calc(100% - 1px);margin-left:-8px;border:8px solid transparent;border-top-color:#22352b;border-bottom:0}
+.msg.in{opacity:1;visibility:visible;transform:none;transition:opacity .48s cubic-bezier(.2,.8,.2,1),transform .48s cubic-bezier(.2,.8,.2,1)}
+.msg.go{opacity:0;visibility:hidden;transform:translateY(34px) scale(.12);transition:transform .56s cubic-bezier(.4,0,.2,1),opacity .2s ease-in .36s,visibility 0s .56s}
+.arches button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arches button i{transition:border-color .18s,box-shadow .48s ease}
+.arches button:hover i{border-color:var(--gold)}
+.arches .full i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.arches .hint i{animation:hint 1.2s ease-in-out 3}
+@keyframes hint{50%{border-color:var(--gold);box-shadow:0 0 26px -4px rgba(224,201,143,.55)}}
+.hold .arches .on i{animation-play-state:paused}
+.say{display:grid;grid-template-columns:1fr 32px;gap:16px;align-items:center;min-height:56px;margin-top:20px}
+.say p{color:var(--ink);font-size:18.5px;font-weight:700;line-height:1.5}
+.say button{position:relative;display:grid;place-items:center;width:32px;height:32px;border:1px solid #45413a;border-radius:50%;background:none;color:var(--gold);cursor:pointer}
+.say button::after{content:"";position:absolute;inset:-7px}.say button[hidden]{display:none}
+.say path{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.say [data-s=pause] .i-pause,.say [data-s=play] .i-play,.say [data-s=again] .i-again{display:block}
+
+/* one day: hours down the rail */
+.rail>li{display:grid;gap:12px;padding-block:32px 0;border-top:1px solid var(--line)}
+.rail>li:first-child{border-top:0;padding-top:0}
+.hr{color:var(--gold);line-height:1;display:flex;align-items:baseline;gap:9px}
+.hr b{font-size:58px;font-weight:900}.hr span{font-size:18px;font-weight:700}
+.tx p{color:#d3cdc3;margin-top:8px;max-width:29em;font-size:18.5px}
+.cut{width:min(100%,310px);margin:10px auto 0;border-bottom:0;border-radius:38px 38px 0 0;aspect-ratio:310/345}.c-05b{aspect-ratio:310/392}
+.cut img{height:auto}
+.c-05b img{margin-top:-69%}.c-02 img,.c-05 img,.c-08 img,.c-09 img{margin-top:-9%}.c-07 img{margin-top:-1%}
+
+.start{background:var(--up)}
+.steps{display:grid;gap:30px;margin-top:36px;counter-reset:s}
+.steps i{display:grid;place-items:center;font-style:normal;font-weight:900;font-size:25px;line-height:1;width:50px;height:68px;padding-top:12px;border-radius:999px 999px 4px 4px;background:var(--gold);color:var(--on);margin-bottom:14px}
+.steps p{color:var(--soft);margin-top:4px}
+.help{margin-top:34px;color:var(--soft)}
+
+.plans{display:grid;gap:14px}
+.pl{border:1px solid #3a372f;border-radius:22px;padding:24px 22px}.pl h3{font-size:18px;color:var(--soft);font-weight:700}
+.pl p{color:var(--soft)}.pl .amt{color:var(--ink);font-size:44px;font-weight:900;line-height:1.25;margin-block:4px 8px}.amt small{font-size:18px;font-weight:700;white-space:nowrap;display:inline-block;line-height:1.5}
+.free{background:var(--gold);border-color:var(--gold)}.free h3,.free p,.pl.free .amt{color:var(--on)}.pl.free .amt{font-size:56px}
+
+.guest{padding-block:0 72px}
+.guest-g{display:grid;gap:18px}.guest h2{font-size:clamp(25px,6.2vw,36px)}
+.guest li{padding-block:12px;border-bottom:1px solid var(--line);font-size:19px}
+
+.faq{padding-block:0 80px}.faq-g{display:grid;gap:18px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding-block:10px;font-weight:700;font-size:19px;line-height:1.45}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--gold);font-size:28px;line-height:1;flex:none}details[open] summary::after{content:"\2013"}
+details p{color:#d3cdc3;padding-bottom:20px;max-width:38em}
+
+.fin{background:linear-gradient(#1d1a13,#14130f);border-top:1px solid #3a3323;text-align:center;padding-block:76px 84px}
+.fin p{color:#dcd6cc;font-size:20px;margin-top:10px}.fin .get{margin-inline:auto}.fin .st{text-align:start}
+footer{padding-block:28px 48px;font-size:15px;color:#9f998e}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:12px}footer nav a{color:var(--ink);padding-block:11px;font-size:16px}
+footer p{max-width:54em;margin-top:6px}
+
+@media (min-width:560px){.get{grid-template-columns:1fr 1fr}.st b{font-size:18px}}
+@media (min-width:900px){
+  .w{padding-inline:36px}
+  section{padding-block:104px}
+  .hero{padding-block:36px 90px}.hero-g{grid-template-columns:1.18fr .82fr;gap:48px;align-items:center}
+  .week{padding-block:76px 56px}.wk-t{max-width:44em}
+  .arches i{aspect-ratio:3/3.7}.arches .full i{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--gold)}
+  .rail>li{grid-template-columns:170px 1fr 330px;gap:40px;align-items:center;padding-block:0;min-height:430px}
+  .rail>li:first-child{min-height:430px}.hr b{font-size:92px}.hr{align-self:center}
+  .cut{width:330px;margin:0;align-self:end;margin-top:36px;aspect-ratio:310/390}
+  .rail>li:last-child{border-bottom:1px solid var(--line)}
+  .day{padding-bottom:0;margin-bottom:104px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:44px}
+  .plans{grid-template-columns:1.25fr 1fr 1.1fr}.pl{padding:30px 28px}
+  .guest{padding-block:0 104px}.guest-g,.faq-g{grid-template-columns:.8fr 1.2fr;gap:56px}
+  .fin{padding-block:110px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!--hx:css--><link rel="stylesheet" href="/menu.css?v=1"><!--/hx:css--></head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="en/"><img src="img/icon.png" alt="" width="40" height="40"><span class="l-en">Chalets</span></a>
+  <a class="lang" data-langlink href="./" hreflang="ar" lang="ar">العربية</a><button type="button" id="lang" hidden></button>
+</div></header><!--hx:top--><nav class="hx hx-chalets" aria-label="Pages"><ul><li><a href="/chalets/en/" aria-current="page">Home</a></li><li><a href="/chalets/android.html?lang=en">Android version</a></li><li><a href="/chalets-site/legal.html">Privacy and terms</a></li></ul></nav><!--/hx:top-->
+<main>
+
+
+<div class="l-en" lang="en" dir="ltr">
+<section class="hero"><div class="w hero-g">
+  <div>
+    <p class="eyebrow">For chalet and istiraha owners</p>
+    <h1>All your chalet bookings, <em>in order on your phone</em></h1>
+    <p class="lead">Add a booking in seconds, send your link so guests book by themselves, and know every day who is coming and how much they pay.</p>
+    <div class="get"><a class="st" href="https://apps.apple.com/sa/app/id6808103808?pt=129365781&amp;ct=site-home&amp;mt=8" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.82 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.83 1.3 10.39.87 1.25 1.9 2.66 3.26 2.61 1.31-.05 1.8-.85 3.38-.85 1.57 0 2.02.85 3.4.82 1.41-.03 2.3-1.28 3.16-2.54 1-1.45 1.41-2.86 1.43-2.93-.03-.01-2.75-1.05-2.78-4.17zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg><span><small>For iPhone</small><b>Get it on the App Store</b></span></a><a class="st" href="android.html?lang=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>For Android</small><b>Join the test version</b></span></a></div>
+    <p class="note"><b>3 months free for chalet owners,</b> with every feature and no bank card.</p>
+  </div>
+  <div class="duo"><div class="ph back"><img src="img/05b-en.jpg" width="640" height="1385" alt="Booking from a message: name, time and amount ready to confirm" decoding="async"></div><div class="ph front"><img src="img/05-en.jpg" width="640" height="1385" alt="Today screen: the coming days, waiting requests and the next free time" decoding="async"></div></div>
+</div></section>
+
+<section class="week"><div class="w">
+  <div class="wk-t"><h2>Your week at a glance</h2><p>A lit arch is booked, a dark one is free. If someone asks for a booked time, the app does not accept it.</p></div>
+  <ul class="arches"><li style="--i:0"><i aria-hidden="true"></i><b>Sun</b><span>Free</span></li><li style="--i:1"><i aria-hidden="true"></i><b>Mon</b><span>Free</span></li><li class="on" style="--i:2"><i aria-hidden="true"></i><b>Tue</b><span>Booked</span></li><li style="--i:3"><i aria-hidden="true"></i><b>Wed</b><span>Free</span></li><li class="on" style="--i:4"><i aria-hidden="true"></i><b>Thu</b><span>Booked</span></li><li class="on" style="--i:5"><i aria-hidden="true"></i><b>Fri</b><span>Booked</span></li><li class="on" style="--i:6"><i aria-hidden="true"></i><b>Sat</b><span>Booked</span></li></ul>
+  <p class="ex">Example only</p>
+</div></section>
+
+<section class="day"><div class="w">
+  <div class="head"><h2>One day at your chalet, with the app</h2><p>From the first message in the morning to the numbers at night.</p></div>
+  <ol class="rail">
+    <li><p class="hr"><b>9</b> <span>am</span></p><div class="tx"><h3>A WhatsApp message becomes a booking</h3><p>Paste the guest’s message or say it out loud. The name, time and amount are filled in and a free unit is picked. You check and confirm.</p></div><div class="ph cut c-05b"><img src="img/05b-en.jpg" width="640" height="1385" alt="Booking from a message: name, time and amount ready to confirm" loading="lazy" decoding="async"></div></li>
+    <li><p class="hr"><b>12</b> <span>pm</span></p><div class="tx"><h3>Guests book from your link, no account</h3><p>They open your link on any phone, see photos, prices and free times, and enter only a name and number. They send you the request on WhatsApp, and you approve it.</p></div><div class="ph cut c-02"><img src="img/02-en.jpg" width="640" height="1385" alt="The chalet page a guest sees: photos, price and the book button" loading="lazy" decoding="async"></div></li>
+    <li><p class="hr"><b>3</b> <span>pm</span></p><div class="tx"><h3>One calendar, no double bookings</h3><p>Every booking closes its time, plus the cleaning time you set. You can block any time yourself, for maintenance or for family.</p></div><div class="ph cut c-05"><img src="img/05-en.jpg" width="640" height="1385" alt="Today screen: the coming days, waiting requests and the next free time" loading="lazy" decoding="async"></div></li>
+    <li><p class="hr"><b>5</b> <span>pm</span></p><div class="tx"><h3>Your guard knows who is coming</h3><p>A separate account shows today’s bookings and the amount due. The guard can call the guest and mark when they leave, so the unit is free again.</p></div><div class="ph cut c-08"><img src="img/08-en.jpg" width="640" height="1385" alt="The guard’s screen: today’s bookings with the amount and a call button" loading="lazy" decoding="async"></div></li>
+    <li><p class="hr"><b>8</b> <span>pm</span></p><div class="tx"><h3>Your free times in one picture</h3><p>Ready for your WhatsApp Status, with your link on it. Send any booking to the guest as text, a picture or a PDF.</p></div><div class="ph cut c-07"><img src="img/07-en.jpg" width="640" height="1385" alt="A picture of the free times over seven days with the booking link" loading="lazy" decoding="async"></div></li>
+    <li><p class="hr"><b>11</b> <span>pm</span></p><div class="tx"><h3>Your numbers, in front of you</h3><p>Expected revenue, occupancy and payment methods, with a PDF report to keep or send.</p></div><div class="ph cut c-09"><img src="img/09-en.jpg" width="640" height="1385" alt="Reports: expected revenue, occupancy and payment methods" loading="lazy" decoding="async"></div></li>
+  </ol>
+</div></section>
+
+<section class="start"><div class="w">
+  <h2>Start in three steps</h2>
+  <ol class="steps"><li><i aria-hidden="true">1</i><h3>Create your account</h3><p>Name, email and mobile number. No bank card.</p></li><li><i aria-hidden="true">2</i><h3>Add your chalet</h3><p>Photos, units and prices, in a few short steps.</p></li><li><i aria-hidden="true">3</i><h3>Send your link</h3><p>Put it in your WhatsApp greeting and social accounts, and take your first request.</p></li></ol>
+  <p class="help">Stuck on a step? <a href="https://hassma0k.github.io/chalets-site/legal.html#support">Write to us and we help you set up your page</a>.</p>
+</div></section>
+
+<section class="price"><div class="w">
+  <div class="head"><h2>A clear price from the start</h2><p>Only the chalet owner subscribes, and we take no commission on your bookings.</p></div>
+  <div class="plans">
+    <div class="pl free"><h3>First 3 months</h3><p class="amt">Free</p><p>Every feature is open, with no bank card. Nothing is charged unless you choose a plan yourself.</p></div>
+    <div class="pl"><h3>Then monthly</h3><p class="amt">SAR 150</p><p>Cancel any time in the store.</p></div>
+    <div class="pl"><h3>Or yearly</h3><p class="amt">SAR 699 <small>for the first year</small></p><p>Then SAR 999 a year. Cancel any time in the store.</p></div>
+  </div>
+</div></section>
+
+<section class="guest"><div class="w guest-g">
+  <h2>And for guests? Booking is easier</h2>
+  <ul><li>No account and no password: just a name and mobile number.</li><li>The app is always free for them, with no fees.</li><li>They pay the chalet owner directly, outside the app.</li></ul>
+</div></section>
+
+<section class="faq"><div class="w faq-g">
+  <h2>Short answers</h2>
+  <div><details><summary><span>Do I have to leave WhatsApp?</span></summary><p>No. Requests reach you on WhatsApp and you send confirmations from it. The app simply keeps the bookings in order.</p></details>
+  <details><summary><span>Do my guests need the app?</span></summary><p>No. Your link opens your page in the browser on any phone or computer, and they book right there.</p></details>
+  <details><summary><span>How do guests pay?</span></summary><p>Straight to you: bank transfer, STC Pay or cash on arrival. The app never handles the money and takes no part of it.</p></details>
+  <details><summary><span>I have more than one unit. Does it fit?</span></summary><p>Yes. Add all your units. Each one has its own schedule, and you see them together on one screen.</p></details>
+  <details><summary><span>Does it work on Android?</span></summary><p>The Android version is in its test stage on Google Play, and trying it is free. <a href="android.html?lang=en">See how to join</a>.</p></details>
+  <details><summary><span>What happens after the free months?</span></summary><p>The app asks you to choose a monthly or yearly plan to keep managing your bookings. Nothing is charged automatically.</p></details></div>
+</div></section>
+
+<section class="fin"><div class="w">
+  <h2>Put your bookings in order today</h2><p>3 months free for chalet owners, with no bank card.</p>
+  <div class="get"><a class="st" href="https://apps.apple.com/sa/app/id6808103808?pt=129365781&amp;ct=site-home&amp;mt=8" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.82 0-2.07-.92-3.4-.9-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.47 7.83 1.3 10.39.87 1.25 1.9 2.66 3.26 2.61 1.31-.05 1.8-.85 3.38-.85 1.57 0 2.02.85 3.4.82 1.41-.03 2.3-1.28 3.16-2.54 1-1.45 1.41-2.86 1.43-2.93-.03-.01-2.75-1.05-2.78-4.17zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45z"/></svg><span><small>For iPhone</small><b>Get it on the App Store</b></span></a><a class="st" href="android.html?lang=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span><small>For Android</small><b>Join the test version</b></span></a></div>
+</div></section>
+
+<footer><div class="w">
+  <nav><a href="https://hassma0k.github.io/chalets-site/legal.html#privacy">Privacy</a><a href="https://hassma0k.github.io/chalets-site/legal.html#terms">Terms</a><a href="https://hassma0k.github.io/chalets-site/legal.html#support">Support</a><a href="delete-account.html?lang=en">Delete account</a></nav>
+  <p>Chalets is a booking management tool. The agreement and payment are directly between the guest and the owner, and the tourism licence is the owner’s responsibility. App Store is a trademark of Apple Inc. Android and Google Play are trademarks of Google LLC.</p><p>Names and numbers in the screenshots are sample data.</p>
+</div></footer>
+</div>
+</main>
+<script>
+(function(){
+var d=document.documentElement,b=document.getElementById('lang'),t={"ar":"شاليهات | تطبيق إدارة حجوزات الشاليه لأصحاب الشاليهات","en":"Chalets: booking management app for chalet owners"},m=document.querySelector('meta[name=description]'),x={"ar":"رتّب حجوزات شاليهك من جوالك: حجز في ثوانٍ، وتقويم بلا حجز مزدوج، ورابط يحجز منه عملاؤك بلا حساب. ٣ أشهر مجاناً لصاحب الشاليه، بدون بطاقة بنكية.","en":"Manage your chalet bookings from your phone: add a booking in seconds, one calendar with no double bookings, and a link where guests book without an account. 3 months free for owners."};
+function set(l){d.lang=l;d.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar';document.title=t[l];m.content=x[l]}
+set(d.lang==='en'?'en':'ar');
+b.addEventListener('click',function(){var l=d.lang==='ar'?'en':'ar';set(l);try{localStorage.setItem('chalets-lang',l)}catch(e){}history.replaceState(null,'','?lang='+l)});
+})();
+/* the week: a message for a free day lights its arch, a message for a lit day is not accepted. Plays once, then it is yours to tap. */
+var W={
+ar:{ask:'السلام عليكم،\nهل الشاليه متاح يوم {d}؟',days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],on:'محجوز',off:'متاح',yes:'رسالة واتساب أصبحت حجزاً.',no:'وقت محجوز؟ لا يقبله التطبيق.',tap:'اضغط على أي يوم وجرّب.',pause:'إيقاف مؤقت',play:'تشغيل',again:'إعادة'},
+en:{ask:'Hello, is the chalet free on {d}?',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],on:'Booked',off:'Free',yes:'A WhatsApp message became a booking.',no:'Already booked? The app does not accept it.',tap:'Tap any day to try it.',pause:'Pause',play:'Play',again:'Replay'}};
+function week(root,T){
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,ul=root.querySelector('.arches'),li=[].slice.call(ul.children),first=li.map(function(l){return l.classList.contains('on')});
+var ask=document.createElement('div'),msg=document.createElement('p'),say=document.createElement('div');
+ask.className='ask';msg.className='msg';ask.append(msg);ul.before(ask);
+say.className='say';say.innerHTML='<p role="status"></p><button type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M9 7v10M15 7v10"/><path class="i-play" d="M9 6.5v11l8.5-5.5z"/><path class="i-again" d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 4v3.6h-3.6"/></svg></button>';ul.after(say);
+var p=say.firstChild,ctl=say.lastChild,state='wait',t=0,last=0,next=0,raf=0,seen=false,timers=[];
+var btn=li.map(function(l,i){var b=document.createElement('button');b.type='button';b.append.apply(b,[].slice.call(l.childNodes));l.append(b);b.addEventListener('click',function(){hand(i)});return b});
+function tell(s){if(p.textContent!==s)p.textContent=s}
+function book(i,on,fresh){li[i].classList.toggle('on',on);li[i].classList.toggle('new',!!fresh);li[i].querySelector('span').textContent=on?T.on:T.off}
+function clear(){timers.forEach(clearTimeout);timers=[];li.forEach(function(l){l.classList.remove('full','hint')})}
+function place(i){var a=ask.getBoundingClientRect(),r=li[i].getBoundingClientRect(),x=r.left-a.left+r.width/2,w=msg.offsetWidth,l=Math.max(0,Math.min(a.width-w,x-w/2));msg.style.left=l+'px';msg.style.setProperty('--x',x-l+'px')}
+function send(i){msg.className='msg';msg.textContent=T.ask.replace('{d}',T.days[i]);place(i);msg.dataset.i=i;void msg.offsetWidth;msg.classList.add('in')}
+function take(i){msg.classList.add('go');msg.classList.remove('in');book(i,true,true);tell(T.yes)}
+function refuse(i){li[i].classList.add('full');tell(T.no)}
+function answer(i){li[i].classList.contains('on')?refuse(i):take(i)}
+function hand(i){clear();state='done';show();send(i);if(still)return answer(i);timers.push(setTimeout(function(){answer(i)},1100))}
+var B=[[1500,function(){send(3)}],[3000,function(){take(3)}],[4900,function(){send(4)}],[5900,function(){refuse(4)}],[8200,function(){state='done';show();tell(T.tap);li[1].classList.add('hint')}]];
+function show(){var s=state==='done'?'again':state==='pause'?'play':'pause';ctl.dataset.s=s;ctl.title=T[s];ctl.setAttribute('aria-label',T[s]);root.classList.toggle('hold',state==='wait'||state==='pause')}
+function tick(n){raf=0;if(state!=='play'||!seen||document.hidden)return;if(last)t+=Math.min(n-last,100);last=n;while(next<B.length&&t>=B[next][0])B[next++][1]();if(state==='play')raf=requestAnimationFrame(tick)}
+function run(){if(state==='play'&&!raf&&seen&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}}
+function start(){clear();msg.className='msg';p.textContent='';li.forEach(function(l,i){l.classList.remove('on');void l.offsetWidth;book(i,first[i])});t=next=0;state='play';show();run()}
+ctl.addEventListener('click',function(){if(state==='done')return start();state=state==='pause'?'play':'pause';show();run()});
+function fix(){if(msg.dataset.i)place(+msg.dataset.i)}addEventListener('resize',fix);document.getElementById('lang').addEventListener('click',fix);if(document.fonts)document.fonts.ready.then(fix);
+if(still||!window.IntersectionObserver){ctl.hidden=true;send(4);refuse(4);tell(T.tap);state='done';show();return}
+show();
+new IntersectionObserver(function(e){seen=e[e.length-1].intersectionRatio>=.5;if(seen&&state==='wait')setTimeout(function(){if(seen&&state==='wait')start()},400);run()},{threshold:[0,.5,.8]}).observe(ul);
+document.addEventListener('visibilitychange',run);
+}
+document.querySelectorAll('.week').forEach(function(r){week(r,W[r.closest('.l-en')?'en':'ar'])});
+</script>
+<script src="/from.js" defer></script>
+</body>
+</html>

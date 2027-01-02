@@ -8,6 +8,7 @@
   if (/Android/i.test(navigator.userAgent)) html.classList.add("is-android");
 
   function pick() {
+    if (html.getAttribute("data-fixed")) return html.getAttribute("data-fixed");
     var m = /[?&]lang=(ar|en)(?:&|$)/.exec(location.search);
     if (m) return m[1];
     var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];

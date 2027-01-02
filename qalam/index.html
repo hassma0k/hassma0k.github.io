@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html data-fixed="ar" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script data-go>/* old ?lang=en links */if(/[?&](lang|l)=en\b/.test(location.search))location.replace("en/"+location.search+location.hash)</script>
 <title>قلم وقمر: تطبيق تعليم الحروف العربية للأطفال</title>
 <meta name="description" content="تطبيق يؤسّس طفلك في الحروف العربية والقراءة والحساب من 3 إلى 10 سنوات: 427 درسًا و18 لعبة، بلا إعلانات ويعمل دون إنترنت. للآيفون والآيباد.">
 <meta name="theme-color" content="#FBF7F0">
@@ -13,6 +14,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&amp;family=Nunito:wght@400;700;800&amp;display=swap">
 <link rel="stylesheet" href="./style.css?v=6">
 <link rel="canonical" href="https://hassma0k.github.io/qalam/">
+<link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/qalam/">
+<link rel="alternate" hreflang="en" href="https://hassma0k.github.io/qalam/en/">
+<link rel="alternate" hreflang="x-default" href="https://hassma0k.github.io/qalam/">
 <style>.play-only{display:none}body.play-live .play-only{display:inline}body.play-live .test-only{display:none}</style>
 <meta property="og:type" content="website"><meta property="og:title" content="قلم وقمر · Qalam &amp; Qamar"><meta property="og:description" content="تطبيق واحد ينمو مع طفلك من ٣ إلى ١٠ سنوات: العربية والإنجليزية والرياضيات والألغاز. على iPhone وiPad وأندرويد. بلا إعلانات ويعمل دون إنترنت.">
 <meta property="og:image" content="https://hassma0k.github.io/qalam/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://hassma0k.github.io/qalam/">
@@ -34,10 +38,10 @@
 .asteps{background:#fff}.band .duo .an{background:#fff;color:#0A6459}@media(min-width:760px){.hero .duo{margin-inline:0}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Qalam & Qamar","operatingSystem":"iOS, iPadOS","applicationCategory":"EducationalApplication","url":"https://hassma0k.github.io/qalam/","installUrl":"https://apps.apple.com/app/id6838193693","inLanguage":["ar","en"]}</script>
-</head>
+<!--hx:css--><link rel="stylesheet" href="/menu.css?v=1"><!--/hx:css--></head>
 <body>
 <header class="hero"><div class="wrap">
-<div class="nav"><a class="brand" href="./"><img src="./icon.png" alt="" width="40" height="40"><span>قلم وقمر · Qalam &amp; Qamar</span></a><button class="lang" id="lang" type="button" aria-label="Language"><span class="ar">EN</span><span class="en">عربي</span></button></div>
+<div class="nav"><a class="brand" href="./"><img src="./icon.png" alt="" width="40" height="40"><span>قلم وقمر · Qalam &amp; Qamar</span></a><a class="lang" data-langlink href="en/" hreflang="en" lang="en">English</a><button type="button" id="lang" hidden></button></div><!--hx:top--><nav class="hx in hx-qalam" aria-label="الصفحات"><ul><li><a href="/qalam/" aria-current="page">الرئيسية</a></li><li><a href="/qalam/guides/awraq-alhuroof/">أوراق الحروف المجانية</a></li><li><a href="/qalam/guides/arabic-alphabet-worksheets/">English worksheets</a></li><li><a href="/qalam/support.html">المساعدة</a></li></ul></nav><!--/hx:top-->
 <div class="hero-in">
 <div>
 <h1><span class="ar"><em>تأسيس طفلكم</em> في الحروف والقراءة والحساب</span><span class="en">A strong start in <em>Arabic letters</em>, reading and math</span></h1>
@@ -47,7 +51,7 @@
 <div><div class="vid"><video class="loop" src="./letter-baa.mp4" poster="./letter-baa.jpg" width="720" height="720" autoplay muted loop playsinline preload="metadata" aria-label="تتبّع حرف الباء في قلم وقمر · Tracing the letter baa in Qalam &amp; Qamar"></video></div>
 <p class="more"><a href="./tracing-sheets-28-letters.pdf"><span class="ar">أوراق الحروف للطباعة</span><span class="en">Printable letter sheets</span></a></p></div>
 </div></div></header>
-<main>
+<main><!--hx:cards--><section class="hxc hx-qalam" aria-label="أوراق مجانية لطفلك"><div><h2>أوراق مجانية لطفلك</h2><ul><li><a href="/qalam/guides/awraq-alhuroof/"><b>أوراق الحروف للطباعة</b><span>28 حرفًا بصيغة PDF: يتتبّع بالإصبع، ثم بالقلم، ثم وحده.</span><i>افتح ←</i></a></li><li><a href="/qalam/guides/arabic-alphabet-worksheets/"><b>Arabic worksheets in English</b><span>للأهل الذين لا يقرؤون العربية: الأوراق نفسها بشرح إنجليزي.</span><i>افتح ←</i></a></li></ul></div></section><!--/hx:cards-->
 <section><div class="wrap"><h2><span class="ar">لماذا قلم وقمر؟</span><span class="en">Why Qalam &amp; Qamar?</span></h2><p class="sub"><span class="ar">لأن أطفالنا محاطون بشاشات إنجليزية، ونريد لهم حبًّا حقيقيًا للعربية، وتطبيقًا واحدًا يكبر معهم.</span><span class="en">Because our kids are surrounded by English screens, and we want them to truly love Arabic, with one app that keeps up as they grow.</span></p>
 <div class="grid g3">
 <div class="card "><div class="ic" aria-hidden="true">✎</div><h3><span class="ar">حروف بخطّ اليد</span><span class="en">Real handwriting</span></h3><p><span class="ar">يتتبّع الطفل كل حرف بإصبعه، فتتعلّم يده الشكل لا عينه فقط.</span><span class="en">Children trace every letter with a finger, so the hand learns the shape, not just the eyes.</span></p></div>
@@ -125,7 +129,7 @@ const PLAY_LIVE = false;
 (function(){
 var h=document.documentElement;
 function set(l){h.lang=l;h.dir=l==='en'?'ltr':'rtl';document.title=l==='en'?'Qalam & Qamar: Arabic letters, reading and maths for kids':'قلم وقمر: تطبيق تعليم الحروف العربية للأطفال'}
-try{var s=localStorage.getItem('qq-lang');if(s==='en'||s==='ar')set(s)}catch(e){}
+
 document.getElementById('lang').addEventListener('click',function(){var l=h.lang==='en'?'ar':'en';set(l);try{localStorage.setItem('qq-lang',l)}catch(e){}});
 if(APP_STORE_URL){document.body.classList.add('live');var a=document.querySelectorAll('[data-appstore]');for(var i=0;i<a.length;i++){a[i].href=APP_STORE_URL}}
 var v=document.querySelector('.loop'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(still){v.autoplay=false;v.pause()}
